@@ -38,7 +38,45 @@
       var(--navy);
     padding:calc(env(safe-area-inset-top,0px) + 30px) 20px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 26px);
   }
-  .gate-inner{width:100%;max-width:560px;flex:1;display:flex;flex-direction:column;align-items:center}
+  .gate-inner{width:100%;max-width:560px;flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+  /* 달빛: 위에서 부드러운 빛줄기가 스르륵 내려오며 살짝 흔들림 (글씨 아래 레이어) */
+  .gate::before,.gate::after{
+    content:"";position:absolute;inset:-22% -18% -6%;z-index:1;pointer-events:none;
+    mix-blend-mode:screen;opacity:0;will-change:transform,opacity;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 90%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 90%);
+  }
+  .gate::before{
+    background:
+      radial-gradient(ellipse 58% 30% at 50% 2%,rgba(255,246,205,.55),rgba(214,230,255,.20) 46%,transparent 72%),
+      repeating-linear-gradient(101deg,transparent 0 64px,rgba(255,242,196,.17) 104px,rgba(205,226,255,.26) 142px,transparent 205px);
+    filter:blur(13px);
+    animation:moonlight-fall 11s ease-in-out infinite;
+  }
+  .gate::after{
+    background:
+      radial-gradient(ellipse 38% 24% at 68% 0%,rgba(255,250,220,.42),transparent 70%),
+      repeating-linear-gradient(96deg,transparent 0 118px,rgba(255,244,204,.16) 152px,transparent 196px);
+    filter:blur(9px);
+    animation:moonlight-fall-soft 15s ease-in-out -6s infinite;
+  }
+  @keyframes moonlight-fall{
+    0%{opacity:0;transform:translateY(-11%) rotate(-1.1deg)}
+    18%{opacity:.72}
+    52%{opacity:.92;transform:translateY(1.5%) rotate(.35deg)}
+    82%{opacity:.62;transform:translateY(6.5%) rotate(1.15deg)}
+    100%{opacity:0;transform:translateY(10.5%) rotate(1.55deg)}
+  }
+  @keyframes moonlight-fall-soft{
+    0%{opacity:0;transform:translateY(-13%) rotate(1deg)}
+    22%{opacity:.55}
+    58%{opacity:.75;transform:translateY(1%) rotate(-.3deg)}
+    85%{opacity:.45;transform:translateY(6%) rotate(-1deg)}
+    100%{opacity:0;transform:translateY(10%) rotate(-1.4deg)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .gate::before,.gate::after{animation:none;opacity:.4;transform:none}
+  }
   .gate .g-kicker{
     margin:0 0 12px;color:#ecd28f;font-size:14px;font-weight:700;
     letter-spacing:.42em;text-indent:.42em;text-shadow:0 1px 10px rgba(0,0,0,.7);
