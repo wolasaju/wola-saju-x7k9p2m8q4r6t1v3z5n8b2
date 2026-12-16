@@ -124,11 +124,10 @@
     padding:6px 2px;font-size:15px;cursor:pointer;user-select:none;
   }
   .check input{width:24px;height:24px;flex:0 0 auto;accent-color:var(--gold);margin:0}
-  .consent{
-    background:#f6efdb;border:1px solid var(--line);border-radius:14px;
-    padding:8px 14px;margin-bottom:18px;
+  .save-note{
+    text-align:center;font-size:13px;color:var(--muted);
+    margin:0 0 12px;line-height:1.55;
   }
-  .consent .check{font-weight:700}
   .submit{
     width:100%;border:0;border-radius:16px;padding:17px 0;
     background:linear-gradient(180deg,#b08a35,var(--gold));color:#fff;
@@ -283,12 +282,7 @@
       </div>
     </div>
 
-    <div class="consent">
-      <label class="check" for="consent">
-        <input type="checkbox" id="consent" />
-        입력한 정보가 공간 주인에게 저장되는 데 동의해요
-      </label>
-    </div>
+    <p class="save-note">풀이를 위해 입력 정보가 저장돼요</p>
 
     <button type="submit" class="submit">사주 풀이 보기</button>
   </form>
@@ -702,7 +696,6 @@
     if(!birth) return showError("생년월일을 입력해 주세요.");
     if(!unknown && !timeVal) return showError("태어난 시각을 입력하거나, '태어난 시각을 몰라요'를 체크해 주세요.");
     if(!gender) return showError("성별을 선택해 주세요.");
-    if(!$("consent").checked) return showError("저장 동의에 체크해야 사주를 볼 수 있어요.");
 
     var parts=birth.split("-").map(Number);
     var solar;
