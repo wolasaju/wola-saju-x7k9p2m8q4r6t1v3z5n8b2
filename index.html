@@ -130,12 +130,14 @@
     transition:background .15s,color .15s,border-color .15s;
   }
   .toggle button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
-  input[type="text"],input[type="date"],input[type="time"],select,textarea{
+  input[type="text"],input[type="time"],select,textarea{
     width:100%;border:1px solid var(--line);background:var(--field);
     border-radius:14px;padding:14px 16px;font-size:17px;color:var(--ink);
     min-height:54px;appearance:none;-webkit-appearance:none;
   }
   textarea{min-height:104px;resize:vertical;line-height:1.6}
+  .ymd{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
+  .ymd select{padding:14px 26px 14px 8px;text-align:center;background-position:right 10px center}
   select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a07c2c' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-soft);outline-offset:1px}
   input:disabled{opacity:.45}
@@ -430,9 +432,14 @@
         </div>
       </div>
       <div class="field">
-        <label for="birth">생년월일</label>
-        <input type="date" id="birth" min="1900-01-01" />
-        <p class="hint" id="birth-hint">양력 생년월일을 입력해 주세요.</p>
+        <span class="label" id="birth-label">생년월일</span>
+        <div class="ymd" role="group" aria-labelledby="birth-label" data-ymd="birth">
+          <select id="birth-year" aria-label="태어난 년도"></select>
+          <select id="birth-month" aria-label="태어난 월"></select>
+          <select id="birth-day" aria-label="태어난 일"></select>
+        </div>
+        <input type="hidden" id="birth" />
+        <p class="hint" id="birth-hint">양력 생년월일을 년·월·일 순서로 골라 주세요.</p>
       </div>
       <div class="field">
         <label for="time">태어난 시각</label>
@@ -572,8 +579,13 @@
         <textarea id="worry-text" placeholder="예: 이직을 해야 할지, 지금 직장에 남아야 할지 모르겠어요" maxlength="500"></textarea>
       </div>
       <div class="field profile-birth-field">
-        <label for="worry-birth">생년월일 (선택, 양력)</label>
-        <input type="date" id="worry-birth" min="1900-01-01" />
+        <span class="label" id="worry-birth-label">생년월일 (선택, 양력)</span>
+        <div class="ymd" role="group" aria-labelledby="worry-birth-label" data-ymd="worry-birth">
+          <select id="worry-birth-year" aria-label="태어난 년도"></select>
+          <select id="worry-birth-month" aria-label="태어난 월"></select>
+          <select id="worry-birth-day" aria-label="태어난 일"></select>
+        </div>
+        <input type="hidden" id="worry-birth" />
         <p class="hint">넣어주면 사주 기운까지 같이 봐줄게.</p>
       </div>
       <button type="submit" class="submit">월아의 답 듣기</button>
@@ -625,8 +637,13 @@
         <input type="text" id="nm-family" placeholder="예: 김" maxlength="2" />
       </div>
       <div class="field profile-birth-field">
-        <label for="nm-birth">생년월일 (선택, 양력)</label>
-        <input type="date" id="nm-birth" min="1900-01-01" />
+        <span class="label" id="nm-birth-label">생년월일 (선택, 양력)</span>
+        <div class="ymd" role="group" aria-labelledby="nm-birth-label" data-ymd="nm-birth">
+          <select id="nm-birth-year" aria-label="태어난 년도"></select>
+          <select id="nm-birth-month" aria-label="태어난 월"></select>
+          <select id="nm-birth-day" aria-label="태어난 일"></select>
+        </div>
+        <input type="hidden" id="nm-birth" />
         <p class="hint">넣어주면 사주에 부족한 기운을 채우는 이름인지 같이 봐줄게.</p>
       </div>
       <button type="submit" class="submit" id="naming-submit">이름 풀이 보기</button>
@@ -1024,7 +1041,7 @@
     setToggle("cal-solar","cal-lunar",true);
     $("gender-m").setAttribute("aria-pressed","false");
     $("gender-f").setAttribute("aria-pressed","false");
-    $("birth-hint").textContent="양력 생년월일을 입력해 주세요.";
+    $("birth-hint").textContent="양력 생년월일을 년·월·일 순서로 골라 주세요.";
     resetPersons();
     tarotReady=false;
     chatStarted=false;
@@ -1064,6 +1081,68 @@
     var t=new Date();
     return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
   }
+  /* 년·월·일 드롭다운: 고른 값을 기존 hidden 입력(YYYY-MM-DD)에 동기화해 계산·저장 로직은 그대로 쓴다 */
+  function ymdCalendar(base){
+    if(base==="birth") return (typeof calendar!=="undefined"&&calendar)?calendar:"양력";
+    var prefix=base.slice(0,-6);
+    if(personState[prefix]) return personState[prefix].calendar;
+    return "양력";
+  }
+  function ymdMaxDay(base,y,m){
+    if(!y||!m) return 31;
+    if(ymdCalendar(base)==="음력") return 30;
+    return new Date(y,m,0).getDate();
+  }
+  function refreshYmdDay(base){
+    var y=parseInt($(base+"-year").value,10)||0;
+    var m=parseInt($(base+"-month").value,10)||0;
+    var daySel=$(base+"-day");
+    var cur=daySel.value;
+    var max=ymdMaxDay(base,y,m);
+    var html='<option value="">일</option>';
+    for(var d=1;d<=max;d++) html+='<option value="'+d+'">'+d+'일</option>';
+    daySel.innerHTML=html;
+    if(cur&&parseInt(cur,10)<=max) daySel.value=cur;
+  }
+  function syncYmd(base){
+    refreshYmdDay(base);
+    var y=$(base+"-year").value, m=$(base+"-month").value, d=$(base+"-day").value;
+    var hidden=$(base);
+    if(!y||!m||!d){ hidden.value=""; return; }
+    var now=new Date();
+    var future=(+y>now.getFullYear())
+      ||(+y===now.getFullYear()&&+m>now.getMonth()+1)
+      ||(+y===now.getFullYear()&&+m===now.getMonth()+1&&+d>now.getDate());
+    hidden.value=future?"":y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+  }
+  function initYmd(base){
+    var yearSel=$(base+"-year"), monthSel=$(base+"-month");
+    var thisYear=new Date().getFullYear();
+    var yh='<option value="">년도</option>';
+    for(var y=thisYear;y>=1900;y--) yh+='<option value="'+y+'">'+y+'년</option>';
+    yearSel.innerHTML=yh;
+    var mh='<option value="">월</option>';
+    for(var m=1;m<=12;m++) mh+='<option value="'+m+'">'+m+'월</option>';
+    monthSel.innerHTML=mh;
+    refreshYmdDay(base);
+    [yearSel,monthSel,$(base+"-day")].forEach(function(sel){
+      sel.addEventListener("change",function(){ syncYmd(base); });
+    });
+  }
+  function setYmdValue(base,iso){
+    if(!iso) return;
+    var parts=iso.split("-").map(Number);
+    $(base+"-year").value=String(parts[0]);
+    $(base+"-month").value=String(parts[1]);
+    refreshYmdDay(base);
+    $(base+"-day").value=String(parts[2]);
+    syncYmd(base);
+  }
+  function ymdPartial(base){
+    var filled=[$(base+"-year").value,$(base+"-month").value,$(base+"-day").value]
+      .filter(function(v){return !!v;}).length;
+    return filled>0&&filled<3;
+  }
   function initPersons(){
     var wraps=document.querySelectorAll(".person[data-person]");
     for(var i=0;i<wraps.length;i++){
@@ -1077,24 +1156,31 @@
         html+='<div class="field"><span class="label">달력</span><div class="toggle" role="group" aria-label="달력 선택">'
           +'<button type="button" id="'+p+'-cal-solar" aria-pressed="true">양력</button>'
           +'<button type="button" id="'+p+'-cal-lunar" aria-pressed="false">음력</button></div></div>';
-        html+='<div class="field"><label for="'+p+'-birth">생년월일</label>'
-          +'<input type="date" id="'+p+'-birth" min="1900-01-01" max="'+todayIso()+'" />'
-          +'<p class="hint" id="'+p+'-hint">양력 생년월일을 입력해 주세요.</p></div>';
+        html+='<div class="field"><span class="label" id="'+p+'-birth-label">생년월일</span>'
+          +'<div class="ymd" role="group" aria-labelledby="'+p+'-birth-label" data-ymd="'+p+'-birth">'
+          +'<select id="'+p+'-birth-year" aria-label="태어난 년도"></select>'
+          +'<select id="'+p+'-birth-month" aria-label="태어난 월"></select>'
+          +'<select id="'+p+'-birth-day" aria-label="태어난 일"></select></div>'
+          +'<input type="hidden" id="'+p+'-birth" />'
+          +'<p class="hint" id="'+p+'-hint">양력 생년월일을 년·월·일 순서로 골라 주세요.</p></div>';
         if(hasGender){
           html+='<div class="field"><span class="label">성별</span><div class="toggle" role="group" aria-label="성별 선택">'
             +'<button type="button" id="'+p+'-gender-m" aria-pressed="false">남성</button>'
             +'<button type="button" id="'+p+'-gender-f" aria-pressed="false">여성</button></div></div>';
         }
         wrap.innerHTML=html;
+        initYmd(p+"-birth");
         $(p+"-cal-solar").addEventListener("click",function(){
           personState[p].calendar="양력";
           setToggle(p+"-cal-solar",p+"-cal-lunar",true);
-          $(p+"-hint").textContent="양력 생년월일을 입력해 주세요.";
+          $(p+"-hint").textContent="양력 생년월일을 년·월·일 순서로 골라 주세요.";
+          syncYmd(p+"-birth");
         });
         $(p+"-cal-lunar").addEventListener("click",function(){
           personState[p].calendar="음력";
           setToggle(p+"-cal-solar",p+"-cal-lunar",false);
-          $(p+"-hint").textContent="음력 생년월일을 입력해 주세요. 양력으로 바꿔서 계산해 드려요. (윤달은 평달로 계산돼요)";
+          $(p+"-hint").textContent="음력 생년월일을 년·월·일 순서로 골라 주세요. 양력으로 바꿔서 계산해 드려요. (윤달은 평달로 계산돼요)";
+          syncYmd(p+"-birth");
         });
         if(hasGender){
           $(p+"-gender-m").addEventListener("click",function(){
@@ -1111,7 +1197,8 @@
     for(var p in personState){
       personState[p]={calendar:"양력",gender:null};
       if($(p+"-cal-solar")) setToggle(p+"-cal-solar",p+"-cal-lunar",true);
-      if($(p+"-hint")) $(p+"-hint").textContent="양력 생년월일을 입력해 주세요.";
+      if($(p+"-hint")) $(p+"-hint").textContent="양력 생년월일을 년·월·일 순서로 골라 주세요.";
+      if($(p+"-birth-year")) syncYmd(p+"-birth");
       if($(p+"-gender-m")){
         $(p+"-gender-m").setAttribute("aria-pressed","false");
         $(p+"-gender-f").setAttribute("aria-pressed","false");
@@ -1123,7 +1210,7 @@
     var name=$(p+"-name").value.trim();
     var birth=$(p+"-birth").value;
     var st=personState[p];
-    if(!birth) return {error:"생년월일을 입력해 주세요."};
+    if(!birth) return {error:"생년월일 년·월·일을 모두 골라 주세요."};
     if(opts.requireGender && !st.gender) return {error:"성별을 선택해 주세요."};
     var parts=birth.split("-").map(Number);
     var solar;
@@ -1164,19 +1251,21 @@
   }
 
   initPersons();
-  $("birth").max=todayIso();
-  $("worry-birth").max=todayIso();
-  $("nm-birth").max=todayIso();
+  initYmd("birth");
+  initYmd("worry-birth");
+  initYmd("nm-birth");
 
   /* ================= 사주 풀이 (기존 입력·저장 유지) ================= */
   var calendar="양력", gender=null;
   $("cal-solar").addEventListener("click",function(){
     calendar="양력"; setToggle("cal-solar","cal-lunar",true);
-    $("birth-hint").textContent="양력 생년월일을 입력해 주세요.";
+    $("birth-hint").textContent="양력 생년월일을 년·월·일 순서로 골라 주세요.";
+    syncYmd("birth");
   });
   $("cal-lunar").addEventListener("click",function(){
     calendar="음력"; setToggle("cal-solar","cal-lunar",false);
-    $("birth-hint").textContent="음력 생년월일을 입력해 주세요. 양력으로 바꿔서 계산해 드려요. (윤달은 평달로 계산돼요)";
+    $("birth-hint").textContent="음력 생년월일을 년·월·일 순서로 골라 주세요. 양력으로 바꿔서 계산해 드려요. (윤달은 평달로 계산돼요)";
+    syncYmd("birth");
   });
   $("gender-m").addEventListener("click",function(){ gender="남성"; setToggle("gender-m","gender-f",true); });
   $("gender-f").addEventListener("click",function(){ gender="여성"; setToggle("gender-m","gender-f",false); });
@@ -1308,15 +1397,15 @@
     prefixes.forEach(function(pfx){
       if(!$(pfx+"-name")) return;
       $(pfx+"-name").value=profile.name;
-      $(pfx+"-birth").value=profile.birth;
       personState[pfx].calendar=profile.calendar;
       personState[pfx].gender=profile.gender;
+      setYmdValue(pfx+"-birth",profile.birth);
       setToggle(pfx+"-cal-solar",pfx+"-cal-lunar",profile.calendar==="양력");
       if($(pfx+"-gender-m")) setToggle(pfx+"-gender-m",pfx+"-gender-f",profile.gender==="남성");
     });
     var solarIso=profile.solar.y+"-"+String(profile.solar.m).padStart(2,"0")+"-"+String(profile.solar.d).padStart(2,"0");
-    $("worry-birth").value=solarIso;
-    $("nm-birth").value=solarIso;
+    setYmdValue("worry-birth",solarIso);
+    setYmdValue("nm-birth",solarIso);
     var sum=$("gh-me-summary");
     sum.hidden=false;
     sum.textContent="내 정보 · "+profile.name+"님 ("+profile.calendar+" "+profile.birth.replace(/-/g,". ")+" · "+profile.gender+")";
@@ -1329,7 +1418,7 @@
     var unknown=$("time-unknown").checked;
     var timeVal=$("time").value;
     if(!name) return showError("error","이름을 입력해 주세요.");
-    if(!birth) return showError("error","생년월일을 입력해 주세요.");
+    if(!birth) return showError("error","생년월일 년·월·일을 모두 골라 주세요.");
     if(!unknown && !timeVal) return showError("error","태어난 시각을 입력하거나, '태어난 시각을 몰라요'를 체크해 주세요.");
     if(!gender) return showError("error","성별을 선택해 주세요.");
     var parts=birth.split("-").map(Number);
@@ -1988,6 +2077,7 @@
     if(!text) return showError("worry-error","고민을 적어주세요.");
     var cat=getWorryCat();
     var def=WORRY_DEFS[cat];
+    if(ymdPartial("worry-birth")) return showError("worry-error","생년월일을 넣으려면 년·월·일을 모두 골라 주세요.");
     var birth=$("worry-birth").value;
     var sajuLine="";
     if(birth){
@@ -2064,6 +2154,7 @@
   $("naming-form").addEventListener("submit",function(ev){
     ev.preventDefault();
     hideError("naming-error");
+    if(ymdPartial("nm-birth")) return showError("naming-error","생년월일을 넣으려면 년·월·일을 모두 골라 주세요.");
     var birth=$("nm-birth").value;
     var lackEl=null, sajuNote="";
     if(birth){
