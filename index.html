@@ -39,51 +39,61 @@
     padding:calc(env(safe-area-inset-top,0px) + 30px) 20px calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 26px);
   }
   .gate-inner{width:100%;max-width:560px;flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
-  /* 달빛: 오른쪽 위 달에서 대각선 빛줄기가 스르륵 내려오며 화면이 살짝 밝아졌다 옅어짐.
-     글씨 아래 레이어(z-index:1)이고 얼굴 쪽 가장자리는 옅게 빠지며, 아래 칩·버튼 닿기 전에 사라짐 */
+  /* 달빛: 오른쪽 위 달에서 초승달 모양 빛이 스르륵 내려오며 살짝 밝아졌다 옅어짐.
+     글씨 아래 레이어(z-index:1)이고, 얼굴 오른쪽 구름 쪽으로만 흘러 얼굴·글씨를 가리지 않음 */
   .gate::before,.gate::after{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    mix-blend-mode:screen;opacity:0;will-change:transform,opacity;
-    transform-origin:86% 8%;
+    mix-blend-mode:screen;opacity:0;will-change:opacity;
   }
-  /* 넓은 빛줄기 본체: 달을 꼭짓점으로 왼쪽 아래로 벌어지는 쐐기 */
+  /* 달 주변으로 은은하게 번지는 빛 + 화면이 살짝 밝아졌다 옅어지는 숨결 */
   .gate::before{
-    background:conic-gradient(from 178deg at 86% 8%,
-      transparent 0deg,rgba(255,238,185,.17) 7deg,rgba(255,243,200,.60) 22deg,
-      rgba(222,233,255,.32) 34deg,transparent 50deg);
-    -webkit-mask-image:radial-gradient(circle at 86% 8%,#000 0%,rgba(0,0,0,.88) 40%,transparent 78%);
-    mask-image:radial-gradient(circle at 86% 8%,#000 0%,rgba(0,0,0,.88) 40%,transparent 78%);
-    filter:blur(7px);
-    animation:moonbeam 10s ease-in-out -1.6s infinite;
-  }
-  /* 좁고 밝은 심 + 달 후광 + 화면 전체가 살짝 밝아지는 번짐 */
-  .gate::after{
     background:
-      radial-gradient(circle at 86% 8%,rgba(255,250,222,.88),rgba(255,240,192,.34) 13%,transparent 27%),
-      conic-gradient(from 190deg at 86% 8%,
-        transparent 0deg,rgba(255,247,208,.55) 10deg,transparent 21deg),
-      radial-gradient(ellipse 95% 72% at 84% 0%,rgba(255,244,202,.30),transparent 70%);
-    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 90%);
-    mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 90%);
+      radial-gradient(ellipse 90% 64% at 86% 4%,rgba(255,244,202,.34),transparent 68%),
+      conic-gradient(from 184deg at 86% 8%,
+        transparent 0deg,rgba(255,243,200,.20) 14deg,transparent 30deg);
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 48%,transparent 82%);
+    mask-image:linear-gradient(180deg,#000 0%,#000 48%,transparent 82%);
+    filter:blur(6px);
+    animation:moonwash 10s ease-in-out -1.6s infinite;
+  }
+  /* 달 자체의 후광이 천천히 밝아졌다 옅어짐 */
+  .gate::after{
+    background:radial-gradient(circle at 86% 8%,rgba(255,250,222,.85),rgba(255,240,192,.32) 12%,transparent 26%);
     filter:blur(4px);
-    animation:moonbeam-core 10s ease-in-out -1.6s infinite;
+    animation:moonhalo 10s ease-in-out -1.6s infinite;
   }
-  @keyframes moonbeam{
-    0%{opacity:0;transform:rotate(-3deg) scale(.94)}
-    20%{opacity:.95}
-    46%{opacity:1;transform:rotate(.6deg) scale(1.02)}
-    68%{opacity:.55}
-    88%,100%{opacity:0;transform:rotate(2.2deg) scale(1.05)}
+  @keyframes moonwash{
+    0%,100%{opacity:.25}
+    42%{opacity:1}
+    72%{opacity:.5}
   }
-  @keyframes moonbeam-core{
-    0%{opacity:0;transform:rotate(-2.4deg) scale(.95)}
-    24%{opacity:.9}
-    48%{opacity:1;transform:rotate(.5deg) scale(1.02)}
-    70%{opacity:.5}
-    88%,100%{opacity:0;transform:rotate(1.8deg) scale(1.04)}
+  @keyframes moonhalo{
+    0%,100%{opacity:.35}
+    40%{opacity:1}
+    70%{opacity:.55}
+  }
+  /* 초승달 모양 빛: 달에서 떨어져 얼굴 오른쪽으로 천천히 내려오며 커지고 옅어짐 */
+  .moonlight{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+  .moonlight .crescent{
+    position:absolute;left:86%;top:8%;opacity:0;will-change:transform,opacity;
+    mix-blend-mode:screen;
+    filter:drop-shadow(0 0 12px rgba(255,226,150,.9)) drop-shadow(0 0 32px rgba(255,200,100,.5));
+    animation:crescent-fall 10s ease-in-out infinite;
+  }
+  .moonlight .c1{width:96px;height:96px;--dx:-11vmin;--dy:40svh;animation-delay:-1.2s}
+  .moonlight .c2{width:62px;height:62px;--dx:-5vmin;--dy:33svh;animation-delay:2.2s}
+  .moonlight .c3{width:42px;height:42px;--dx:-14vmin;--dy:27svh;animation-delay:5.4s}
+  @keyframes crescent-fall{
+    0%{opacity:0;transform:translate(-50%,-50%) translate(0,0) scale(.45) rotate(-16deg)}
+    16%{opacity:.95}
+    40%{opacity:1;transform:translate(-50%,-50%) translate(calc(var(--dx)*.42),calc(var(--dy)*.45)) scale(.9) rotate(-5deg)}
+    68%{opacity:.72}
+    90%,100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),var(--dy)) scale(1.2) rotate(7deg)}
   }
   @media (prefers-reduced-motion:reduce){
-    .gate::before,.gate::after{animation:none;opacity:.6;transform:none}
+    .gate::before,.gate::after{animation:none;opacity:.6}
+    .moonlight .crescent{animation:none}
+    .moonlight .c1{opacity:.55;transform:translate(-50%,-50%) translate(-4vmin,15svh) rotate(-6deg)}
   }
   .gate .g-kicker{
     margin:0 0 12px;color:#ecd28f;font-size:14px;font-weight:700;
@@ -123,21 +133,19 @@
   @media (min-width:720px){
     .gate{background-size:100% 100%,min(720px,100%) auto;background-position:center,center 28%}
     /* 넓은 화면에선 그림이 가운데 720px로 고정되므로 달 위치도 그만큼 옮김 */
-    .gate::before,.gate::after{transform-origin:calc(50% + 166px) 7%}
     .gate::before{
-      background:conic-gradient(from 178deg at calc(50% + 166px) 7%,
-        transparent 0deg,rgba(255,238,185,.08) 7deg,rgba(255,243,200,.34) 22deg,
-        rgba(222,233,255,.17) 34deg,transparent 50deg);
-      -webkit-mask-image:radial-gradient(circle at calc(50% + 166px) 7%,#000 0%,rgba(0,0,0,.88) 40%,transparent 78%);
-      mask-image:radial-gradient(circle at calc(50% + 166px) 7%,#000 0%,rgba(0,0,0,.88) 40%,transparent 78%);
+      background:
+        radial-gradient(ellipse 60% 64% at calc(50% + 166px) 4%,rgba(255,244,202,.22),transparent 68%),
+        conic-gradient(from 184deg at calc(50% + 166px) 7%,
+          transparent 0deg,rgba(255,243,200,.13) 14deg,transparent 30deg);
     }
     .gate::after{
-      background:
-        radial-gradient(circle at calc(50% + 166px) 7%,rgba(255,250,222,.55),rgba(255,240,192,.18) 13%,transparent 27%),
-        conic-gradient(from 190deg at calc(50% + 166px) 7%,
-          transparent 0deg,rgba(255,247,208,.30) 10deg,transparent 21deg),
-        radial-gradient(ellipse 95% 72% at calc(50% + 166px) 0%,rgba(255,244,202,.16),transparent 70%);
+      background:radial-gradient(circle at calc(50% + 166px) 7%,rgba(255,250,222,.55),rgba(255,240,192,.2) 12%,transparent 26%);
     }
+    .moonlight .crescent{left:calc(50% + 166px);top:7%}
+    .moonlight .c1{--dx:-64px}
+    .moonlight .c2{--dx:-30px}
+    .moonlight .c3{--dx:-84px}
   }
 
   /* ---------- 공통 카드/폼 ---------- */
@@ -552,6 +560,21 @@
 
 <!-- 대문 -->
 <section class="gate" id="gate" aria-label="월아(月兒) 사주 대문">
+  <div class="moonlight" aria-hidden="true">
+    <svg class="crescent c1" viewBox="0 0 100 100" focusable="false">
+      <defs>
+        <radialGradient id="moon-glow" cx="32%" cy="50%" r="72%">
+          <stop offset="0%" stop-color="#fffdf0"/>
+          <stop offset="55%" stop-color="#ffedb4"/>
+          <stop offset="85%" stop-color="#ffd97a"/>
+          <stop offset="100%" stop-color="#ffc46a" stop-opacity=".55"/>
+        </radialGradient>
+      </defs>
+      <path d="M60 8A44 44 0 1 0 60 92A43 43 0 0 1 60 8Z" fill="url(#moon-glow)"/>
+    </svg>
+    <svg class="crescent c2" viewBox="0 0 100 100" focusable="false"><path d="M60 8A44 44 0 1 0 60 92A43 43 0 0 1 60 8Z" fill="url(#moon-glow)"/></svg>
+    <svg class="crescent c3" viewBox="0 0 100 100" focusable="false"><path d="M60 8A44 44 0 1 0 60 92A43 43 0 0 1 60 8Z" fill="url(#moon-glow)"/></svg>
+  </div>
   <div class="gate-inner">
     <p class="g-kicker">달빛 운세 공간</p>
     <h1>월아(月兒) 사주</h1>
