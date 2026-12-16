@@ -49,11 +49,13 @@
     margin:0;font-family:"Noto Serif KR",serif;font-weight:900;
     font-size:clamp(32px,9vw,46px);line-height:1.25;letter-spacing:.01em;
     text-shadow:0 2px 18px rgba(0,0,0,.75),0 0 34px rgba(20,36,84,.8);
+    word-break:keep-all;
   }
   .gate .g-spacer{flex:1;min-height:38svh}
   .gate .g-line{
     margin:0 0 22px;font-size:clamp(17px,4.8vw,21px);font-weight:700;line-height:1.55;
     text-shadow:0 2px 14px rgba(0,0,0,.85);
+    word-break:keep-all;
   }
   .gate .g-open{
     width:100%;border:0;border-radius:18px;padding:19px 0;
@@ -231,9 +233,9 @@
 <section class="gate" id="gate" aria-label="월아의 사주랑 타로랑 대문">
   <div class="gate-inner">
     <p class="g-kicker">달빛 운세 공간</p>
-    <h1>월아의 사주랑 타로랑</h1>
+    <h1>월아의 사주랑<br />타로랑</h1>
     <div class="g-spacer"></div>
-    <p class="g-line">어서 와. 네 운명, 달빛 아래서 펼쳐줄게.</p>
+    <p class="g-line">어서 와. 네 운명,<br />달빛 아래서 펼쳐줄게.</p>
     <button type="button" class="g-open" id="gate-open">문 열고 내 사주 보기</button>
     <p class="g-hint">대문을 한 번 누르면 풀이가 열려요</p>
   </div>
