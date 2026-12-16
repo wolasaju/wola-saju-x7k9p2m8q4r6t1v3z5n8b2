@@ -51,27 +51,28 @@
   }
   .gate .g-spacer{flex:1;min-height:15svh}
   .gate .g-line{
-    margin:0 0 18px;font-size:clamp(17px,4.8vw,21px);font-weight:700;line-height:1.55;
+    margin:0 0 18px;font-size:clamp(15px,4.35vw,21px);font-weight:700;line-height:1.55;
     text-shadow:0 2px 14px rgba(0,0,0,.85);word-break:keep-all;
   }
-  .g-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%}
-  .g-menu button{
-    border:1px solid rgba(236,210,143,.55);border-radius:16px;
-    background:rgba(10,18,40,.58);color:#f7efdb;
-    padding:9px 3px 8px;min-height:60px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  .g-chips{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+  .g-chip-row{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(5px,1.8vw,9px);max-width:100%}
+  .g-chips button{
+    border:1px solid rgba(247,239,219,.65);border-radius:999px;
+    background:rgba(10,18,40,.45);color:#f7efdb;
+    padding:10px clamp(8px,2.4vw,19px);min-height:46px;
+    font-size:clamp(12.5px,3.35vw,16px);font-weight:700;line-height:1.2;
+    white-space:nowrap;word-break:keep-all;
     backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   }
-  .g-menu button:active{transform:translateY(1px);background:rgba(160,124,44,.55)}
-  .g-menu .gm-glyph{font-family:"Noto Serif KR",serif;font-size:17px;font-weight:900;color:#ecd28f;line-height:1}
-  .g-menu .gm-label{font-size:13.5px;font-weight:900;line-height:1.25;word-break:keep-all}
-  .g-menu button[aria-pressed="true"]{background:rgba(160,124,44,.75);border-color:#f0d488}
-  .g-menu button.primary{
+  .g-chips button:active{transform:translateY(1px);background:rgba(160,124,44,.6)}
+  .g-enter{
+    width:100%;margin-top:20px;border:0;border-radius:18px;padding:19px 0;
     background:linear-gradient(180deg,#f0d488,#d9ae4e 55%,#c39a3a);
-    border-color:#f0d488;color:#2b1f05;
-    box-shadow:0 8px 24px rgba(217,174,78,.35);
+    color:#2b1f05;font-family:"Noto Serif KR",serif;
+    font-size:clamp(21px,6vw,26px);font-weight:900;letter-spacing:.02em;
+    box-shadow:0 10px 28px rgba(217,174,78,.4);
   }
-  .g-menu button.primary .gm-glyph{color:#7c5f16}
+  .g-enter:active{transform:translateY(1px)}
   .gate .g-hint{margin:16px 0 0;font-size:13.5px;color:#cdd6ee;text-shadow:0 1px 8px rgba(0,0,0,.8)}
   @media (min-width:720px){
     .gate{background-size:100% 100%,min(720px,100%) auto;background-position:center,center 28%}
@@ -307,6 +308,33 @@
   .lovebook-item.done{background:#efe4c8;border-color:var(--gold-soft)}
   .lovebook-item.done .no{background:var(--gold);color:#fff;border-color:var(--gold)}
 
+  /* ---------- 허브 메뉴 ---------- */
+  .hub-profile{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .hub-profile .hp-who{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;color:#7c5f16}
+  .hub-profile .hp-meta{font-size:13.5px;color:var(--muted)}
+  .hub-profile .hp-edit{margin-left:auto;border:1px solid var(--gold);background:transparent;color:var(--gold);
+    border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:900;min-height:44px}
+  .hub-menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .hub-menu button{
+    border:1px solid var(--line);border-radius:16px;background:#fffdf6;color:var(--ink);
+    padding:12px 3px 10px;min-height:68px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  }
+  .hub-menu button:active{transform:translateY(1px);background:#efe4c8}
+  .hub-menu .gm-glyph{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;color:var(--gold);line-height:1}
+  .hub-menu .gm-label{font-size:13.5px;font-weight:900;line-height:1.3;word-break:keep-all}
+  .hub-menu button.primary{background:linear-gradient(180deg,#f0d488,#d9ae4e 55%,#c39a3a);border-color:#d9ae4e;color:#2b1f05}
+  .hub-menu button.primary .gm-glyph{color:#7c5f16}
+  .hub-menu button[aria-pressed="true"]{background:#efe4c8;border-color:var(--gold-soft)}
+  .hub-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .hub-actions button{border:1px solid var(--line);background:transparent;color:var(--muted);
+    border-radius:14px;padding:13px 0;font-size:14.5px;font-weight:700}
+  body.has-profile .person-main{display:none}
+  body.has-profile .auto-form{display:none}
+  body.has-profile .profile-birth-field{display:none}
+  .me-summary{background:#efe4c8;border:1px solid var(--line);border-radius:14px;
+    padding:13px 16px;font-size:14.5px;font-weight:700;color:#6b5518;margin-bottom:20px;line-height:1.6}
+
   @media (prefers-reduced-motion:reduce){
     .bar-fill,.tcard .inner{transition:none}
   }
@@ -320,28 +348,23 @@
     <p class="g-kicker">달빛 운세 공간</p>
     <h1>월아의 사주랑<br />타로랑</h1>
     <div class="g-spacer"></div>
-    <p class="g-line">어서 와. 네 운명,<br />달빛 아래서 펼쳐줄게.</p>
-    <nav class="g-menu" aria-label="풀이 메뉴">
-      <button type="button" class="primary" data-go="saju"><span class="gm-glyph">命</span><span class="gm-label">사주 풀이</span></button>
-      <button type="button" data-go="today"><span class="gm-glyph">日</span><span class="gm-label">오늘 운세</span></button>
-      <button type="button" data-go="tarot"><span class="gm-glyph">塔</span><span class="gm-label">타로 뽑기</span></button>
-      <button type="button" data-go="tojeong"><span class="gm-glyph">訣</span><span class="gm-label">2027 토정비결</span></button>
-      <button type="button" data-go="gunghap"><span class="gm-glyph">合</span><span class="gm-label">궁합</span></button>
-      <button type="button" data-go="next"><span class="gm-glyph">緣</span><span class="gm-label">다음 인연</span></button>
-      <button type="button" data-go="reunion"><span class="gm-glyph">再</span><span class="gm-label">재회운·결혼운</span></button>
-      <button type="button" data-go="dream"><span class="gm-glyph">夢</span><span class="gm-label">해몽</span></button>
-      <button type="button" data-go="worry"><span class="gm-glyph">問</span><span class="gm-label">고민 맞춤</span></button>
-      <button type="button" data-go="flow3"><span class="gm-glyph">流</span><span class="gm-label">3년 흐름</span></button>
-      <button type="button" data-go="topics"><span class="gm-glyph">題</span><span class="gm-label">주제별 풀이</span></button>
-      <button type="button" data-go="naming"><span class="gm-glyph">名</span><span class="gm-label">작명·이름</span></button>
-      <button type="button" data-go="guin"><span class="gm-glyph">貴</span><span class="gm-label">귀인지도</span></button>
-      <button type="button" data-go="character"><span class="gm-glyph">性</span><span class="gm-label">오행 캐릭터</span></button>
-      <button type="button" data-go="consult"><span class="gm-glyph">談</span><span class="gm-label">월아와 상담</span></button>
-      <button type="button" data-go="lovebook"><span class="gm-glyph">秘</span><span class="gm-label">연애 비책</span></button>
-      <button type="button" data-go="night"><span class="gm-glyph">夜</span><span class="gm-label">밤 기록</span></button>
-      <button type="button" id="direct-toggle" aria-pressed="false"><span class="gm-glyph">直</span><span class="gm-label" id="direct-label">직설 모드 꺼짐</span></button>
+    <p class="g-line">어서 와. 네 운명, 달빛 아래서 펼쳐줄게.</p>
+    <nav class="g-chips" aria-label="풀이 메뉴">
+      <div class="g-chip-row">
+        <button type="button" data-go="saju">사주 풀이</button>
+        <button type="button" data-go="today">오늘 운세</button>
+        <button type="button" data-go="tojeong">토정비결</button>
+        <button type="button" data-go="tarot">타로</button>
+        <button type="button" data-go="next">다음 인연</button>
+      </div>
+      <div class="g-chip-row">
+        <button type="button" data-go="gunghap">궁합</button>
+        <button type="button" data-go="dream">해몽</button>
+        <button type="button" data-go="worry">고민 맞춤</button>
+      </div>
     </nav>
-    <p class="g-hint">보고 싶은 풀이를 골라봐</p>
+    <button type="button" class="g-enter" id="gate-enter">문 열고 들어가기</button>
+    <p class="g-hint">한 번만 입력하면 전부 펼쳐져요 · 타로는 바로 뽑기</p>
   </div>
 </section>
 
@@ -356,7 +379,42 @@
 
 <main class="wrap">
 
-  <!-- 사주 풀이 -->
+  <!-- 메뉴 (입력 후 허브) -->
+  <section class="screen" id="screen-hub" hidden>
+    <div class="card">
+      <div class="hub-profile">
+        <span class="hp-who" id="hub-who"></span>
+        <span class="hp-meta" id="hub-meta"></span>
+        <button type="button" class="hp-edit" id="hub-edit">정보 바꾸기</button>
+      </div>
+      <nav class="hub-menu" aria-label="풀이 메뉴">
+        <button type="button" class="primary" data-go="saju"><span class="gm-glyph">命</span><span class="gm-label">사주 풀이</span></button>
+        <button type="button" data-go="today"><span class="gm-glyph">日</span><span class="gm-label">오늘 운세</span></button>
+        <button type="button" data-go="tarot"><span class="gm-glyph">塔</span><span class="gm-label">타로 뽑기</span></button>
+        <button type="button" data-go="tojeong"><span class="gm-glyph">訣</span><span class="gm-label">2027 토정비결</span></button>
+        <button type="button" data-go="gunghap"><span class="gm-glyph">合</span><span class="gm-label">궁합</span></button>
+        <button type="button" data-go="next"><span class="gm-glyph">緣</span><span class="gm-label">다음 인연</span></button>
+        <button type="button" data-go="reunion"><span class="gm-glyph">再</span><span class="gm-label">재회운·결혼운</span></button>
+        <button type="button" data-go="dream"><span class="gm-glyph">夢</span><span class="gm-label">해몽</span></button>
+        <button type="button" data-go="worry"><span class="gm-glyph">問</span><span class="gm-label">고민 맞춤</span></button>
+        <button type="button" data-go="flow3"><span class="gm-glyph">流</span><span class="gm-label">3년 흐름</span></button>
+        <button type="button" data-go="topics"><span class="gm-glyph">題</span><span class="gm-label">주제별 풀이</span></button>
+        <button type="button" data-go="naming"><span class="gm-glyph">名</span><span class="gm-label">작명·이름</span></button>
+        <button type="button" data-go="guin"><span class="gm-glyph">貴</span><span class="gm-label">귀인지도</span></button>
+        <button type="button" data-go="character"><span class="gm-glyph">性</span><span class="gm-label">오행 캐릭터</span></button>
+        <button type="button" data-go="consult"><span class="gm-glyph">談</span><span class="gm-label">월아와 상담</span></button>
+        <button type="button" data-go="lovebook"><span class="gm-glyph">秘</span><span class="gm-label">연애 비책</span></button>
+        <button type="button" data-go="night"><span class="gm-glyph">夜</span><span class="gm-label">밤 기록</span></button>
+        <button type="button" id="direct-toggle" aria-pressed="false"><span class="gm-glyph">直</span><span class="gm-label" id="direct-label">직설 모드 꺼짐</span></button>
+      </nav>
+      <div class="hub-actions">
+        <button type="button" id="hub-reset">다른 사람으로 보기</button>
+        <button type="button" id="hub-gate">대문으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 사주 풀이 / 내 정보 입력 -->
   <section class="screen" id="screen-saju">
     <form class="card" id="form" novalidate autocomplete="off">
       <div class="error" id="error" role="alert"></div>
@@ -392,16 +450,16 @@
         </div>
       </div>
       <p class="save-note">풀이를 위해 입력 정보가 저장돼요</p>
-      <button type="submit" class="submit">사주 풀이 보기</button>
+      <button type="submit" class="submit" id="entry-submit">들어가기</button>
     </form>
     <div class="result-box" id="result" aria-live="polite"></div>
   </section>
 
   <!-- 오늘 운세 -->
   <section class="screen" id="screen-today" hidden>
-    <form class="card" id="today-form" novalidate autocomplete="off">
+    <form class="card auto-form" id="today-form" novalidate autocomplete="off">
       <div class="error" id="today-error" role="alert"></div>
-      <div class="person" data-person="today" data-name="optional"></div>
+      <div class="person person-main" data-person="today" data-name="optional"></div>
       <button type="submit" class="submit">오늘 운세 보기</button>
     </form>
     <div class="result-box" id="today-result" aria-live="polite"></div>
@@ -427,9 +485,9 @@
 
   <!-- 토정비결 -->
   <section class="screen" id="screen-tojeong" hidden>
-    <form class="card" id="tojeong-form" novalidate autocomplete="off">
+    <form class="card auto-form" id="tojeong-form" novalidate autocomplete="off">
       <div class="error" id="tojeong-error" role="alert"></div>
-      <div class="person" data-person="tojeong" data-name="optional" data-gender="1"></div>
+      <div class="person person-main" data-person="tojeong" data-name="optional" data-gender="1"></div>
       <button type="submit" class="submit">2027 토정비결 보기</button>
     </form>
     <div class="result-box" id="tojeong-result" aria-live="polite"></div>
@@ -439,9 +497,9 @@
   <section class="screen" id="screen-gunghap" hidden>
     <form class="card" id="gunghap-form" novalidate autocomplete="off">
       <div class="error" id="gunghap-error" role="alert"></div>
-      <p class="person-head">첫 번째 사람</p>
-      <div class="person" data-person="gh-a" data-name="optional" data-gender="1"></div>
-      <p class="person-head">두 번째 사람</p>
+      <div class="me-summary" id="gh-me-summary" hidden></div>
+      <div class="person person-main" data-person="gh-a" data-name="optional" data-gender="1"></div>
+      <p class="person-head">상대 정보</p>
       <div class="person" data-person="gh-b" data-name="optional" data-gender="1"></div>
       <button type="submit" class="submit">궁합 보기</button>
     </form>
@@ -450,9 +508,9 @@
 
   <!-- 다음 인연 -->
   <section class="screen" id="screen-next" hidden>
-    <form class="card" id="next-form" novalidate autocomplete="off">
+    <form class="card auto-form" id="next-form" novalidate autocomplete="off">
       <div class="error" id="next-error" role="alert"></div>
-      <div class="person" data-person="next" data-name="optional" data-gender="1"></div>
+      <div class="person person-main" data-person="next" data-name="optional" data-gender="1"></div>
       <button type="submit" class="submit">다음 인연 풀이 보기</button>
     </form>
     <div class="result-box" id="next-result" aria-live="polite"></div>
@@ -469,7 +527,7 @@
           <button type="button" id="re-mode-ma" aria-pressed="false">결혼운</button>
         </div>
       </div>
-      <div class="person" data-person="reunion" data-name="optional" data-gender="1"></div>
+      <div class="person person-main" data-person="reunion" data-name="optional" data-gender="1"></div>
       <div class="field" id="re-situation-wrap">
         <label for="re-situation" id="re-situation-label">헤어진 지 얼마나 됐어요?</label>
         <select id="re-situation">
@@ -513,7 +571,7 @@
         <label for="worry-text">고민을 적어봐</label>
         <textarea id="worry-text" placeholder="예: 이직을 해야 할지, 지금 직장에 남아야 할지 모르겠어요" maxlength="500"></textarea>
       </div>
-      <div class="field">
+      <div class="field profile-birth-field">
         <label for="worry-birth">생년월일 (선택, 양력)</label>
         <input type="date" id="worry-birth" min="1900-01-01" />
         <p class="hint">넣어주면 사주 기운까지 같이 봐줄게.</p>
@@ -525,9 +583,9 @@
 
   <!-- 3년 흐름 -->
   <section class="screen" id="screen-flow3" hidden>
-    <form class="card" id="flow3-form" novalidate autocomplete="off">
+    <form class="card auto-form" id="flow3-form" novalidate autocomplete="off">
       <div class="error" id="flow3-error" role="alert"></div>
-      <div class="person" data-person="flow3" data-name="optional"></div>
+      <div class="person person-main" data-person="flow3" data-name="optional"></div>
       <button type="submit" class="submit">3년 흐름 보기</button>
     </form>
     <div class="result-box" id="flow3-result" aria-live="polite"></div>
@@ -541,7 +599,7 @@
         <span class="label">어떤 주제를 깊게 볼까요?</span>
         <div class="chips-select" id="topics-chips" role="group" aria-label="주제 선택"></div>
       </div>
-      <div class="person" data-person="topics" data-name="optional" data-gender="1"></div>
+      <div class="person person-main" data-person="topics" data-name="optional" data-gender="1"></div>
       <button type="submit" class="submit">주제 풀이 보기</button>
     </form>
     <div class="result-box" id="topics-result" aria-live="polite"></div>
@@ -566,7 +624,7 @@
         <label for="nm-family">성씨 (한글 한 글자)</label>
         <input type="text" id="nm-family" placeholder="예: 김" maxlength="2" />
       </div>
-      <div class="field">
+      <div class="field profile-birth-field">
         <label for="nm-birth">생년월일 (선택, 양력)</label>
         <input type="date" id="nm-birth" min="1900-01-01" />
         <p class="hint">넣어주면 사주에 부족한 기운을 채우는 이름인지 같이 봐줄게.</p>
@@ -578,9 +636,9 @@
 
   <!-- 귀인지도 -->
   <section class="screen" id="screen-guin" hidden>
-    <form class="card" id="guin-form" novalidate autocomplete="off">
+    <form class="card auto-form" id="guin-form" novalidate autocomplete="off">
       <div class="error" id="guin-error" role="alert"></div>
-      <div class="person" data-person="guin" data-name="optional"></div>
+      <div class="person person-main" data-person="guin" data-name="optional"></div>
       <button type="submit" class="submit">귀인지도 보기</button>
     </form>
     <div class="result-box" id="guin-result" aria-live="polite"></div>
@@ -588,9 +646,9 @@
 
   <!-- 오행 캐릭터 -->
   <section class="screen" id="screen-character" hidden>
-    <form class="card" id="character-form" novalidate autocomplete="off">
+    <form class="card auto-form" id="character-form" novalidate autocomplete="off">
       <div class="error" id="character-error" role="alert"></div>
-      <div class="person" data-person="character" data-name="optional"></div>
+      <div class="person person-main" data-person="character" data-name="optional"></div>
       <button type="submit" class="submit">내 오행 캐릭터 보기</button>
     </form>
     <div class="result-box" id="character-result" aria-live="polite"></div>
@@ -610,7 +668,7 @@
           <button type="submit" class="chat-send">보내기</button>
         </div>
       </form>
-      <p class="hint" id="chat-mode-hint">직설 모드를 켜면 월아가 돌려 말하지 않아. 대문에서 바꿀 수 있어.</p>
+      <p class="hint" id="chat-mode-hint">직설 모드를 켜면 월아가 돌려 말하지 않아. 메뉴에서 바꿀 수 있어.</p>
     </div>
   </section>
 
@@ -694,11 +752,14 @@
   function hideError(id){ $(id).classList.remove("show"); }
   function resultCard(inner){
     return '<div class="card">'+inner
-      +'<button type="button" class="again to-gate">대문으로 돌아가기</button></div>';
+      +'<button type="button" class="again to-gate">다른 풀이 보기</button></div>';
   }
   function bindGateButtons(root){
     var btns=root.querySelectorAll(".to-gate");
-    for(var i=0;i<btns.length;i++) btns[i].addEventListener("click",resetToGate);
+    for(var i=0;i<btns.length;i++) btns[i].addEventListener("click",goHubOrGate);
+  }
+  function goHubOrGate(){
+    if(profile) showScreen("hub"); else resetToGate();
   }
 
   /* ================= 기본 데이터 ================= */
@@ -868,11 +929,13 @@
 
   /* ================= 화면 전환 ================= */
   var SCREENS = {
+    hub:["풀이 메뉴","보고 싶은 풀이를 골라봐. 다시 입력할 필요 없어."],
+    entry:["내 정보 입력","한 번만 입력하면 사주부터 토정비결까지 전부 바로 펼쳐줄게."],
     saju:["사주 풀이","태어난 날과 시각을 알려주면 사주팔자부터 올해 운세까지 바로 봐줄게."],
     today:["오늘 운세","생년월일 하나로 오늘 하루의 흐름을 읽어줄게."],
     tarot:["타로 뽑기","78장의 카드 중 마음이 가는 3장을 골라봐."],
     tojeong:["2027 토정비결","내년 한 해의 총운과 열두 달 흐름을 펼쳐줄게."],
-    gunghap:["궁합","두 사람의 생년월일을 넣으면 호흡을 봐줄게."],
+    gunghap:["궁합","상대 정보만 넣으면 두 사람의 호흡을 봐줄게."],
     next:["다음 인연 풀이","다음 인연이 언제, 어떤 모습으로 오는지 봐줄게."],
     reunion:["재회운·결혼운","그 사람과의 인연, 결혼까지의 흐름을 읽어줄게."],
     dream:["해몽","어젯밤 꿈이 무슨 말을 하는지 풀어줄게."],
@@ -887,20 +950,68 @@
     night:["월아와 밤 기록","오늘 하루를 한 줄로 남기면 밤 편지를 써줄게."]
   };
   var directMode=false;
+  var profile=null;        /* 한 번 입력한 내 정보 (세션 안에서만 유지) */
+  var pendingTarget=null;  /* 입력 후 바로 열어줄 풀이 */
+  var editingProfile=false;
+  var FREE_SCREENS={tarot:1,dream:1,lovebook:1,night:1};
+  var AUTO_FORMS={today:"today-form",tojeong:"tojeong-form",next:"next-form",
+    flow3:"flow3-form",guin:"guin-form",character:"character-form",
+    topics:"topics-form",reunion:"reunion-form"};
   function showScreen(key){
+    if(key==="entry"){
+      editingProfile=!!profile;
+      $("gate").hidden=true; $("app").hidden=false;
+      var sc=document.querySelectorAll(".screen");
+      for(var i=0;i<sc.length;i++) sc[i].hidden=sc[i].id!=="screen-saju";
+      $("screen-title").textContent=editingProfile?"내 정보 바꾸기":SCREENS.entry[0];
+      $("screen-sub").textContent=SCREENS.entry[1];
+      $("form").style.display="";
+      $("result").innerHTML="";
+      $("entry-submit").textContent=editingProfile?"저장하고 메뉴로":"들어가기";
+      $("gate-back").textContent=profile?"← 메뉴":"← 대문으로";
+      $("gate-back").style.display="";
+      window.scrollTo(0,0);
+      return;
+    }
+    if(!profile && !FREE_SCREENS[key]){
+      pendingTarget=(key==="hub"?null:key);
+      showScreen("entry");
+      return;
+    }
     $("gate").hidden=true;
     $("app").hidden=false;
     var screens=document.querySelectorAll(".screen");
-    for(var i=0;i<screens.length;i++) screens[i].hidden = screens[i].id!=="screen-"+key;
+    for(var j=0;j<screens.length;j++) screens[j].hidden = screens[j].id!=="screen-"+key;
     $("screen-title").textContent=SCREENS[key][0];
     $("screen-sub").textContent=SCREENS[key][1];
+    $("gate-back").textContent=profile?"← 메뉴":"← 대문으로";
+    $("gate-back").style.display=(key==="hub")?"none":"";
+    if(key==="hub") renderHub();
+    if(key==="saju" && profile){
+      renderSajuResult(profile,profile.solar,computeSaju(profile.solar,profile.hour));
+    }
     if(key==="tarot" && !tarotReady) dealTarot();
     if(key==="consult" && !chatStarted) startChat();
+    if(profile && AUTO_FORMS[key]){
+      var f=$(AUTO_FORMS[key]);
+      if(f) f.dispatchEvent(new Event("submit",{cancelable:true}));
+    }
     window.scrollTo(0,0);
+  }
+  function renderHub(){
+    if(!profile) return;
+    $("hub-who").textContent=profile.name+"님";
+    $("hub-meta").textContent=profile.calendar+" "+profile.birth.replace(/-/g,". ")
+      +(profile.time==="모름"?" · 시각 모름":" · "+profile.time)+" · "+profile.gender;
   }
   function resetToGate(){
     $("gate").hidden=false;
     $("app").hidden=true;
+    window.scrollTo(0,0);
+  }
+  function clearProfile(){
+    profile=null; pendingTarget=null; editingProfile=false;
+    document.body.classList.remove("has-profile");
     var forms=document.querySelectorAll("form");
     for(var i=0;i<forms.length;i++) forms[i].reset();
     var boxes=document.querySelectorAll(".result-box");
@@ -919,20 +1030,27 @@
     chatStarted=false;
     $("chat-log").innerHTML="";
     resetLovebook();
-    window.scrollTo(0,0);
   }
-  var menuBtns=document.querySelectorAll(".g-menu button[data-go]");
+  var menuBtns=document.querySelectorAll("button[data-go]");
   for(var mb=0;mb<menuBtns.length;mb++){
     menuBtns[mb].addEventListener("click",function(){ showScreen(this.getAttribute("data-go")); });
   }
-  $("gate-back").addEventListener("click",resetToGate);
+  $("gate-enter").addEventListener("click",function(){
+    if(profile) showScreen("hub"); else { pendingTarget=null; showScreen("entry"); }
+  });
+  $("gate-back").addEventListener("click",goHubOrGate);
+  $("hub-edit").addEventListener("click",function(){ showScreen("entry"); });
+  $("hub-gate").addEventListener("click",resetToGate);
+  $("hub-reset").addEventListener("click",function(){
+    clearProfile(); pendingTarget=null; showScreen("entry");
+  });
   $("direct-toggle").addEventListener("click",function(){
     directMode=!directMode;
     this.setAttribute("aria-pressed",directMode?"true":"false");
     $("direct-label").textContent=directMode?"직설 모드 켜짐":"직설 모드 꺼짐";
     $("chat-mode-hint").textContent=directMode
       ? "직설 모드가 켜져 있어. 월아가 돌려 말하지 않을 거야."
-      : "직설 모드를 켜면 월아가 돌려 말하지 않아. 대문에서 바꿀 수 있어.";
+      : "직설 모드를 켜면 월아가 돌려 말하지 않아. 메뉴에서 바꿀 수 있어.";
   });
   var firstShow=true;
   window.addEventListener("pageshow",function(ev){
@@ -1163,7 +1281,7 @@
       +'<p class="y-sub">올해는 '+STEMS[yearStemNow].h+BRANCHES[yearBranchNow].h+'년, '+esc(input.name)+'님에게는 '+yearSS+'의 해예요.</p>'
       +'</div></section>'
       +'<p class="saved">입력 정보가 저장됐어요</p>'
-      +'<button type="button" class="again to-gate">대문으로 돌아가기</button></div>';
+      +'<button type="button" class="again to-gate">다른 풀이 보기</button></div>';
     var box=$("result");
     box.innerHTML=html;
     $("form").style.display="none";
@@ -1183,6 +1301,25 @@
         body:JSON.stringify(payload),keepalive:true
       }).catch(function(){});
     }catch(e){}
+  }
+  function applyProfile(){
+    document.body.classList.add("has-profile");
+    var prefixes=["today","tojeong","gh-a","next","reunion","flow3","topics","guin","character"];
+    prefixes.forEach(function(pfx){
+      if(!$(pfx+"-name")) return;
+      $(pfx+"-name").value=profile.name;
+      $(pfx+"-birth").value=profile.birth;
+      personState[pfx].calendar=profile.calendar;
+      personState[pfx].gender=profile.gender;
+      setToggle(pfx+"-cal-solar",pfx+"-cal-lunar",profile.calendar==="양력");
+      if($(pfx+"-gender-m")) setToggle(pfx+"-gender-m",pfx+"-gender-f",profile.gender==="남성");
+    });
+    var solarIso=profile.solar.y+"-"+String(profile.solar.m).padStart(2,"0")+"-"+String(profile.solar.d).padStart(2,"0");
+    $("worry-birth").value=solarIso;
+    $("nm-birth").value=solarIso;
+    var sum=$("gh-me-summary");
+    sum.hidden=false;
+    sum.textContent="내 정보 · "+profile.name+"님 ("+profile.calendar+" "+profile.birth.replace(/-/g,". ")+" · "+profile.gender+")";
   }
   $("form").addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -1210,7 +1347,12 @@
     }
     var input={name:name,calendar:calendar,birth:birth,time:unknown?"모름":timeVal,gender:gender};
     saveInput(input);
-    renderSajuResult(input,solar,computeSaju(solar,hour));
+    profile={name:name,calendar:calendar,birth:birth,time:input.time,gender:gender,solar:solar,hour:hour};
+    applyProfile();
+    var target=pendingTarget; pendingTarget=null;
+    if(target && target!=="saju") showScreen(target);
+    else if(target==="saju") showScreen("saju");
+    else showScreen("hub");
   });
 
   /* ================= 오늘 운세 ================= */
@@ -1518,7 +1660,7 @@
     var a=getPerson("gh-a",{defaultName:"첫 번째 분"});
     if(a.error) return showError("gunghap-error","첫 번째 사람: "+a.error);
     var b=getPerson("gh-b",{defaultName:"두 번째 분"});
-    if(b.error) return showError("gunghap-error","두 번째 사람: "+b.error);
+    if(b.error) return showError("gunghap-error","상대 정보: "+b.error);
     var aEl=STEMS[a.saju.day.stem].el, bEl=STEMS[b.saju.day.stem].el;
     var rel=elRelation(aEl,bEl);
     var score=62;
@@ -1621,12 +1763,14 @@
     $("re-situation-label").textContent="헤어진 지 얼마나 됐어요?";
     $("re-situation").innerHTML='<option value="한 달 이내">한 달 이내</option><option value="1~6개월">1~6개월</option><option value="6개월~1년">6개월~1년</option><option value="1년 이상">1년 이상</option>';
     $("reunion-submit").textContent="재회운 보기";
+    if(profile) $("reunion-form").dispatchEvent(new Event("submit",{cancelable:true}));
   });
   $("re-mode-ma").addEventListener("click",function(){
     reMode="결혼운"; setToggle("re-mode-re","re-mode-ma",false);
     $("re-situation-label").textContent="지금 연애 상태는요?";
     $("re-situation").innerHTML='<option value="연애 중">연애 중이에요</option><option value="썸 타는 중">썸 타는 중이에요</option><option value="솔로">솔로예요</option>';
     $("reunion-submit").textContent="결혼운 보기";
+    if(profile) $("reunion-form").dispatchEvent(new Event("submit",{cancelable:true}));
   });
   $("reunion-form").addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -1705,7 +1849,9 @@
       weak:"혼자 있을 때 충전되는 타입이에요. 관계는 양보다 질, 소수와 깊게 가는 게 맞아요.",
       tip:"고마움과 미안함을 그때그때 말로 전해보세요. 관계운이 눈에 띄게 올라가요."}
   };
-  var getTopic=initChips("topics-chips",Object.keys(TOPIC_DEFS));
+  var getTopic=initChips("topics-chips",Object.keys(TOPIC_DEFS),function(){
+    if(profile) $("topics-form").dispatchEvent(new Event("submit",{cancelable:true}));
+  });
   $("topics-form").addEventListener("submit",function(ev){
     ev.preventDefault();
     hideError("topics-error");
@@ -2083,9 +2229,10 @@
     chatStarted=true;
     chatTurn=0;
     $("chat-log").innerHTML="";
+    var who=profile?profile.name+"님, ":"";
     addChat("wola",directMode
-      ? "직설 모드로 상담할게. 돌려 말하지 않을 테니, 너도 솔직하게 말해봐. 무슨 고민이야?"
-      : "어서 와. 달빛 아래 앉아봐. 오늘은 어떤 마음으로 왔어?");
+      ? who+"직설 모드로 상담할게. 돌려 말하지 않을 테니, 너도 솔직하게 말해봐. 무슨 고민이야?"
+      : who+"어서 와. 달빛 아래 앉아봐. 오늘은 어떤 마음으로 왔어?");
   }
   (function(){
     var quicks=["연애 고민이 있어","돈 걱정이 커","이직을 고민 중이야","요즘 너무 지쳐","결정을 못 하겠어"];
