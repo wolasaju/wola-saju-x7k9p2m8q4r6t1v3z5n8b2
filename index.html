@@ -49,8 +49,8 @@
   /* 넓은 빛줄기 본체: 달을 꼭짓점으로 왼쪽 아래로 벌어지는 쐐기 */
   .gate::before{
     background:conic-gradient(from 178deg at 86% 8%,
-      transparent 0deg,rgba(255,238,185,.08) 7deg,rgba(255,243,200,.34) 22deg,
-      rgba(222,233,255,.17) 34deg,transparent 50deg);
+      transparent 0deg,rgba(255,238,185,.17) 7deg,rgba(255,243,200,.60) 22deg,
+      rgba(222,233,255,.32) 34deg,transparent 50deg);
     -webkit-mask-image:radial-gradient(circle at 86% 8%,#000 0%,rgba(0,0,0,.88) 40%,transparent 78%);
     mask-image:radial-gradient(circle at 86% 8%,#000 0%,rgba(0,0,0,.88) 40%,transparent 78%);
     filter:blur(7px);
@@ -59,10 +59,10 @@
   /* 좁고 밝은 심 + 달 후광 + 화면 전체가 살짝 밝아지는 번짐 */
   .gate::after{
     background:
-      radial-gradient(circle at 86% 8%,rgba(255,250,222,.55),rgba(255,240,192,.18) 13%,transparent 27%),
+      radial-gradient(circle at 86% 8%,rgba(255,250,222,.88),rgba(255,240,192,.34) 13%,transparent 27%),
       conic-gradient(from 190deg at 86% 8%,
-        transparent 0deg,rgba(255,247,208,.30) 10deg,transparent 21deg),
-      radial-gradient(ellipse 95% 72% at 84% 0%,rgba(255,244,202,.16),transparent 70%);
+        transparent 0deg,rgba(255,247,208,.55) 10deg,transparent 21deg),
+      radial-gradient(ellipse 95% 72% at 84% 0%,rgba(255,244,202,.30),transparent 70%);
     -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 90%);
     mask-image:linear-gradient(180deg,#000 0%,#000 52%,transparent 90%);
     filter:blur(4px);
@@ -83,7 +83,7 @@
     88%,100%{opacity:0;transform:rotate(1.8deg) scale(1.04)}
   }
   @media (prefers-reduced-motion:reduce){
-    .gate::before,.gate::after{animation:none;opacity:.35;transform:none}
+    .gate::before,.gate::after{animation:none;opacity:.6;transform:none}
   }
   .gate .g-kicker{
     margin:0 0 12px;color:#ecd28f;font-size:14px;font-weight:700;
