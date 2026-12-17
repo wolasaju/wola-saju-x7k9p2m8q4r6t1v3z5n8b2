@@ -465,6 +465,27 @@
     font-size:clamp(30px,8vw,36px);line-height:1.3;letter-spacing:-.01em;word-break:keep-all;
   }
   .list-desc{margin:10px 0 0;color:var(--muted);font-size:16px;line-height:1.75;word-break:keep-all}
+  /* 운명 입력이 먼저인 메뉴를 눌렀을 때 뜨는 안내 */
+  .need-notice{
+    display:flex;align-items:center;gap:13px;margin-top:22px;padding:16px 18px;
+    border-radius:16px;background:linear-gradient(160deg,var(--navy2),var(--navy));
+    color:#f7efdb;box-shadow:0 10px 24px rgba(16,26,51,.22);
+  }
+  .need-notice .nn-moon{
+    flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+    border:1px solid rgba(201,164,78,.75);color:#ecd28f;
+    display:flex;align-items:center;justify-content:center;font-size:19px;line-height:1;
+  }
+  .need-notice .nn-main{
+    display:block;font-family:"Noto Serif KR",serif;font-size:17.5px;
+    font-weight:900;line-height:1.45;word-break:keep-all;
+  }
+  .need-notice .nn-sub{
+    display:block;margin-top:3px;font-size:13.5px;line-height:1.6;
+    color:#cdd6ee;word-break:keep-all;
+  }
+  .need-notice.pop{animation:need-pop .45s ease both}
+  @keyframes need-pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
   .new-person{
     display:block;width:100%;text-align:left;border:0;margin-top:20px;
     background:var(--gold);color:#fffaf0;border-radius:14px;padding:20px;
@@ -561,6 +582,7 @@
   .direct-list{display:grid;gap:12px;margin-top:14px}
   @media (prefers-reduced-motion:reduce){
     .wola-photo,.wola-photo .sparkle{animation:none}
+    .need-notice.pop{animation:none}
   }
 
 </style>
@@ -668,6 +690,13 @@
   <!-- 사주 풀이 / 내 정보 입력 -->
   <section class="screen" id="screen-saju">
     <div id="entry-intro">
+      <div class="need-notice" id="need-notice" role="status" aria-live="polite" hidden>
+        <span class="nn-moon" aria-hidden="true">☾</span>
+        <span>
+          <span class="nn-main">운명을 입력해야 풀이가 나옵니다.</span>
+          <span class="nn-sub" id="need-notice-sub"></span>
+        </span>
+      </div>
       <h1 class="list-title" id="entry-title">누구 사주를 볼까요?</h1>
       <p class="list-desc" id="entry-desc">이름과 생년월일시를 한 번만 입력하면 그 사람 사주가 쭉 펼쳐져요. 오늘 운세부터 토정비결, 다음 인연까지 다시 입력할 필요 없어요.</p>
       <div class="wola-guide">
@@ -1278,6 +1307,7 @@
   var directMode=false;
   var profile=null;        /* 한 번 입력한 내 정보 (세션 안에서만 유지) */
   var pendingTarget=null;  /* 입력 후 바로 열어줄 풀이 */
+  var needInputFor=null;   /* 운명 입력이 먼저라 입력 화면으로 온 메뉴 */
   var pendingAnchor=null;  /* 입력 후 바로 내려갈 섹션 */
   var anchorScrollPending=false;
   var editingProfile=false;
@@ -1301,6 +1331,18 @@
     $("head-guide-msg").textContent=g[1];
     $("head-guide").classList.toggle("flip",key==="next"||key==="worry"||key==="direct");
   }
+  function renderNeedNotice(){
+    var box=$("need-notice");
+    if(!needInputFor || profile){ box.hidden=true; return; }
+    var label=(needInputFor!=="hub" && SCREENS[needInputFor]) ? SCREENS[needInputFor][0] : "";
+    $("need-notice-sub").textContent=label
+      ? "고른 메뉴 ‘"+label+"’는 운명을 입력한 뒤 바로 펼쳐줄게요. 아래 운명 입력하기를 눌러 주세요."
+      : "아래 운명 입력하기를 눌러 이름과 생년월일시를 입력하면 풀이가 바로 펼쳐져요.";
+    box.hidden=false;
+    box.classList.remove("pop");
+    void box.offsetWidth; /* 같은 메뉴를 다시 눌러도 안내가 다시 뜨도록 */
+    box.classList.add("pop");
+  }
   function showScreen(key){
     if(key==="entry"){
       editingProfile=!!profile;
@@ -1309,6 +1351,7 @@
       var sc=document.querySelectorAll(".screen");
       for(var i=0;i<sc.length;i++) sc[i].hidden=sc[i].id!=="screen-saju";
       $("entry-intro").hidden=editingProfile;
+      renderNeedNotice();
       $("form").hidden=!(editingProfile||entryFormOpen);
       $("result").innerHTML="";
       $("entry-submit").textContent=editingProfile?"저장하고 사주 보기":"사주 펼쳐보기";
@@ -1318,9 +1361,12 @@
     }
     if(!profile && !FREE_SCREENS[key]){
       pendingTarget=(key==="hub"?null:key);
+      needInputFor=key;
       showScreen("entry");
       return;
     }
+    needInputFor=null;
+    $("need-notice").hidden=true;
     document.body.setAttribute("data-screen",key);
     $("gate").hidden=true;
     $("app").hidden=false;
@@ -1367,12 +1413,14 @@
       +(profile.time==="모름"?" · 시각 모름":" · "+profile.time)+" · "+profile.gender;
   }
   function resetToGate(){
+    needInputFor=null;
+    $("need-notice").hidden=true;
     $("gate").hidden=false;
     $("app").hidden=true;
     window.scrollTo(0,0);
   }
   function clearProfile(){
-    profile=null; pendingTarget=null; pendingAnchor=null; editingProfile=false; entryFormOpen=false;
+    profile=null; pendingTarget=null; pendingAnchor=null; needInputFor=null; editingProfile=false; entryFormOpen=false;
     document.body.classList.remove("has-profile");
     var forms=document.querySelectorAll("form");
     for(var i=0;i<forms.length;i++) forms[i].reset();
@@ -1401,7 +1449,7 @@
     if(an) goAnchor(an.getAttribute("data-anchor-screen"),an.getAttribute("data-anchor"));
   });
   $("gate-enter").addEventListener("click",function(){
-    if(profile) showScreen("hub"); else { pendingTarget=null; pendingAnchor=null; entryFormOpen=false; showScreen("entry"); }
+    if(profile) showScreen("hub"); else { pendingTarget=null; pendingAnchor=null; needInputFor=null; entryFormOpen=false; showScreen("entry"); }
   });
   $("chip-gate").addEventListener("click",resetToGate);
   $("entry-new").addEventListener("click",function(){
