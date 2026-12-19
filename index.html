@@ -580,6 +580,148 @@
   .seun-card .hj .nm{font-size:15px;font-weight:700}
   .seun-card p{margin:6px 0 0;color:var(--muted);font-size:13.5px;line-height:1.7}
   .direct-list{display:grid;gap:12px;margin-top:14px}
+  /* ---------- 8개국 운세 · 여권 도장 ---------- */
+  .passport{
+    background:linear-gradient(160deg,var(--navy2),var(--navy));color:#f5ecd7;
+    border-radius:18px;padding:20px 18px;margin-top:24px;
+    box-shadow:0 12px 28px rgba(16,26,51,.25);
+  }
+  .passport .pp-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .passport .pp-title{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;margin:0}
+  .passport .pp-count{font-size:13.5px;font-weight:700;color:#ecd28f;white-space:nowrap}
+  .passport .pp-sub{margin:6px 0 0;font-size:13.5px;line-height:1.65;color:#cdd6ee;word-break:keep-all}
+  .pp-stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  .pp-stamp{
+    aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(205,214,238,.45);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    color:rgba(205,214,238,.65);text-align:center;padding:4px;
+  }
+  .pp-stamp .pp-seal{font-family:"Noto Serif KR",serif;font-size:clamp(17px,5vw,22px);font-weight:900;line-height:1.15}
+  .pp-stamp .pp-name{font-size:11px;font-weight:700;line-height:1.3;word-break:keep-all}
+  .pp-stamp.got{
+    border:2px solid var(--gold-soft);color:#ecd28f;
+    background:radial-gradient(circle,rgba(201,164,78,.22),rgba(201,164,78,.05) 70%);
+    box-shadow:inset 0 0 0 3px rgba(16,26,51,.55),inset 0 0 0 4.5px rgba(201,164,78,.55);
+    animation:stamp-in .45s ease both;
+  }
+  .pp-stamp.got:nth-child(odd){transform:rotate(-6deg)}
+  .pp-stamp.got:nth-child(even){transform:rotate(5deg)}
+  @keyframes stamp-in{0%{opacity:0;scale:1.7}60%{opacity:1;scale:.94}100%{opacity:1;scale:1}}
+  .passport .pp-done{margin:14px 0 0;text-align:center;font-family:"Noto Serif KR",serif;
+    font-size:16px;font-weight:900;color:#ecd28f;word-break:keep-all}
+  .world-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+  .world-card{
+    text-align:left;background:var(--paper);border:1px solid #e9e0ca;border-radius:16px;
+    padding:16px 15px;color:var(--ink);box-shadow:0 2px 12px rgba(90,70,20,.06);
+    display:flex;flex-direction:column;gap:3px;min-height:0;
+  }
+  .world-card .wc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .world-card .wc-country{font-family:"Noto Serif KR",serif;font-size:18px;font-weight:900}
+  .world-card .wc-seal{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:1.5px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Noto Serif KR",serif;font-size:14px;font-weight:900;color:var(--muted);
+  }
+  .world-card.got .wc-seal{border:2px solid var(--gold);color:var(--gold);background:#efe4c8;transform:rotate(-8deg)}
+  .world-card .wc-ritual{font-size:14.5px;font-weight:700;color:#7c5f16}
+  .world-card .wc-desc{font-size:13px;line-height:1.6;color:var(--muted);word-break:keep-all}
+  .world-card.active{box-shadow:inset 0 0 0 2px var(--gold-soft),0 2px 12px rgba(90,70,20,.08)}
+  .world-card:active{transform:translateY(1px)}
+  .world-stage{margin-top:18px}
+  .world-stage:empty{margin-top:0}
+  .ritual-visual{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0 4px;text-align:center}
+  .ritual-status{font-weight:900;color:#7c5f16;font-size:16px;margin:0;word-break:keep-all;line-height:1.6}
+  .ritual-btn{
+    border:0;border-radius:14px;padding:15px 26px;background:var(--gold);color:#fffaf0;
+    font-size:16.5px;font-weight:900;box-shadow:0 6px 18px rgba(154,123,45,.28);min-height:52px;
+  }
+  .ritual-btn:active{transform:translateY(1px)}
+  .ritual-btn:disabled{opacity:.55;cursor:default}
+  .stamp-note{margin:14px 0 0;text-align:center;font-size:14px;font-weight:900;color:var(--gold);word-break:keep-all}
+  /* 오미쿠지·영첨 통 */
+  .stick-box{
+    width:104px;height:132px;border-radius:14px 14px 18px 18px;position:relative;
+    background:linear-gradient(170deg,#a4713a,#7c5226);
+    box-shadow:inset 0 0 0 3px rgba(60,38,10,.35),0 10px 22px rgba(90,60,20,.25);
+    display:flex;align-items:center;justify-content:center;color:#f7e8c8;
+    font-family:"Noto Serif KR",serif;font-weight:900;font-size:26px;letter-spacing:.1em;
+  }
+  .stick-box::before{content:"";position:absolute;top:-26px;left:50%;transform:translateX(-50%);
+    width:74px;height:34px;border-radius:8px 8px 0 0;
+    background:repeating-linear-gradient(90deg,#e8d5a8 0 7px,#c9ab6d 7px 9px);
+    box-shadow:inset 0 -8px 10px rgba(90,60,20,.35)}
+  .stick-box.shaking{animation:box-shake .55s ease-in-out}
+  @keyframes box-shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-9deg) translateY(-4px)}
+    45%{transform:rotate(8deg)}70%{transform:rotate(-6deg) translateY(-3px)}}
+  .fortune-paper{
+    width:100%;max-width:340px;background:#fffdf6;border:1px solid var(--line);border-radius:6px;
+    padding:20px 18px;box-shadow:0 8px 20px rgba(90,70,20,.12);position:relative;
+  }
+  .fortune-paper::before{content:"";position:absolute;inset:7px;border:1px solid #e6d9b8;border-radius:4px;pointer-events:none}
+  .fortune-paper .fp-grade{font-family:"Noto Serif KR",serif;font-size:34px;font-weight:900;color:#b3402e;margin:0;line-height:1.3}
+  .fortune-paper .fp-no{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 4px}
+  .fortune-paper .fp-poem{font-family:"Noto Serif KR",serif;font-size:16px;line-height:1.9;margin:10px 0 0;word-break:keep-all}
+  .fortune-rows{display:grid;gap:8px;margin-top:16px;text-align:left}
+  .fortune-rows .fr{display:grid;grid-template-columns:52px 1fr;gap:10px;font-size:14.5px;line-height:1.65}
+  .fortune-rows .fr b{color:#7c5f16}
+  /* 쟈오베이 */
+  .bei-row{display:flex;gap:26px;justify-content:center;padding:8px 0}
+  .bei{width:64px;height:96px;position:relative}
+  .bei .half{position:absolute;inset:0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%}
+  .bei .flat{background:linear-gradient(160deg,#d98a4b,#b4652c);box-shadow:inset 0 -6px 0 rgba(90,45,10,.35),0 8px 16px rgba(90,60,20,.22)}
+  .bei .round{background:radial-gradient(ellipse at 38% 30%,#e8a869,#a85a24 72%);box-shadow:0 10px 18px rgba(90,60,20,.28)}
+  .bei.tossing{animation:bei-toss .7s ease both}
+  .bei.tossing.b2{animation-delay:.08s}
+  @keyframes bei-toss{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-52px) rotate(200deg)}
+    75%{transform:translateY(4px) rotate(345deg)}100%{transform:translateY(0) rotate(360deg)}}
+  /* 포춘 쿠키 */
+  .cookie-wrap{position:relative;width:190px;height:120px}
+  .cookie-half{position:absolute;top:8px;width:98px;height:104px;transition:transform .6s ease}
+  .cookie-half.left{left:0;border-radius:100px 12px 60px 90px/90px 20px 70px 80px;
+    background:radial-gradient(circle at 70% 40%,#eec27e,#cf943f 75%);transform-origin:90% 60%}
+  .cookie-half.right{right:0;border-radius:12px 100px 90px 60px/20px 90px 80px 70px;
+    background:radial-gradient(circle at 30% 40%,#f2cb8c,#d69c46 75%);transform-origin:10% 60%}
+  .cookie-wrap.open .cookie-half.left{transform:translateX(-34px) rotate(-16deg)}
+  .cookie-wrap.open .cookie-half.right{transform:translateX(34px) rotate(16deg)}
+  .cookie-slip{
+    position:absolute;left:50%;top:24px;transform:translateX(-50%) scaleX(.2);opacity:0;
+    width:250px;max-width:78vw;background:#fffdf6;border:1px solid var(--line);border-radius:4px;
+    padding:12px 14px;font-size:14.5px;line-height:1.65;box-shadow:0 8px 18px rgba(90,70,20,.16);
+    transition:all .55s ease .15s;z-index:2;word-break:keep-all;
+  }
+  .cookie-wrap.open .cookie-slip{transform:translateX(-50%) scaleX(1);opacity:1}
+  .cookie-slip .cs-en{font-family:"Noto Serif KR",serif;font-weight:700;display:block}
+  .cookie-slip .cs-ko{color:var(--muted);font-size:13.5px;display:block;margin-top:3px}
+  .cookie-slip .cs-num{color:#7c5f16;font-weight:900;font-size:13px;display:block;margin-top:7px;letter-spacing:.08em}
+  /* 납 붓기 · 커피 점 */
+  .pour-bowl{width:150px;height:150px;border-radius:50%;position:relative;
+    background:radial-gradient(circle,#3d4a6b 0 58%,#232f4d 59% 100%);
+    box-shadow:inset 0 0 0 6px rgba(201,164,78,.5),0 12px 24px rgba(16,26,51,.3);
+    display:flex;align-items:center;justify-content:center}
+  .pour-shape{color:#e9eef7;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));animation:shape-in .8s ease both}
+  @keyframes shape-in{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  .coffee-cup{width:158px;height:158px;border-radius:50%;position:relative;
+    background:radial-gradient(circle,#fffdf6 0 62%,#efe4c8 63% 100%);
+    box-shadow:inset 0 0 0 5px #e3d3a8,0 12px 24px rgba(90,70,20,.2)}
+  .coffee-grounds{position:absolute;inset:16px;border-radius:50%;
+    background:radial-gradient(circle at 50% 55%,rgba(74,48,28,.9),rgba(74,48,28,.55) 55%,rgba(74,48,28,.18) 78%,transparent 92%)}
+  .coffee-mark{position:absolute;transform:translate(-50%,-50%);color:#f7e8c8;
+    font-family:"Noto Serif KR",serif;font-weight:900;text-shadow:0 1px 4px rgba(40,24,8,.8)}
+  /* 포도 12알 */
+  .grape-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:340px}
+  .grape{
+    aspect-ratio:1;border:0;border-radius:50%;min-height:0;padding:2px;
+    background:radial-gradient(circle at 34% 28%,#9a7fc4,#5b4390 72%);
+    color:#fff;font-size:13px;font-weight:900;line-height:1.3;word-break:keep-all;
+    box-shadow:0 6px 14px rgba(70,50,120,.3);
+  }
+  .grape:active{transform:scale(.94)}
+  .grape.eaten{background:radial-gradient(circle at 40% 32%,#f3ecd9,#e0d2ac 78%);color:#7c5f16;box-shadow:inset 0 0 0 2px #d9c88f}
+  .grape.sour{background:radial-gradient(circle at 40% 32%,#eef0d8,#cfd49a 78%);color:#5c6428;box-shadow:inset 0 0 0 2px #bcc27e}
+  @media (prefers-reduced-motion:reduce){
+    .pp-stamp.got,.stick-box.shaking,.bei.tossing,.pour-shape{animation:none}
+    .cookie-half,.cookie-slip{transition:none}
+  }
   @media (prefers-reduced-motion:reduce){
     .wola-photo,.wola-photo .sparkle{animation:none}
     .need-notice.pop{animation:none}
@@ -614,9 +756,12 @@
         <button type="button" data-go="dream">해몽</button>
         <button type="button" data-go="worry">고민 맞춤</button>
       </div>
+      <div class="g-chip-row">
+        <button type="button" data-go="world">8개국 운세 · 여권 도장 모으기</button>
+      </div>
     </nav>
     <button type="button" class="g-enter" id="gate-enter">문 열고 들어가기</button>
-    <p class="g-hint">한 번만 입력하면 전부 펼쳐져요 · 타로는 바로 뽑기</p>
+    <p class="g-hint">한 번만 입력하면 전부 펼쳐져요 · 타로와 8개국 운세는 바로 뽑기</p>
   </div>
 </section>
 
@@ -643,6 +788,7 @@
     <button type="button" data-go="night">밤 기록</button>
     <button type="button" data-go="direct">직설 모드</button>
     <button type="button" data-anchor="anchor-deep" data-anchor-screen="saju">심층 풀이</button>
+    <button type="button" data-go="world">8개국 운세</button>
   </nav>
   <div class="screen-head">
     <h1 id="screen-title">사주 풀이</h1>
@@ -681,6 +827,7 @@
       <button type="button" data-go="reunion">재회운·결혼운</button>
       <button type="button" data-go="flow3">3년 흐름</button>
       <button type="button" data-go="character">오행 캐릭터</button>
+      <button type="button" data-go="world">8개국 운세</button>
       <button type="button" id="direct-toggle" aria-pressed="false"><span id="direct-label">직설 모드 꺼짐</span></button>
       <button type="button" id="hub-edit">정보 바꾸기</button>
       <button type="button" id="hub-gate">대문으로</button>
@@ -708,6 +855,7 @@
         <span class="np-sub">이름과 생년월일시를 입력하면 바로 사주를 볼 수 있어요</span>
       </button>
       <button type="button" class="tarot-shortcut" data-go="tarot">타로 바로 뽑기 ›</button>
+      <button type="button" class="tarot-shortcut" data-go="world">8개국 운세 · 여권 도장 모으기 ›</button>
     </div>
     <form class="card" id="form" novalidate autocomplete="off" hidden>
       <div class="error" id="error" role="alert"></div>
@@ -1019,6 +1167,21 @@
     </div>
   </section>
 
+  <!-- 8개국 운세 · 여권 도장 -->
+  <section class="screen" id="screen-world" hidden>
+    <div class="passport" aria-label="운세 여권">
+      <div class="pp-head">
+        <p class="pp-title">월아 운세 여권</p>
+        <span class="pp-count" id="pp-count">도장 0 / 8</span>
+      </div>
+      <p class="pp-sub">나라마다 다른 방식으로 운세를 보고, 볼 때마다 여권에 도장이 찍혀요. 여덟 나라를 다 돌면 여권이 완성돼요.</p>
+      <div class="pp-stamps" id="pp-stamps"></div>
+      <p class="pp-done" id="pp-done" hidden>여덟 나라 도장 완성! 달빛 아래 세계 일주, 무사히 마쳤어.</p>
+    </div>
+    <div class="world-grid" id="world-grid" role="group" aria-label="나라 고르기"></div>
+    <div class="world-stage" id="world-stage" aria-live="polite"></div>
+  </section>
+
   <p class="foot">풀이는 재미와 참고로 봐주세요.<br />중요한 결정은 스스로의 판단을 먼저 믿어주세요.</p>
 </main>
 </div>
@@ -1282,7 +1445,8 @@
     consult:["월아와 상담","편하게 말해봐. 월아가 곁에서 들어줄게."],
     lovebook:["연애 비책 18","사랑을 지키는 열여덟 가지 마음가짐이야."],
     night:["월아와 밤 기록","오늘 하루를 한 줄로 남기면 밤 편지를 써줄게."],
-    direct:["월아 직설 모드","부드러운 풀이 말고, 핵심만 세게 듣고 싶을 때 켜봐."]
+    direct:["월아 직설 모드","부드러운 풀이 말고, 핵심만 세게 듣고 싶을 때 켜봐."],
+    world:["8개국 운세","나라마다 다른 방식으로 운세를 보고 여권 도장을 모아봐."]
   };
   /* 화면마다 섹션 곁에 서는 월아 말풍선 */
   var GUIDES = {
@@ -1302,7 +1466,8 @@
     consult:["wave","궁금한 게 있으면 편하게 물어봐. 네 명식을 근거로 답해줄게!"],
     lovebook:["smile","다음 인연 봤으면 이제 실전이야. 연애 비책을 단계별로 준비했어!"],
     night:["smile","하루 마무리할 때 밤 기록에 한 줄만 적어줘. 오늘 흐름이랑 연결해서 코멘트해줄게!"],
-    direct:["think","부드러운 풀이는 여기까지. 핵심만 세게 듣고 싶으면 직설 모드를 켜봐. 아프면 맞는 말이야."]
+    direct:["think","부드러운 풀이는 여기까지. 핵심만 세게 듣고 싶으면 직설 모드를 켜봐. 아프면 맞는 말이야."],
+    world:["smile","여덟 나라 운세를 한 바퀴 돌아보자. 볼 때마다 여권에 도장이 찍히니까, 다 모아봐!"]
   };
   var directMode=false;
   var profile=null;        /* 한 번 입력한 내 정보 (세션 안에서만 유지) */
@@ -1312,7 +1477,7 @@
   var anchorScrollPending=false;
   var editingProfile=false;
   var entryFormOpen=false;
-  var FREE_SCREENS={tarot:1,dream:1,lovebook:1,night:1};
+  var FREE_SCREENS={tarot:1,dream:1,lovebook:1,night:1,world:1};
   var AUTO_FORMS={today:"today-form",tojeong:"tojeong-form",next:"next-form",
     flow3:"flow3-form",guin:"guin-form",character:"character-form",
     topics:"topics-form",reunion:"reunion-form"};
@@ -1440,6 +1605,7 @@
     chatStarted=false;
     $("chat-log").innerHTML="";
     resetLovebook();
+    resetWorld();
     setDirectMode(false);
   }
   document.addEventListener("click",function(ev){
@@ -3055,6 +3221,464 @@
     });
     box.scrollIntoView({behavior:"smooth",block:"start"});
   });
+  /* ================= 8개국 운세 · 여권 도장 ================= */
+  var COUNTRIES=[
+    {id:"korea",country:"한국",seal:"韓",ritual:"사주 풀이",desc:"태어난 날의 기운으로 오늘을 읽어요"},
+    {id:"japan",country:"일본",seal:"日",ritual:"오미쿠지",desc:"신사에서 운세 종이를 뽑아요"},
+    {id:"china",country:"중국",seal:"中",ritual:"관음 영첨",desc:"대나무 통을 흔들어 첨을 뽑아요"},
+    {id:"taiwan",country:"대만",seal:"臺",ritual:"쟈오베이",desc:"반달 블록 두 개를 던져 답을 받아요"},
+    {id:"usa",country:"미국",seal:"美",ritual:"포춘 쿠키",desc:"쿠키를 깨면 운세 쪽지가 나와요"},
+    {id:"germany",country:"독일",seal:"德",ritual:"납 붓기",desc:"녹인 납을 물에 부어 모양을 봐요"},
+    {id:"turkiye",country:"튀르키예",seal:"튀",ritual:"커피 점",desc:"커피 찌꺼기 무늬를 읽어요"},
+    {id:"spain",country:"스페인",seal:"西",ritual:"포도 12알",desc:"종소리에 맞춰 포도 열두 알을 먹어요"}
+  ];
+  var worldStamps={}, worldCurrent=null;
+  function countryById(id){
+    for(var i=0;i<COUNTRIES.length;i++) if(COUNTRIES[i].id===id) return COUNTRIES[i];
+    return null;
+  }
+  function renderPassport(){
+    var got=0,html="";
+    COUNTRIES.forEach(function(c){
+      var has=!!worldStamps[c.id];
+      if(has) got++;
+      html+='<div class="pp-stamp'+(has?" got":"")+'"><span class="pp-seal">'+c.seal+'</span>'
+        +'<span class="pp-name">'+c.country+'</span></div>';
+    });
+    $("pp-stamps").innerHTML=html;
+    $("pp-count").textContent="도장 "+got+" / 8";
+    $("pp-done").hidden=got<8;
+  }
+  function renderWorldGrid(){
+    $("world-grid").innerHTML=COUNTRIES.map(function(c){
+      return '<button type="button" class="world-card'+(worldStamps[c.id]?" got":"")
+        +(worldCurrent===c.id?" active":"")+'" data-country="'+c.id+'">'
+        +'<span class="wc-top"><span class="wc-country">'+c.country+'</span>'
+        +'<span class="wc-seal" aria-hidden="true">'+c.seal+'</span></span>'
+        +'<span class="wc-ritual">'+c.ritual+'</span>'
+        +'<span class="wc-desc">'+c.desc+(worldStamps[c.id]?" · 도장 완료":"")+'</span></button>';
+    }).join("");
+    var cards=$("world-grid").querySelectorAll("[data-country]");
+    for(var i=0;i<cards.length;i++){
+      cards[i].addEventListener("click",function(){ selectCountry(this.getAttribute("data-country")); });
+    }
+  }
+  function stampCountry(id){
+    var isNew=!worldStamps[id];
+    worldStamps[id]=true;
+    renderPassport(); renderWorldGrid();
+    var note=$("stamp-note");
+    if(note){
+      var c=countryById(id), got=Object.keys(worldStamps).length;
+      note.textContent=isNew
+        ? "여권에 "+c.country+" 도장 찍혔어! ("+got+"/8)"+(got===8?" 여덟 나라 완성!":"")
+        : c.country+" 도장은 이미 여권에 있어. ("+got+"/8)";
+    }
+    return isNew;
+  }
+  function resetWorld(){
+    worldStamps={}; worldCurrent=null;
+    renderPassport(); renderWorldGrid();
+    $("world-stage").innerHTML='<div class="card"><p class="ritual-status">가고 싶은 나라를 골라봐. 운세를 볼 때마다 여권에 도장이 찍혀.</p></div>';
+  }
+  function stageShell(c,intro){
+    return '<div class="card"><p class="person-head">'+c.country+' · '+c.ritual+'</p>'
+      +'<p class="block-desc">'+intro+'</p><div id="ritual-body"></div>'
+      +'<p class="stamp-note" id="stamp-note"></p></div>';
+  }
+  function selectCountry(id){
+    worldCurrent=id;
+    renderWorldGrid();
+    var c=countryById(id);
+    var stage=$("world-stage");
+    if(id==="korea") stage.innerHTML=stageShell(c,"한국에서는 태어난 년·월·일·시의 여덟 글자로 운명을 읽어. 네 사주 기운으로 오늘을 펼쳐줄게.");
+    else if(id==="japan") stage.innerHTML=stageShell(c,"일본 신사에서는 오미쿠지 종이를 뽑아 한 해 운세를 봐. 통을 흔들어 한 장 뽑아봐.");
+    else if(id==="china") stage.innerHTML=stageShell(c,"중국 관음전에서는 대나무 통을 흔들어 첨 하나를 떨어뜨리고, 그 번호의 시구를 읽어. 마음속 소원을 떠올리며 흔들어봐.");
+    else if(id==="taiwan") stage.innerHTML=stageShell(c,"대만에서는 반달 모양 블록 두 개를 던져 신의 답을 받아. 질문을 떠올리고 세 번 던져봐.");
+    else if(id==="usa") stage.innerHTML=stageShell(c,"미국 중국음식점의 포춘 쿠키를 깨면 작은 운세 쪽지가 나와. 쿠키를 눌러 깨봐.");
+    else if(id==="germany") stage.innerHTML=stageShell(c,"독일에서는 새해에 녹인 납을 찬물에 부어 굳은 모양으로 한 해를 점쳐. 요즘은 왁스로 대신하기도 해.");
+    else if(id==="turkiye") stage.innerHTML=stageShell(c,"튀르키예에서는 진한 커피를 마신 뒤 잔을 뒤집어, 찌꺼기가 만든 무늬를 읽어.");
+    else if(id==="spain") stage.innerHTML=stageShell(c,"스페인에서는 새해 종이 열두 번 울릴 때 포도 열두 알을 하나씩 먹어. 한 알이 한 달의 행운이야. 열두 알 다 먹어봐.");
+    RITUALS[id]();
+    stage.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function rnd(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function fortuneRows(rows){
+    return '<div class="fortune-rows">'+rows.map(function(r){
+      return '<div class="fr"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';
+    }).join("")+'</div>';
+  }
+
+  /* --- 한국 사주 --- */
+  function ritualKorea(){
+    var body=$("ritual-body");
+    body.innerHTML='<div class="ritual-visual"><p class="ritual-status">'
+      +(profile?esc(profile.name)+"님의 사주로 오늘 기운을 읽어줄게.":"운명을 입력하면 네 사주로, 지금은 오늘의 기운으로 읽어줄게.")
+      +'</p><button type="button" class="ritual-btn" id="kr-go">오늘 기운 펼치기</button>'
+      +'<div id="kr-result" style="width:100%"></div></div>';
+    $("kr-go").addEventListener("click",function(){
+      var now=new Date();
+      var today=computeSaju({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()},12);
+      var todayEl=STEMS[today.day.stem].el;
+      var html,myEl;
+      var relationLines=[
+        "오늘은 내 기운과 같은 결이 흐르는 날이야. 내 페이스대로 밀고 가도 좋아.",
+        "오늘은 내 기운이 밖으로 흘러 표현이 잘 되는 날이야. 하고 싶은 말을 꺼내봐.",
+        "오늘은 손에 잡히는 결과가 따라오는 날이야. 미뤄둔 일을 처리하기 좋아.",
+        "오늘은 책임과 약속이 나를 단단하게 만드는 날이야. 무리만 하지 마.",
+        "오늘은 나를 채워주는 기운이 들어오는 날이야. 배우고 쉬는 시간이 약이 돼."
+      ];
+      if(profile){
+        var saju=computeSaju(profile.solar,profile.hour);
+        var stats=chartStats(saju);
+        myEl=STEMS[saju.day.stem].el;
+        var rel=((todayEl-myEl)%5+5)%5;
+        html='<div class="r-head"><p class="who">'+esc(profile.name)+'님의 오늘</p>'
+          +'<p class="meta">일간 '+STEMS[saju.day.stem].h+STEMS[saju.day.stem].hanja
+          +' · 오늘은 '+STEMS[today.day.stem].h+BRANCHES[today.day.branch].h+'일</p></div>'
+          +'<div class="chips"><span class="chip">내 기운 '+ELEMENTS[myEl].name+'('+ELEMENTS[myEl].hanja+')</span>'
+          +'<span class="chip">강한 기운 '+ELEMENTS[stats.maxEl].name+'</span>'
+          +'<span class="chip">채울 기운 '+ELEMENTS[stats.minEl].name+'</span></div>'
+          +'<div class="prose" style="margin-top:16px;text-align:left"><p>'+relationLines[rel]+'</p>'
+          +'<p>'+DAY_MASTER[saju.day.stem]+'</p>'
+          +'<p>오늘의 행운 색은 <strong>'+ELEMENTS[todayEl].color+'</strong>, 행운 방향은 <strong>'+ELEMENTS[todayEl].dir+'</strong>이야.</p></div>'
+          +'<div class="link-row" style="justify-content:center"><button type="button" data-go="saju">내 사주 전체 보기</button>'
+          +'<button type="button" data-go="today">오늘 운세 자세히</button></div>';
+      }else{
+        myEl=todayEl;
+        html='<div class="r-head"><p class="who">오늘의 기운은 '+ELEMENTS[todayEl].name+'('+ELEMENTS[todayEl].hanja+')</p>'
+          +'<p class="meta">오늘은 '+STEMS[today.day.stem].h+BRANCHES[today.day.branch].h+'일 · '+ELEMENTS[todayEl].trait+'</p></div>'
+          +'<div class="prose" style="margin-top:16px;text-align:left"><p>오늘은 <strong>'+ELEMENTS[todayEl].keyword+'</strong>의 기운이 도는 날이야. '
+          +'행운 색은 '+ELEMENTS[todayEl].color+', 행운 방향은 '+ELEMENTS[todayEl].dir+'이니 곁에 두고 하루를 시작해봐.</p>'
+          +'<p>생년월일시를 입력하면 네 사주팔자로 딱 맞춰서 읽어줄게.</p></div>'
+          +'<div class="link-row" style="justify-content:center"><button type="button" data-go="saju">운명 입력하고 내 사주 보기</button></div>';
+      }
+      $("kr-result").innerHTML=html;
+      $("kr-go").textContent="다시 펼치기";
+      stampCountry("korea");
+    });
+  }
+
+  /* --- 일본 오미쿠지 --- */
+  var OMIKUJI=[
+    {grade:"대길",tier:"good",poem:"새벽 강에 달이 비치니<br>바라던 배가 순풍에 닿네"},
+    {grade:"길",tier:"good",poem:"봄바람에 꽃잎 흩날리고<br>좋은 소식이 문 앞에 서네"},
+    {grade:"중길",tier:"mid",poem:"구름 사이로 햇살 비치니<br>조금만 기다리면 길이 열리네"},
+    {grade:"소길",tier:"mid",poem:"작은 등불 하나 켜지니<br>어두운 길도 걸을 만하네"},
+    {grade:"말길",tier:"mid",poem:"겨울 끝자락 눈이 녹으니<br>늦게 피는 꽃이 향기롭네"},
+    {grade:"흉",tier:"bad",poem:"바람 센 날엔 돛을 접고<br>항구에서 내일을 기다리네"}
+  ];
+  var OMIKUJI_ROWS={
+    good:{소원:["바라던 일이 순조롭게 이뤄져.","소원이 생각보다 빨리 닿아."],
+      연애:["마음이 통하는 사람과 가까워져.","솔직한 한마디가 인연을 불러."],
+      일:["노력이 눈에 띄는 성과로 돌아와.","새로운 제안이 들어올 수 있어."],
+      건강:["기운이 넘치는 때야. 몸을 움직여봐.","잘 자고 잘 먹으면 더 좋아져."]},
+    mid:{소원:["조금 늦지만 결국 이뤄지는 흐름이야.","욕심을 줄이면 소원이 가까워져."],
+      연애:["서두르지 않으면 마음이 닿아.","상대의 속도에 맞춰봐."],
+      일:["꾸준함이 이기는 때야.","작은 실수만 조심하면 무난해."],
+      건강:["무리하지 않으면 괜찮아.","수면 시간을 챙겨봐."]},
+    bad:{소원:["지금은 기다리는 게 답이야.","방향을 바꾸면 길이 보여."],
+      연애:["감정적인 말은 하루 미뤄봐.","혼자만의 시간이 약이 돼."],
+      일:["새 일보다 마무리에 집중해.","계약과 숫자는 두 번 확인해."],
+      건강:["몸이 보내는 신호를 무시하지 마.","따뜻하게 입고 푹 쉬어."]}
+  };
+  function ritualJapan(){
+    var body=$("ritual-body");
+    body.innerHTML='<div class="ritual-visual"><div class="stick-box" id="jp-box" style="font-size:20px">おみくじ</div>'
+      +'<p class="ritual-status" id="jp-status">마음을 가다듬고 한 장 뽑아봐</p>'
+      +'<button type="button" class="ritual-btn" id="jp-go">오미쿠지 뽑기</button>'
+      +'<div id="jp-result"></div></div>';
+    $("jp-go").addEventListener("click",function(){
+      var btn=this; btn.disabled=true;
+      $("jp-box").classList.remove("shaking"); void $("jp-box").offsetWidth;
+      $("jp-box").classList.add("shaking");
+      $("jp-status").textContent="통을 흔드는 중…";
+      setTimeout(function(){
+        var pool=["대길","대길","길","길","길","길","중길","중길","중길","소길","소길","소길","말길","말길","흉"];
+        var grade=rnd(pool), item=null;
+        OMIKUJI.forEach(function(o){ if(o.grade===grade) item=o; });
+        var rows=OMIKUJI_ROWS[item.tier];
+        $("jp-status").textContent="뽑은 오미쿠지야. 나쁜 운이면 신사 나무에 묶어두고 가면 돼.";
+        $("jp-result").innerHTML='<div class="fortune-paper"><p class="fp-no">제'+(1+Math.floor(Math.random()*50))+'번</p>'
+          +'<p class="fp-grade">'+item.grade+'</p><p class="fp-poem">'+item.poem+'</p>'
+          +fortuneRows([["소원",rnd(rows.소원)],["연애",rnd(rows.연애)],["일",rnd(rows.일)],["건강",rnd(rows.건강)]])
+          +'</div>';
+        btn.disabled=false; btn.textContent="다시 뽑기";
+        stampCountry("japan");
+      },650);
+    });
+  }
+
+  /* --- 중국 관음 영첨 --- */
+  var LINGQIAN=[
+    {poem:"달빛 아래 강물이 잔잔하니<br>건너편 등불이 길을 비추네",read:"서두르지 않아도 닿을 곳에 닿아. 흐름을 믿고 한 걸음씩 가봐."},
+    {poem:"봄 산에 새싹이 돋아나니<br>묵은 근심이 눈 녹듯 사라지네",read:"새로 시작하기 좋은 때야. 미뤄둔 일을 꺼내봐."},
+    {poem:"구름 걷힌 하늘에 기러기 날고<br>먼 곳에서 반가운 소식이 오네",read:"기다리던 연락이나 소식이 가까이 왔어."},
+    {poem:"바람에 흔들리는 대나무처럼<br>굽혀도 꺾이지 않는 마음이네",read:"흔들리는 시기지만 중심은 단단해. 버티면 지나가."},
+    {poem:"우물 깊은 곳에 맑은 물 차니<br>퍼낼수록 더 맑아지는 복이네",read:"나눌수록 커지는 운이야. 베푸는 일이 돌아와."},
+    {poem:"밤길에 별 하나 길잡이 되니<br>작은 빛을 따라가면 마을이네",read:"작은 신호를 놓치지 마. 답은 가까이에 있어."},
+    {poem:"가을 들판에 곡식이 익으니<br>땀 흘린 만큼 창고가 차네",read:"노력의 결실이 맺히는 때야. 거두는 일을 미루지 마."},
+    {poem:"파도 높은 날엔 배를 묶어두고<br>잔잔해지면 다시 돛을 올리네",read:"지금은 멈추는 게 지혜야. 때를 기다려봐."},
+    {poem:"꽃피는 가지에 나비가 앉으니<br>좋은 인연이 곁에 머무네",read:"사람과의 인연에서 복이 와. 곁을 살펴봐."},
+    {poem:"산길 굽이 돌아 정상 보이니<br>마지막 고비가 가장 가파르네",read:"거의 다 왔어. 마지막까지 힘을 내봐."}
+  ];
+  function ritualChina(){
+    var body=$("ritual-body");
+    body.innerHTML='<div class="ritual-visual"><div class="stick-box" id="cn-box">靈籤</div>'
+      +'<p class="ritual-status" id="cn-status">소원 하나를 떠올리고 통을 흔들어봐</p>'
+      +'<button type="button" class="ritual-btn" id="cn-go">영첨 뽑기</button>'
+      +'<div id="cn-result"></div></div>';
+    $("cn-go").addEventListener("click",function(){
+      var btn=this; btn.disabled=true;
+      $("cn-box").classList.remove("shaking"); void $("cn-box").offsetWidth;
+      $("cn-box").classList.add("shaking");
+      $("cn-status").textContent="대나무 첨이 달그락거리는 중…";
+      setTimeout(function(){
+        var no=1+Math.floor(Math.random()*60);
+        var grades=["상상","상","상","중상","중상","중","중","중","하"];
+        var grade=rnd(grades), item=rnd(LINGQIAN);
+        var gradeLine={"상상":"더없이 좋은 첨이야. 소원이 하늘에 닿았어.","상":"좋은 첨이야. 흐름이 네 편이야.",
+          "중상":"괜찮은 첨이야. 조금만 더 힘내면 닿아.","중":"평온한 첨이야. 욕심내지 않으면 무난해.",
+          "하":"조심하라는 첨이야. 오늘은 한 박자 쉬어가."}[grade];
+        $("cn-status").textContent="첨 하나가 떨어졌어.";
+        $("cn-result").innerHTML='<div class="fortune-paper"><p class="fp-no">관음 영첨 제'+no+'첨</p>'
+          +'<p class="fp-grade">'+grade+'</p><p class="fp-poem">'+item.poem+'</p>'
+          +fortuneRows([["총운",gradeLine],["풀이",item.read],
+            ["재물",rnd(["들어오는 돈보다 지키는 돈이 중요해.","작은 수입이 모여 큰돈이 돼.","빌려주는 돈은 조심해."])],
+            ["인연",rnd(["곁에 있는 사람이 귀인이야.","새로운 만남에 문을 열어봐.","오랜 인연이 다시 닿을 수 있어."])]])
+          +'</div>';
+        btn.disabled=false; btn.textContent="다시 뽑기";
+        stampCountry("china");
+      },650);
+    });
+  }
+
+  /* --- 대만 쟈오베이 --- */
+  function ritualTaiwan(){
+    var body=$("ritual-body"), throws=0, yes=0;
+    body.innerHTML='<div class="field" style="text-align:left"><label for="tw-q">마음속 질문 (선택)</label>'
+      +'<input type="text" id="tw-q" placeholder="예: 이직해도 될까요?" maxlength="80" /></div>'
+      +'<div class="ritual-visual"><div class="bei-row">'
+      +'<div class="bei" id="tw-b1"><div class="half flat"></div></div>'
+      +'<div class="bei b2" id="tw-b2"><div class="half round"></div></div></div>'
+      +'<p class="ritual-status" id="tw-status">질문을 떠올리고 블록을 던져봐 (0/3)</p>'
+      +'<button type="button" class="ritual-btn" id="tw-go">쟈오베이 던지기</button>'
+      +'<div id="tw-result" style="width:100%"></div></div>';
+    $("tw-go").addEventListener("click",function(){
+      if(throws>=3){ throws=0; yes=0; $("tw-result").innerHTML=""; }
+      var btn=this; btn.disabled=true;
+      var a=Math.random()<0.5, b=Math.random()<0.5;
+      [["tw-b1",a],["tw-b2",b]].forEach(function(pair){
+        var el=$(pair[0]);
+        el.classList.remove("tossing"); void el.offsetWidth;
+        el.innerHTML='<div class="half '+(pair[1]?"flat":"round")+'"></div>';
+        el.classList.add("tossing");
+      });
+      setTimeout(function(){
+        throws++;
+        var name,line;
+        if(a!==b){ name="성배(聖筊)"; yes++; line="하나 평평, 하나 볼록 — “그래, 좋아”라는 답이야."; }
+        else if(a&&b){ name="소배(笑筊)"; line="둘 다 평평해 — 웃으며 “다시 물어봐”라는 답이야. 질문을 또렷하게 해봐."; }
+        else { name="음배(陰筊)"; line="둘 다 볼록해 — “아니야, 지금은 아니야”라는 답이야."; }
+        var q=$("tw-q").value.trim();
+        $("tw-status").textContent=name+" · "+line+" ("+throws+"/3)";
+        if(throws===3){
+          var verdict=yes===3?"세 번 다 성배! 망설이지 말고 가봐."
+            :yes===2?"성배가 두 번이야. 대체로 좋은 답으로 봐도 돼."
+            :yes===1?"성배가 한 번뿐이야. 조건을 다시 살펴봐."
+            :"성배가 없어. 지금은 접어두는 게 좋겠어.";
+          $("tw-result").innerHTML='<div class="prose" style="text-align:left"><p>'
+            +(q?"“"+esc(q)+"” — ":"")+"<strong>"+verdict+"</strong></p></div>";
+          btn.textContent="새 질문으로 다시 던지기";
+        }else{
+          btn.textContent="한 번 더 던지기";
+        }
+        btn.disabled=false;
+        stampCountry("taiwan");
+      },750);
+    });
+  }
+
+  /* --- 미국 포춘 쿠키 --- */
+  var COOKIES=[
+    ["A small step today opens a wide road tomorrow.","오늘의 작은 한 걸음이 내일의 넓은 길을 열어."],
+    ["Your kindness will return to you in an unexpected season.","네 다정함은 예상 못 한 계절에 돌아올 거야."],
+    ["The answer you seek is closer than your worry.","찾는 답은 걱정보다 가까이에 있어."],
+    ["A familiar face will bring unfamiliar luck.","익숙한 얼굴이 낯선 행운을 가져와."],
+    ["Rest is also a form of progress.","쉬는 것도 나아가는 방법이야."],
+    ["What you plant in silence will bloom in public.","조용히 심은 것이 사람들 앞에서 피어날 거야."],
+    ["Your next chapter begins with a brave hello.","다음 장은 용기 있는 인사에서 시작돼."],
+    ["Money follows the work you truly enjoy.","돈은 진짜 즐기는 일을 따라와."],
+    ["A door you thought closed is only waiting.","닫혔다고 생각한 문은 기다리고 있을 뿐이야."],
+    ["Trust the timing of your own moon.","네 달의 때를 믿어봐."],
+    ["An old wish is quietly finding its way back.","오래된 소원이 조용히 돌아오는 중이야."],
+    ["You are luckier than you think, and loved more than you know.","생각보다 운이 좋고, 아는 것보다 사랑받고 있어."]
+  ];
+  function ritualUsa(){
+    var body=$("ritual-body");
+    body.innerHTML='<div class="ritual-visual"><div class="cookie-wrap" id="us-cookie" role="button" tabindex="0" aria-label="포춘 쿠키 깨기">'
+      +'<div class="cookie-half left"></div><div class="cookie-half right"></div>'
+      +'<div class="cookie-slip" id="us-slip"></div></div>'
+      +'<p class="ritual-status" id="us-status" style="margin-top:76px">쿠키를 눌러 깨봐</p>'
+      +'<button type="button" class="ritual-btn" id="us-go">쿠키 깨기</button></div>';
+    function crack(){
+      var wrap=$("us-cookie");
+      if(wrap.classList.contains("open")){
+        wrap.classList.remove("open");
+        $("us-status").textContent="새 쿠키야. 다시 깨봐";
+        $("us-go").textContent="쿠키 깨기";
+        return;
+      }
+      var c=rnd(COOKIES), nums=[];
+      while(nums.length<6){
+        var n=1+Math.floor(Math.random()*45);
+        if(nums.indexOf(n)<0) nums.push(n);
+      }
+      nums.sort(function(x,y){return x-y;});
+      $("us-slip").innerHTML='<span class="cs-en">'+c[0]+'</span><span class="cs-ko">'+c[1]+'</span>'
+        +'<span class="cs-num">행운 번호 '+nums.join(" · ")+'</span>';
+      wrap.classList.add("open");
+      $("us-status").textContent="쪽지가 나왔어. 쿠키는 바삭하게 먹어치워.";
+      $("us-go").textContent="새 쿠키 받기";
+      stampCountry("usa");
+    }
+    $("us-go").addEventListener("click",crack);
+    $("us-cookie").addEventListener("click",crack);
+    $("us-cookie").addEventListener("keydown",function(ev){
+      if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); crack(); }
+    });
+  }
+
+  /* --- 독일 납 붓기 --- */
+  var POUR_SHAPES=[
+    {name:"열쇠",svg:'<circle cx="34" cy="50" r="17" fill="none" stroke="currentColor" stroke-width="9"/><path d="M48 50h40M76 50v14M88 50v10" stroke="currentColor" stroke-width="9" fill="none"/>',
+     mean:"닫혀 있던 문이 열리는 해. 기회와 해결의 열쇠가 손에 들어와."},
+    {name:"배",svg:'<path d="M14 62h72l-12 20H28zM50 14v44M50 18l24 34H50z" fill="currentColor"/>',
+     mean:"먼 곳으로 나아가는 해. 여행이나 이동, 새 출발에 바람이 불어."},
+    {name:"별",svg:'<path d="M50 8l12 28 30 3-22 20 6 30-26-16-26 16 6-30L8 39l30-3z" fill="currentColor"/>',
+     mean:"빛나는 해. 주목받고 인정받는 일이 생겨."},
+    {name:"하트",svg:'<path d="M50 86S14 58 14 34c0-13 9-22 20-22 8 0 14 5 16 11 2-6 8-11 16-11 11 0 20 9 20 22 0 24-36 52-36 52z" fill="currentColor"/>',
+     mean:"사랑이 깊어지는 해. 마음이 닿는 인연을 조심스레 살펴봐."},
+    {name:"나무",svg:'<path d="M50 6l26 34H60l20 26H56v26H44V66H20l20-26H24z" fill="currentColor"/>',
+     mean:"뿌리가 깊어지는 해. 건강과 기반이 단단해져."},
+    {name:"닻",svg:'<path d="M50 12a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-4 22h8v38c14-2 24-12 26-26l10 8C86 74 70 88 50 88S14 74 10 54l10-8c2 14 12 24 26 26z" fill="currentColor"/>',
+     mean:"머물 곳을 찾는 해. 안정과 정착의 기운이 강해."},
+    {name:"새",svg:'<path d="M12 62c20-4 30-18 34-34 2 10 8 14 16 14-4 4-4 8 0 12 8 0 18-6 26-16-2 18-12 34-30 40-16 6-34 0-46-16z" fill="currentColor"/>',
+     mean:"소식이 날아오는 해. 반가운 연락과 자유로운 움직임이 있어."},
+    {name:"반지",svg:'<circle cx="50" cy="60" r="26" fill="none" stroke="currentColor" stroke-width="10"/><path d="M50 6l14 16H36z" fill="currentColor"/>',
+     mean:"약속이 맺어지는 해. 계약이나 결혼, 중요한 약속을 살펴봐."},
+    {name:"달",svg:'<path d="M66 8a42 42 0 1 0 26 62A34 34 0 0 1 66 8z" fill="currentColor"/>',
+     mean:"직감이 빛나는 해. 밤에 떠오른 생각을 메모해둬."},
+    {name:"집",svg:'<path d="M50 10l40 34H78v42H22V44H10z" fill="currentColor"/>',
+     mean:"보금자리가 따뜻해지는 해. 집과 가족에게 좋은 일이 있어."}
+  ];
+  function ritualGermany(){
+    var body=$("ritual-body");
+    body.innerHTML='<div class="ritual-visual"><div class="pour-bowl" id="de-bowl">'
+      +'<span style="color:#cdd6ee;font-family:\'Noto Serif KR\',serif;font-weight:700">찬물 한 그릇</span></div>'
+      +'<p class="ritual-status" id="de-status">녹인 납을 물에 부으면 모양이 굳어</p>'
+      +'<button type="button" class="ritual-btn" id="de-go">납 붓기</button>'
+      +'<div id="de-result" style="width:100%"></div></div>';
+    $("de-go").addEventListener("click",function(){
+      var btn=this; btn.disabled=true;
+      $("de-status").textContent="치익— 물속에서 굳는 중…";
+      $("de-bowl").innerHTML='<span style="color:#cdd6ee;font-weight:700">…</span>';
+      setTimeout(function(){
+        var s=rnd(POUR_SHAPES);
+        $("de-bowl").innerHTML='<svg class="pour-shape" width="92" height="92" viewBox="0 0 100 100" aria-hidden="true">'+s.svg+'</svg>';
+        $("de-status").textContent="굳은 모양은 “"+s.name+"”야.";
+        $("de-result").innerHTML='<div class="prose" style="text-align:left"><p><strong>'+s.name+'</strong> — '+s.mean+'</p>'
+          +'<p>모양이 다르게 보이면 그쪽 풀이도 맞아. 납 붓기는 보는 사람의 상상이 절반이거든.</p></div>';
+        btn.disabled=false; btn.textContent="다시 붓기";
+        stampCountry("germany");
+      },800);
+    });
+  }
+
+  /* --- 튀르키예 커피 점 --- */
+  var COFFEE_MARKS=[
+    {mark:"새",mean:"소식이 날아와. 기다리던 연락이 가까웠어."},
+    {mark:"길",mean:"새로운 길이 열려. 이동이나 변화가 보여."},
+    {mark:"산",mean:"넘어야 할 고비가 있지만, 정상의 풍경이 그만큼 좋아."},
+    {mark:"물고기",mean:"재물운이 헤엄쳐 와. 작은 수입을 놓치지 마."},
+    {mark:"눈",mean:"누군가 너를 지켜보고 있어. 시기와 관심을 조심해."},
+    {mark:"꽃",mean:"기쁜 일이 피어나. 축하받을 일이 생겨."},
+    {mark:"별",mean:"소원이 빛나. 바라는 일이 또렷해지는 때야."},
+    {mark:"다리",mean:"끊겼던 인연이나 일이 다시 이어져."},
+    {mark:"열쇠",mean:"막혔던 문제의 해법이 손에 잡혀."},
+    {mark:"달",mean:"직감이 맞아떨어지는 때야. 밤의 생각을 믿어봐."}
+  ];
+  function ritualTurkiye(){
+    var body=$("ritual-body");
+    body.innerHTML='<div class="ritual-visual"><div class="coffee-cup" id="tr-cup">'
+      +'<div class="coffee-grounds"></div></div>'
+      +'<p class="ritual-status" id="tr-status">커피를 다 마셨어. 잔을 뒤집어 찌꺼기를 읽어봐</p>'
+      +'<button type="button" class="ritual-btn" id="tr-go">잔 뒤집어 읽기</button>'
+      +'<div id="tr-result" style="width:100%"></div></div>';
+    $("tr-go").addEventListener("click",function(){
+      var btn=this; btn.disabled=true;
+      $("tr-status").textContent="잔을 뒤집고 찌꺼기가 흐르는 중…";
+      $("tr-cup").innerHTML='<div class="coffee-grounds"></div>';
+      setTimeout(function(){
+        var picks=[],pool=COFFEE_MARKS.slice();
+        while(picks.length<3) picks.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+        var pos=[[34,30],[64,46],[44,70]], sizes=[17,20,15];
+        $("tr-cup").innerHTML='<div class="coffee-grounds"></div>'+picks.map(function(p,i){
+          return '<span class="coffee-mark" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;font-size:'+sizes[i]+'px">'+p.mark+'</span>';
+        }).join("");
+        $("tr-status").textContent="찌꺼기에 세 가지 무늬가 보여.";
+        $("tr-result").innerHTML='<div class="topics" style="text-align:left">'
+          +picks.map(function(p){ return '<div class="topic"><h3>'+p.mark+'</h3><p>'+p.mean+'</p></div>'; }).join("")
+          +'</div>';
+        btn.disabled=false; btn.textContent="새 커피로 다시 읽기";
+        stampCountry("turkiye");
+      },800);
+    });
+  }
+
+  /* --- 스페인 포도 12알 --- */
+  var GRAPE_WORDS=["새 시작","만남","돈복","건강","여행","승진","사랑","가족","공부","휴식","행운","소원"];
+  function ritualSpain(){
+    var body=$("ritual-body"), eaten=0, sweet=0;
+    var grapes="";
+    for(var i=0;i<12;i++) grapes+='<button type="button" class="grape" data-grape="'+i+'">'+(i+1)+'월</button>';
+    body.innerHTML='<div class="ritual-visual"><div class="grape-grid" id="es-grid">'+grapes+'</div>'
+      +'<p class="ritual-status" id="es-status">종이 울릴 때마다 한 알씩, 열두 알을 다 먹어봐 (0/12)</p>'
+      +'<div id="es-result" style="width:100%"></div>'
+      +'<button type="button" class="again" id="es-reset" hidden>새 포도로 다시 하기</button></div>';
+    function bind(){
+      var btns=$("es-grid").querySelectorAll("[data-grape]");
+      for(var j=0;j<btns.length;j++){
+        btns[j].addEventListener("click",function(){
+          if(this.disabled) return;
+          this.disabled=true;
+          var m=parseInt(this.getAttribute("data-grape"),10);
+          var isSweet=Math.random()<0.72;
+          eaten++; if(isSweet) sweet++;
+          this.classList.add(isSweet?"eaten":"sour");
+          this.textContent=(m+1)+"월 "+(isSweet?"달콤":"새콤");
+          $("es-status").textContent=(m+1)+"월은 "+GRAPE_WORDS[m]+"의 달, "
+            +(isSweet?"달콤하게 익었어.":"조금 새콤해. 그래도 행운은 행운이야.")
+            +" ("+eaten+"/12)";
+          if(eaten===12){
+            var verdict=sweet>=10?"열두 달 대부분이 달콤해. 풍성한 한 해가 될 거야."
+              :sweet>=7?"달콤한 달이 더 많아. 새콤한 달은 양념으로 삼으면 돼."
+              :sweet>=4?"달콤과 새콤이 반반이야. 롤러코스터 같은 해지만 지루하진 않겠어."
+              :"새콤한 포도가 많았네. 그래도 포도는 포도, 행운은 챙겼어. 달콤함은 네가 만들면 돼.";
+            $("es-result").innerHTML='<div class="prose" style="text-align:left"><p>달콤한 포도 <strong>'+sweet+'알</strong>, 새콤한 포도 <strong>'+(12-sweet)+'알</strong>. '+verdict+'</p></div>';
+            $("es-reset").hidden=false;
+            stampCountry("spain");
+          }
+        });
+      }
+    }
+    bind();
+    $("es-reset").addEventListener("click",function(){ ritualSpain(); });
+  }
+
+  var RITUALS={korea:ritualKorea,japan:ritualJapan,china:ritualChina,taiwan:ritualTaiwan,
+    usa:ritualUsa,germany:ritualGermany,turkiye:ritualTurkiye,spain:ritualSpain};
+  resetWorld();
 })();
 </script>
 </body>
