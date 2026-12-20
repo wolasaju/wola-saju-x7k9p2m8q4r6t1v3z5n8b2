@@ -590,20 +590,42 @@
   .passport .pp-title{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;margin:0}
   .passport .pp-count{font-size:13.5px;font-weight:700;color:#ecd28f;white-space:nowrap}
   .passport .pp-sub{margin:6px 0 0;font-size:13.5px;line-height:1.65;color:#cdd6ee;word-break:keep-all}
+  .pp-progress{margin-top:14px;height:9px;border-radius:99px;background:rgba(205,214,238,.22);overflow:hidden}
+  .pp-progress-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-soft),#ecd28f);transition:width .5s ease}
   .pp-stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
   .pp-stamp{
     aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(205,214,238,.45);
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
     color:rgba(205,214,238,.65);text-align:center;padding:4px;
+    background:transparent;font:inherit;min-height:0;width:100%;
   }
   .pp-stamp .pp-seal{font-family:"Noto Serif KR",serif;font-size:clamp(17px,5vw,22px);font-weight:900;line-height:1.15}
   .pp-stamp .pp-name{font-size:11px;font-weight:700;line-height:1.3;word-break:keep-all}
+  .pp-stamp .pp-date{font-size:9px;font-weight:700;line-height:1.25;opacity:.85}
+  .pp-stamp.got{cursor:pointer}
+  .pp-detail{
+    margin-top:16px;background:rgba(245,236,215,.09);border:1px solid rgba(201,164,78,.45);
+    border-radius:14px;padding:14px 16px;text-align:left;
+  }
+  .pp-detail .pp-d-title{margin:0;font-family:"Noto Serif KR",serif;font-size:16.5px;font-weight:900;color:#ecd28f;word-break:keep-all}
+  .pp-detail .pp-d-body{margin:6px 0 0;font-size:14px;line-height:1.7;color:#f5ecd7;word-break:keep-all}
+  .pp-detail .pp-d-meta{margin:8px 0 0;font-size:12.5px;color:#cdd6ee}
+  .pp-reset{margin-top:14px;text-align:center}
+  .pp-reset button{
+    border:0;background:transparent;color:#cdd6ee;font:inherit;font-size:13px;font-weight:700;
+    text-decoration:underline;text-underline-offset:3px;padding:6px 8px;min-height:0;
+  }
+  .pp-reset .pp-reset-q{font-size:13.5px;color:#f5ecd7;word-break:keep-all}
+  .pp-reset .pp-reset-yes{
+    background:#b3402e;color:#fffaf0;text-decoration:none;border-radius:99px;padding:7px 14px;margin-left:8px;
+  }
+  .pp-reset .pp-reset-no{background:rgba(205,214,238,.2);color:#f5ecd7;text-decoration:none;border-radius:99px;padding:7px 14px;margin-left:6px}
   .pp-stamp.got{
     border:2px solid var(--gold-soft);color:#ecd28f;
     background:radial-gradient(circle,rgba(201,164,78,.22),rgba(201,164,78,.05) 70%);
     box-shadow:inset 0 0 0 3px rgba(16,26,51,.55),inset 0 0 0 4.5px rgba(201,164,78,.55);
-    animation:stamp-in .45s ease both;
   }
+  .pp-stamp.got.just{animation:stamp-in .45s ease both}
   .pp-stamp.got:nth-child(odd){transform:rotate(-6deg)}
   .pp-stamp.got:nth-child(even){transform:rotate(5deg)}
   @keyframes stamp-in{0%{opacity:0;scale:1.7}60%{opacity:1;scale:.94}100%{opacity:1;scale:1}}
@@ -1174,9 +1196,14 @@
         <p class="pp-title">월아 운세 여권</p>
         <span class="pp-count" id="pp-count">도장 0 / 8</span>
       </div>
-      <p class="pp-sub">나라마다 다른 방식으로 운세를 보고, 볼 때마다 여권에 도장이 찍혀요. 여덟 나라를 다 돌면 여권이 완성돼요.</p>
+      <p class="pp-sub">나라마다 다른 방식으로 운세를 보고 여권 도장을 모아봐요. 한국은 운명을 입력하고 내 명식으로 볼 때, 대만은 성배가 나올 때 도장이 찍혀요. 찍힌 도장을 누르면 그때 결과를 다시 볼 수 있어요.</p>
+      <div class="pp-progress" role="progressbar" aria-label="여권 도장 모은 개수" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="pp-progress">
+        <div class="pp-progress-fill" id="pp-progress-fill"></div>
+      </div>
       <div class="pp-stamps" id="pp-stamps"></div>
+      <div class="pp-detail" id="pp-detail" hidden></div>
       <p class="pp-done" id="pp-done" hidden>여덟 나라 도장 완성! 달빛 아래 세계 일주, 무사히 마쳤어.</p>
+      <div class="pp-reset" id="pp-reset" hidden></div>
     </div>
     <div class="world-grid" id="world-grid" role="group" aria-label="나라 고르기"></div>
     <div class="world-stage" id="world-stage" aria-live="polite"></div>
@@ -1467,7 +1494,7 @@
     lovebook:["smile","다음 인연 봤으면 이제 실전이야. 연애 비책을 단계별로 준비했어!"],
     night:["smile","하루 마무리할 때 밤 기록에 한 줄만 적어줘. 오늘 흐름이랑 연결해서 코멘트해줄게!"],
     direct:["think","부드러운 풀이는 여기까지. 핵심만 세게 듣고 싶으면 직설 모드를 켜봐. 아프면 맞는 말이야."],
-    world:["smile","여덟 나라 운세를 한 바퀴 돌아보자. 볼 때마다 여권에 도장이 찍히니까, 다 모아봐!"]
+    world:["smile","여덟 나라 운세를 한 바퀴 돌아보자. 여권 도장 여덟 개, 다 모아봐!"]
   };
   var directMode=false;
   var profile=null;        /* 한 번 입력한 내 정보 (세션 안에서만 유지) */
@@ -3232,54 +3259,146 @@
     {id:"turkiye",country:"튀르키예",seal:"튀",ritual:"커피 점",desc:"커피 찌꺼기 무늬를 읽어요"},
     {id:"spain",country:"스페인",seal:"西",ritual:"포도 12알",desc:"종소리에 맞춰 포도 열두 알을 먹어요"}
   ];
-  var worldStamps={}, worldCurrent=null;
+  /* 도장은 이 기기의 localStorage에 나라별 최신 결과·날짜·본 횟수로 남는다.
+     새로고침하거나 대문으로 돌아가도 여권은 그대로 유지된다. */
+  var PASSPORT_KEY="wola-world-passport-v1";
+  function loadPassport(){
+    try{
+      var raw=window.localStorage.getItem(PASSPORT_KEY);
+      if(!raw) return {};
+      var parsed=JSON.parse(raw);
+      if(!parsed || typeof parsed!=="object") return {};
+      var out={};
+      COUNTRIES.forEach(function(c){
+        var s=parsed[c.id] || (c.id==="turkiye" ? parsed.turkey : null);
+        if(!s) return;
+        if(s===true) s={title:c.country+" · "+c.ritual,detail:"",date:"",count:1};
+        if(typeof s!=="object") return;
+        out[c.id]={
+          title:String(s.title||(c.country+" · "+c.ritual)),
+          detail:String(s.detail||""),
+          date:String(s.date||""),
+          count:Math.max(1,parseInt(s.count,10)||1)
+        };
+      });
+      return out;
+    }catch(e){ return {}; }
+  }
+  function savePassport(){
+    try{ window.localStorage.setItem(PASSPORT_KEY,JSON.stringify(worldStamps)); }catch(e){}
+  }
+  function todayLabel(){
+    var d=new Date();
+    return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
+  }
+  var worldStamps=loadPassport(), worldCurrent=null, ppOpenId=null, ppConfirmReset=false, ppJustId=null;
   function countryById(id){
     for(var i=0;i<COUNTRIES.length;i++) if(COUNTRIES[i].id===id) return COUNTRIES[i];
     return null;
   }
+  function stampCount(){
+    return COUNTRIES.filter(function(c){ return !!worldStamps[c.id]; }).length;
+  }
   function renderPassport(){
-    var got=0,html="";
+    var got=stampCount(),html="";
     COUNTRIES.forEach(function(c){
-      var has=!!worldStamps[c.id];
-      if(has) got++;
-      html+='<div class="pp-stamp'+(has?" got":"")+'"><span class="pp-seal">'+c.seal+'</span>'
-        +'<span class="pp-name">'+c.country+'</span></div>';
+      var s=worldStamps[c.id];
+      html+='<button type="button" class="pp-stamp'+(s?" got":"")+(ppJustId===c.id?" just":"")+'" data-stamp="'+c.id+'"'
+        +(s?' aria-label="'+c.country+" "+c.ritual+' 도장 자세히 보기"'
+           :' disabled aria-label="'+c.country+" "+c.ritual+' 도장 아직 없음"')+'>'
+        +'<span class="pp-seal" aria-hidden="true">'+c.seal+'</span>'
+        +'<span class="pp-name">'+c.country+'</span>'
+        +(s&&s.date?'<span class="pp-date">'+esc(s.date)+'</span>':"")
+        +'</button>';
     });
     $("pp-stamps").innerHTML=html;
     $("pp-count").textContent="도장 "+got+" / 8";
+    $("pp-progress").setAttribute("aria-valuenow",String(got));
+    $("pp-progress-fill").style.width=(got/8*100)+"%";
     $("pp-done").hidden=got<8;
+    var stamps=$("pp-stamps").querySelectorAll("[data-stamp]");
+    for(var i=0;i<stamps.length;i++){
+      stamps[i].addEventListener("click",function(){
+        var id=this.getAttribute("data-stamp");
+        ppOpenId=(ppOpenId===id?null:id);
+        renderPassport();
+      });
+    }
+    var open=ppOpenId?worldStamps[ppOpenId]:null, detail=$("pp-detail");
+    if(open){
+      var c=countryById(ppOpenId);
+      detail.innerHTML='<p class="pp-d-title">'+esc(c.country)+" · "+esc(open.title)+'</p>'
+        +(open.detail?'<p class="pp-d-body">'+esc(open.detail)+'</p>':"")
+        +'<p class="pp-d-meta">'+(open.date?esc(open.date)+"에 찍힌 도장 · ":"")
+        +"이 나라 운세 "+open.count+"번 봄</p>";
+      detail.hidden=false;
+    }else{
+      detail.innerHTML=""; detail.hidden=true;
+    }
+    var reset=$("pp-reset");
+    if(got===0){ reset.innerHTML=""; reset.hidden=true; ppConfirmReset=false; }
+    else if(ppConfirmReset){
+      reset.innerHTML='<span class="pp-reset-q">도장을 다 지우고 새 여권을 시작할까요?</span>'
+        +'<button type="button" class="pp-reset-yes" id="pp-reset-yes">새 여권 시작</button>'
+        +'<button type="button" class="pp-reset-no" id="pp-reset-no">취소</button>';
+      reset.hidden=false;
+      $("pp-reset-yes").addEventListener("click",function(){
+        worldStamps={}; ppOpenId=null; ppConfirmReset=false;
+        try{ window.localStorage.removeItem(PASSPORT_KEY); }catch(e){}
+        renderPassport(); renderWorldGrid();
+      });
+      $("pp-reset-no").addEventListener("click",function(){
+        ppConfirmReset=false; renderPassport();
+      });
+    }else{
+      reset.innerHTML='<button type="button" id="pp-reset-btn">새 여권으로 다시 모으기</button>';
+      reset.hidden=false;
+      $("pp-reset-btn").addEventListener("click",function(){
+        ppConfirmReset=true; renderPassport();
+      });
+    }
   }
   function renderWorldGrid(){
     $("world-grid").innerHTML=COUNTRIES.map(function(c){
-      return '<button type="button" class="world-card'+(worldStamps[c.id]?" got":"")
+      var s=worldStamps[c.id];
+      return '<button type="button" class="world-card'+(s?" got":"")
         +(worldCurrent===c.id?" active":"")+'" data-country="'+c.id+'">'
         +'<span class="wc-top"><span class="wc-country">'+c.country+'</span>'
         +'<span class="wc-seal" aria-hidden="true">'+c.seal+'</span></span>'
         +'<span class="wc-ritual">'+c.ritual+'</span>'
-        +'<span class="wc-desc">'+c.desc+(worldStamps[c.id]?" · 도장 완료":"")+'</span></button>';
+        +'<span class="wc-desc">'+c.desc+(s?" · 도장 완료"+(s.count>1?" · "+s.count+"번 봄":""):"")+'</span></button>';
     }).join("");
     var cards=$("world-grid").querySelectorAll("[data-country]");
     for(var i=0;i<cards.length;i++){
       cards[i].addEventListener("click",function(){ selectCountry(this.getAttribute("data-country")); });
     }
   }
-  function stampCountry(id){
-    var isNew=!worldStamps[id];
-    worldStamps[id]=true;
+  function stampCountry(id,title,detail){
+    var c=countryById(id), prev=worldStamps[id], isNew=!prev;
+    worldStamps[id]={
+      title:title||(c.country+" · "+c.ritual),
+      detail:detail||"",
+      date:todayLabel(),
+      count:(prev?prev.count:0)+1
+    };
+    savePassport();
+    ppJustId=id;
     renderPassport(); renderWorldGrid();
+    ppJustId=null;
     var note=$("stamp-note");
     if(note){
-      var c=countryById(id), got=Object.keys(worldStamps).length;
+      var got=stampCount();
       note.textContent=isNew
         ? "여권에 "+c.country+" 도장 찍혔어! ("+got+"/8)"+(got===8?" 여덟 나라 완성!":"")
-        : c.country+" 도장은 이미 여권에 있어. ("+got+"/8)";
+        : c.country+" 도장이 새 결과로 바뀌었어. ("+got+"/8)";
     }
     return isNew;
   }
   function resetWorld(){
-    worldStamps={}; worldCurrent=null;
+    /* 여권 도장은 기기에 남아 있으니 지우지 않고, 고른 나라와 무대만 처음으로 */
+    worldCurrent=null; ppOpenId=null; ppConfirmReset=false;
     renderPassport(); renderWorldGrid();
-    $("world-stage").innerHTML='<div class="card"><p class="ritual-status">가고 싶은 나라를 골라봐. 운세를 볼 때마다 여권에 도장이 찍혀.</p></div>';
+    $("world-stage").innerHTML='<div class="card"><p class="ritual-status">가고 싶은 나라를 골라봐. 나라마다 도장 받는 방법이 조금씩 달라.</p></div>';
   }
   function stageShell(c,intro){
     return '<div class="card"><p class="person-head">'+c.country+' · '+c.ritual+'</p>'
@@ -3291,10 +3410,10 @@
     renderWorldGrid();
     var c=countryById(id);
     var stage=$("world-stage");
-    if(id==="korea") stage.innerHTML=stageShell(c,"한국에서는 태어난 년·월·일·시의 여덟 글자로 운명을 읽어. 네 사주 기운으로 오늘을 펼쳐줄게.");
+    if(id==="korea") stage.innerHTML=stageShell(c,"한국에서는 태어난 년·월·일·시의 여덟 글자로 운명을 읽어. 운명을 입력하고 네 명식으로 볼 때 여권 도장이 찍혀.");
     else if(id==="japan") stage.innerHTML=stageShell(c,"일본 신사에서는 오미쿠지 종이를 뽑아 한 해 운세를 봐. 통을 흔들어 한 장 뽑아봐.");
     else if(id==="china") stage.innerHTML=stageShell(c,"중국 관음전에서는 대나무 통을 흔들어 첨 하나를 떨어뜨리고, 그 번호의 시구를 읽어. 마음속 소원을 떠올리며 흔들어봐.");
-    else if(id==="taiwan") stage.innerHTML=stageShell(c,"대만에서는 반달 모양 블록 두 개를 던져 신의 답을 받아. 질문을 떠올리고 세 번 던져봐.");
+    else if(id==="taiwan") stage.innerHTML=stageShell(c,"대만에서는 반달 모양 블록 두 개를 던져 신의 답을 받아. 질문을 떠올리고 세 번 던져봐. 성배가 나오면 여권 도장이 찍혀.");
     else if(id==="usa") stage.innerHTML=stageShell(c,"미국 중국음식점의 포춘 쿠키를 깨면 작은 운세 쪽지가 나와. 쿠키를 눌러 깨봐.");
     else if(id==="germany") stage.innerHTML=stageShell(c,"독일에서는 새해에 녹인 납을 찬물에 부어 굳은 모양으로 한 해를 점쳐. 요즘은 왁스로 대신하기도 해.");
     else if(id==="turkiye") stage.innerHTML=stageShell(c,"튀르키예에서는 진한 커피를 마신 뒤 잔을 뒤집어, 찌꺼기가 만든 무늬를 읽어.");
@@ -3313,14 +3432,15 @@
   function ritualKorea(){
     var body=$("ritual-body");
     body.innerHTML='<div class="ritual-visual"><p class="ritual-status">'
-      +(profile?esc(profile.name)+"님의 사주로 오늘 기운을 읽어줄게.":"운명을 입력하면 네 사주로, 지금은 오늘의 기운으로 읽어줄게.")
+      +(profile?esc(profile.name)+"님의 사주로 오늘 기운을 읽어줄게."
+        :"지금은 오늘의 기운으로 읽어줄게. 운명을 입력하면 네 명식으로 보고 한국 도장도 받을 수 있어.")
       +'</p><button type="button" class="ritual-btn" id="kr-go">오늘 기운 펼치기</button>'
       +'<div id="kr-result" style="width:100%"></div></div>';
     $("kr-go").addEventListener("click",function(){
       var now=new Date();
       var today=computeSaju({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate()},12);
       var todayEl=STEMS[today.day.stem].el;
-      var html,myEl;
+      var html,myEl,krStamp=null;
       var relationLines=[
         "오늘은 내 기운과 같은 결이 흐르는 날이야. 내 페이스대로 밀고 가도 좋아.",
         "오늘은 내 기운이 밖으로 흘러 표현이 잘 되는 날이야. 하고 싶은 말을 꺼내봐.",
@@ -3344,18 +3464,29 @@
           +'<p>오늘의 행운 색은 <strong>'+ELEMENTS[todayEl].color+'</strong>, 행운 방향은 <strong>'+ELEMENTS[todayEl].dir+'</strong>이야.</p></div>'
           +'<div class="link-row" style="justify-content:center"><button type="button" data-go="saju">내 사주 전체 보기</button>'
           +'<button type="button" data-go="today">오늘 운세 자세히</button></div>';
+        krStamp={
+          title:"사주 풀이 · 일간 "+STEMS[saju.day.stem].h+"("+STEMS[saju.day.stem].hanja+")",
+          detail:"내 기운 "+ELEMENTS[myEl].name+"("+ELEMENTS[myEl].hanja+") · "+relationLines[rel]
+            +" 행운 색은 "+ELEMENTS[todayEl].color+", 행운 방향은 "+ELEMENTS[todayEl].dir+"이야."
+        };
       }else{
         myEl=todayEl;
         html='<div class="r-head"><p class="who">오늘의 기운은 '+ELEMENTS[todayEl].name+'('+ELEMENTS[todayEl].hanja+')</p>'
           +'<p class="meta">오늘은 '+STEMS[today.day.stem].h+BRANCHES[today.day.branch].h+'일 · '+ELEMENTS[todayEl].trait+'</p></div>'
           +'<div class="prose" style="margin-top:16px;text-align:left"><p>오늘은 <strong>'+ELEMENTS[todayEl].keyword+'</strong>의 기운이 도는 날이야. '
           +'행운 색은 '+ELEMENTS[todayEl].color+', 행운 방향은 '+ELEMENTS[todayEl].dir+'이니 곁에 두고 하루를 시작해봐.</p>'
-          +'<p>생년월일시를 입력하면 네 사주팔자로 딱 맞춰서 읽어줄게.</p></div>'
+          +'<p>운명을 입력하면 네 사주팔자로 딱 맞춰서 읽어주고, 한국 도장도 받을 수 있어.</p></div>'
           +'<div class="link-row" style="justify-content:center"><button type="button" data-go="saju">운명 입력하고 내 사주 보기</button></div>';
       }
       $("kr-result").innerHTML=html;
       $("kr-go").textContent="다시 펼치기";
-      stampCountry("korea");
+      if(krStamp){
+        stampCountry("korea",krStamp.title,krStamp.detail);
+      }else{
+        /* 입력 전에는 오늘 기운 안내만 — 한국 도장은 찍지 않는다 */
+        var note=$("stamp-note");
+        if(note) note.textContent="한국 도장은 운명을 입력하고 내 명식으로 볼 때 찍혀. 운명 입력하면 도장 받을 수 있어!";
+      }
     });
   }
 
@@ -3398,13 +3529,15 @@
         var grade=rnd(pool), item=null;
         OMIKUJI.forEach(function(o){ if(o.grade===grade) item=o; });
         var rows=OMIKUJI_ROWS[item.tier];
+        var jpNo=1+Math.floor(Math.random()*50), jpWish=rnd(rows.소원);
         $("jp-status").textContent="뽑은 오미쿠지야. 나쁜 운이면 신사 나무에 묶어두고 가면 돼.";
-        $("jp-result").innerHTML='<div class="fortune-paper"><p class="fp-no">제'+(1+Math.floor(Math.random()*50))+'번</p>'
+        $("jp-result").innerHTML='<div class="fortune-paper"><p class="fp-no">제'+jpNo+'번</p>'
           +'<p class="fp-grade">'+item.grade+'</p><p class="fp-poem">'+item.poem+'</p>'
-          +fortuneRows([["소원",rnd(rows.소원)],["연애",rnd(rows.연애)],["일",rnd(rows.일)],["건강",rnd(rows.건강)]])
+          +fortuneRows([["소원",jpWish],["연애",rnd(rows.연애)],["일",rnd(rows.일)],["건강",rnd(rows.건강)]])
           +'</div>';
         btn.disabled=false; btn.textContent="다시 뽑기";
-        stampCountry("japan");
+        stampCountry("japan","오미쿠지 "+item.grade+" · 제"+jpNo+"번",
+          item.poem.replace(/<br>/g," ")+" 소원: "+jpWish);
       },650);
     });
   }
@@ -3448,7 +3581,8 @@
             ["인연",rnd(["곁에 있는 사람이 귀인이야.","새로운 만남에 문을 열어봐.","오랜 인연이 다시 닿을 수 있어."])]])
           +'</div>';
         btn.disabled=false; btn.textContent="다시 뽑기";
-        stampCountry("china");
+        stampCountry("china","관음 영첨 제"+no+"첨 · "+grade,
+          item.poem.replace(/<br>/g," ")+" "+gradeLine+" "+item.read);
       },650);
     });
   }
@@ -3494,7 +3628,16 @@
           btn.textContent="한 번 더 던지기";
         }
         btn.disabled=false;
-        stampCountry("taiwan");
+        if(a!==b){
+          /* 대만 도장은 성배가 나왔을 때만 찍힌다 */
+          stampCountry("taiwan","쟈오베이 성배(聖筊)",
+            q?"“"+q+"” — 허락의 답이 왔어.":line);
+        }else{
+          var note=$("stamp-note");
+          if(note) note.textContent=worldStamps.taiwan
+            ? "이번 던짐은 성배가 아니야. 대만 도장은 여권에 그대로 있어."
+            : "도장은 성배가 나왔을 때 찍혀. 질문을 바꿔 다시 던져봐.";
+        }
       },750);
     });
   }
@@ -3540,7 +3683,7 @@
       wrap.classList.add("open");
       $("us-status").textContent="쪽지가 나왔어. 쿠키는 바삭하게 먹어치워.";
       $("us-go").textContent="새 쿠키 받기";
-      stampCountry("usa");
+      stampCountry("usa","포춘 쿠키",c[1]+" 행운 번호 "+nums.join(" · "));
     }
     $("us-go").addEventListener("click",crack);
     $("us-cookie").addEventListener("click",crack);
@@ -3590,7 +3733,7 @@
         $("de-result").innerHTML='<div class="prose" style="text-align:left"><p><strong>'+s.name+'</strong> — '+s.mean+'</p>'
           +'<p>모양이 다르게 보이면 그쪽 풀이도 맞아. 납 붓기는 보는 사람의 상상이 절반이거든.</p></div>';
         btn.disabled=false; btn.textContent="다시 붓기";
-        stampCountry("germany");
+        stampCountry("germany","납 붓기 · "+s.name,s.mean);
       },800);
     });
   }
@@ -3631,7 +3774,8 @@
           +picks.map(function(p){ return '<div class="topic"><h3>'+p.mark+'</h3><p>'+p.mean+'</p></div>'; }).join("")
           +'</div>';
         btn.disabled=false; btn.textContent="새 커피로 다시 읽기";
-        stampCountry("turkiye");
+        stampCountry("turkiye","커피 점 · "+picks.map(function(p){return p.mark;}).join("·"),
+          picks.map(function(p){return p.mark+": "+p.mean;}).join(" "));
       },800);
     });
   }
@@ -3667,7 +3811,8 @@
               :"새콤한 포도가 많았네. 그래도 포도는 포도, 행운은 챙겼어. 달콤함은 네가 만들면 돼.";
             $("es-result").innerHTML='<div class="prose" style="text-align:left"><p>달콤한 포도 <strong>'+sweet+'알</strong>, 새콤한 포도 <strong>'+(12-sweet)+'알</strong>. '+verdict+'</p></div>';
             $("es-reset").hidden=false;
-            stampCountry("spain");
+            stampCountry("spain","포도 12알 완주",
+              "달콤한 포도 "+sweet+"알, 새콤한 포도 "+(12-sweet)+"알. "+verdict);
           }
         });
       }
