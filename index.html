@@ -107,6 +107,16 @@
     .moonlight .b1{opacity:.65}
     .moonlight .b2,.moonlight .b3{opacity:.35}
   }
+  .gate-moon{position:absolute;right:14px;top:118px;z-index:2;width:96px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none;
+    animation:gate-moon-float 6s ease-in-out infinite}
+  .gate-moon .gm-label{margin-top:5px;padding:2px 8px;border-radius:999px;
+    background:rgba(10,18,40,.55);color:#f7efdb;font-size:11.5px;font-weight:800;line-height:1.35;
+    text-shadow:0 1px 6px rgba(0,0,0,.8);word-break:keep-all}
+  .gate-moon .gm-sub{margin-top:2px;color:#ecd28f;font-size:11px;font-weight:700;
+    text-shadow:0 1px 6px rgba(0,0,0,.85)}
+  @keyframes gate-moon-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  @media (prefers-reduced-motion:reduce){.gate-moon{animation:none}}
   .gate .g-kicker{
     margin:0 0 12px;color:#ecd28f;font-size:14px;font-weight:700;
     letter-spacing:.42em;text-indent:.42em;text-shadow:0 1px 10px rgba(0,0,0,.7);
@@ -133,6 +143,23 @@
     backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   }
   .g-chips button:active{transform:translateY(1px);background:rgba(160,124,44,.6)}
+  .gate-passport-badge{position:relative;display:inline-flex;align-items:center;gap:3px;margin-left:7px;
+    padding:3px 7px;border-radius:7px;background:linear-gradient(180deg,#f0d488,#b08a35);
+    color:#2b1f05;font-size:11.5px;font-weight:900;line-height:1;vertical-align:middle;
+    animation:gate-passport-glow 1.8s ease-in-out infinite}
+  .gate-passport-badge[hidden]{display:none}
+  .gate-passport-badge .spark{position:absolute;color:#ffe9a8;line-height:1;
+    text-shadow:0 0 6px rgba(255,233,168,.95);animation:gate-passport-twinkle 1.4s ease-in-out infinite}
+  .gate-passport-badge .spark.s1{right:-6px;top:-7px;font-size:11px}
+  .gate-passport-badge .spark.s2{left:-6px;top:-5px;font-size:9px;animation-delay:.7s}
+  @keyframes gate-passport-glow{0%,100%{box-shadow:0 0 0 rgba(240,212,136,0)}50%{box-shadow:0 0 12px rgba(240,212,136,.85)}}
+  @keyframes gate-passport-twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.25) rotate(25deg)}}
+  @media (prefers-reduced-motion:reduce){.gate-passport-badge,.gate-passport-badge .spark{animation:none}}
+  /* 완성 배지가 붙어도 좁은 폰에서 칩이 대문 밖으로 밀리지 않게 */
+  #gate-world-chip{max-width:100%}
+  @media (max-width:400px){
+    #gate-world-chip:has(.gate-passport-badge:not([hidden])) .gate-world-suffix{display:none}
+  }
   .g-enter{
     width:100%;margin-top:20px;border:0;border-radius:18px;padding:19px 0;
     background:linear-gradient(180deg,#f0d488,#d9ae4e 55%,#c39a3a);
@@ -662,7 +689,7 @@
   .stamp-note{margin:14px 0 0;text-align:center;font-size:14px;font-weight:900;color:var(--gold);word-break:keep-all}
   /* 오미쿠지·영첨 통 */
   .stick-box{
-    width:104px;height:132px;border-radius:14px 14px 18px 18px;position:relative;
+    width:104px;height:132px;margin-top:32px;border-radius:14px 14px 18px 18px;position:relative;
     background:linear-gradient(170deg,#a4713a,#7c5226);
     box-shadow:inset 0 0 0 3px rgba(60,38,10,.35),0 10px 22px rgba(90,60,20,.25);
     display:flex;align-items:center;justify-content:center;color:#f7e8c8;
@@ -694,7 +721,7 @@
   .bei .round{background:radial-gradient(ellipse at 38% 30%,#e8a869,#a85a24 72%);box-shadow:0 10px 18px rgba(90,60,20,.28)}
   .bei.tossing{animation:bei-toss .7s ease both}
   .bei.tossing.b2{animation-delay:.08s}
-  @keyframes bei-toss{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-52px) rotate(200deg)}
+  @keyframes bei-toss{0%{transform:translateY(0) rotate(0)}40%{transform:translateY(-16px) rotate(200deg)}
     75%{transform:translateY(4px) rotate(345deg)}100%{transform:translateY(0) rotate(360deg)}}
   /* 포춘 쿠키 */
   .cookie-wrap{position:relative;width:190px;height:120px}
@@ -760,6 +787,7 @@
     <span class="beam b2"></span>
     <span class="beam b3"></span>
   </div>
+  <div class="gate-moon" id="gate-moon" role="img" aria-label="오늘의 달"></div>
   <div class="gate-inner">
     <p class="g-kicker">달빛 운세 공간</p>
     <h1>월아(月兒) 사주</h1>
@@ -779,7 +807,7 @@
         <button type="button" data-go="worry">고민 맞춤</button>
       </div>
       <div class="g-chip-row">
-        <button type="button" data-go="world">8개국 운세 · 여권 도장 모으기</button>
+        <button type="button" data-go="world" id="gate-world-chip">8개국 운세<span class="gate-world-suffix"> · 여권 도장 모으기</span><span class="gate-passport-badge" id="gate-passport-badge" hidden>🛂 여권 완성<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span></span></button>
       </div>
     </nav>
     <button type="button" class="g-enter" id="gate-enter">문 열고 들어가기</button>
@@ -1607,6 +1635,7 @@
   function resetToGate(){
     needInputFor=null;
     $("need-notice").hidden=true;
+    updateGatePassportBadge();
     $("gate").hidden=false;
     $("app").hidden=true;
     window.scrollTo(0,0);
@@ -3202,6 +3231,9 @@
   function resetLovebook(){
     lovebookDone={};
     renderLovebook();
+    var screen=$("screen-lovebook");
+    if(screen) screen.scrollIntoView({behavior:"smooth",block:"start"});
+    else window.scrollTo({top:0,behavior:"smooth"});
   }
   $("lovebook-reset").addEventListener("click",resetLovebook);
   renderLovebook();
@@ -3299,7 +3331,16 @@
   function stampCount(){
     return COUNTRIES.filter(function(c){ return !!worldStamps[c.id]; }).length;
   }
+  function updateGatePassportBadge(){
+    var badge=$("gate-passport-badge");
+    if(!badge) return;
+    var complete=stampCount()>=8;
+    badge.hidden=!complete;
+    var chip=$("gate-world-chip");
+    if(chip) chip.setAttribute("aria-label",complete?"8개국 운세, 여권 도장 8개 완성":"8개국 운세 · 여권 도장 모으기");
+  }
   function renderPassport(){
+    updateGatePassportBadge();
     var got=stampCount(),html="";
     COUNTRIES.forEach(function(c){
       var s=worldStamps[c.id];
@@ -3823,6 +3864,38 @@
 
   var RITUALS={korea:ritualKorea,japan:ritualJapan,china:ritualChina,taiwan:ritualTaiwan,
     usa:ritualUsa,germany:ritualGermany,turkiye:ritualTurkiye,spain:ritualSpain};
+  /* 오늘 실제 달 모양 연출: 기준 삭(2000-01-06 18:14 UTC)부터
+     삭망월 29.530588853일로 월령을 계산해 위상을 그린다. */
+  (function renderGateMoon(){
+    var el=$("gate-moon"); if(!el) return;
+    var SYN=29.530588853, REF=Date.UTC(2000,0,6,18,14);
+    var age=((Date.now()-REF)/86400000)%SYN; if(age<0) age+=SYN;
+    var phase=age/SYN, ill=(1-Math.cos(2*Math.PI*phase))/2;
+    var name=age<1.2||age>28.3?"삭":age<5.5?"초승달":age<9.3?"상현달"
+      :age<13.3?"차오르는 달":age<16.3?"보름달":age<20.3?"이지러지는 달"
+      :age<24.1?"하현달":"그믐달";
+    var r=25,c=28,cos=Math.cos(2*Math.PI*phase);
+    var rx=Math.max(0.01,Math.abs(cos)*r);
+    var outer=phase<0.5?1:0, bulgeRight=phase<0.5?cos>0:cos<0, term=bulgeRight?0:1;
+    var lit="M "+c+" "+(c-r)+" A "+r+" "+r+" 0 0 "+outer+" "+c+" "+(c+r)
+      +" A "+rx+" "+r+" 0 0 "+term+" "+c+" "+(c-r)+" Z";
+    var glow=(6+ill*20).toFixed(1), alpha=(0.22+ill*0.55).toFixed(2);
+    el.setAttribute("aria-label","오늘의 달, "+name+", 밝기 "+Math.round(ill*100)+"퍼센트");
+    el.innerHTML='<svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"'
+      +' style="filter:drop-shadow(0 0 '+glow+'px rgba(255,240,190,'+alpha+'))">'
+      +'<defs><radialGradient id="gate-moon-lit" cx="38%" cy="34%" r="80%">'
+      +'<stop offset="0%" stop-color="#fff9e2"/><stop offset="62%" stop-color="#f3dfa4"/>'
+      +'<stop offset="100%" stop-color="#dfc078"/></radialGradient>'
+      +'<clipPath id="gate-moon-clip"><path d="'+lit+'"/></clipPath></defs>'
+      +'<circle cx="'+c+'" cy="'+c+'" r="'+r+'" fill="rgba(24,33,58,0.55)"'
+      +' stroke="rgba(232,207,143,0.4)" stroke-width="1"/>'
+      +'<path d="'+lit+'" fill="url(#gate-moon-lit)"/>'
+      +'<g clip-path="url(#gate-moon-clip)" fill="rgba(180,150,90,0.28)">'
+      +'<circle cx="21" cy="20" r="4.6"/><circle cx="35" cy="30" r="6"/>'
+      +'<circle cx="24" cy="38" r="3.4"/><circle cx="40" cy="17" r="2.8"/></g></svg>'
+      +'<span class="gm-label">오늘의 달 · '+name+'</span>'
+      +'<span class="gm-sub">월령 '+age.toFixed(1)+'일</span>';
+  })();
   resetWorld();
 })();
 </script>
