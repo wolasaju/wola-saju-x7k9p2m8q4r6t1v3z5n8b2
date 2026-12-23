@@ -208,6 +208,45 @@
   textarea{min-height:104px;resize:vertical;line-height:1.6}
   .ymd{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px}
   .ymd select{padding:14px 26px 14px 8px;text-align:center;background-position:right 10px center}
+  /* 연도 전용 목록: 처음 열면 1990년이 가운데쯤, 고른 연도가 있으면 그 연도가 가운데쯤 보이게 */
+  .ymd .year-btn{
+    width:100%;border:1px solid var(--line);background-color:var(--field);
+    border-radius:14px;padding:14px 26px 14px 8px;font-size:17px;color:var(--ink);
+    min-height:54px;text-align:center;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a07c2c' stroke-width='2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;
+  }
+  .ymd .year-btn:focus{outline:2px solid var(--gold-soft);outline-offset:1px}
+  .year-picker{
+    position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(16,26,51,.45);
+  }
+  .yp-panel{
+    background:var(--paper);width:100%;max-width:440px;max-height:82svh;
+    display:flex;flex-direction:column;border-radius:22px 22px 0 0;
+    padding:18px 14px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:0 -12px 34px rgba(16,26,51,.28);
+  }
+  @media (min-width:560px){
+    .year-picker{align-items:center;padding:20px}
+    .yp-panel{border-radius:22px;padding-bottom:14px}
+  }
+  .yp-head{display:flex;align-items:center;justify-content:space-between;padding:0 6px 10px}
+  .yp-title{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900}
+  .yp-close{
+    border:0;background:#ece5d3;color:var(--ink);border-radius:999px;
+    width:40px;height:40px;min-height:40px;font-size:15px;line-height:1;
+  }
+  .yp-list{position:relative;overflow-y:auto;-webkit-overflow-scrolling:touch;border-top:1px solid var(--line)}
+  .yp-row{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    border:0;border-bottom:1px solid #eee4cb;background:transparent;color:var(--ink);
+    padding:14px 16px;font-size:17px;min-height:54px;text-align:left;
+  }
+  .yp-row:active{background:#f6f0df}
+  .yp-row:focus-visible{outline:2px solid var(--gold-soft);outline-offset:-2px}
+  .yp-row[aria-selected="true"]{background:#efe4c8;font-weight:900;color:#7c5f16}
+  .yp-row .yp-check{color:var(--gold);font-weight:900}
   select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23a07c2c' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--gold-soft);outline-offset:1px}
   input:disabled{opacity:.45}
@@ -1899,6 +1938,7 @@
   }
   function syncYmd(base){
     refreshYmdDay(base);
+    updateYearBtn(base);
     var y=$(base+"-year").value, m=$(base+"-month").value, d=$(base+"-day").value;
     var hidden=$(base);
     if(!y||!m||!d){ hidden.value=""; return; }
@@ -1921,6 +1961,84 @@
     [yearSel,monthSel,$(base+"-day")].forEach(function(sel){
       sel.addEventListener("change",function(){ syncYmd(base); });
     });
+    /* 연도는 전용 목록으로 고른다. 값은 기존 select에 그대로 담아 계산·저장 흐름은 바꾸지 않는다 */
+    yearSel.hidden=true;
+    var yearBtn=document.createElement("button");
+    yearBtn.type="button";
+    yearBtn.className="year-btn";
+    yearBtn.id=base+"-year-btn";
+    yearBtn.setAttribute("aria-haspopup","dialog");
+    yearSel.parentNode.insertBefore(yearBtn,yearSel);
+    yearBtn.addEventListener("click",function(){ openYearPicker(base); });
+    updateYearBtn(base);
+  }
+  function updateYearBtn(base){
+    var btn=$(base+"-year-btn");
+    if(!btn) return;
+    var v=$(base+"-year").value;
+    btn.textContent=v?v+"년":"년도";
+    btn.setAttribute("aria-label",v
+      ?"태어난 년도, "+v+"년 선택됨. 바꾸려면 누르세요"
+      :"태어난 년도 선택");
+  }
+  var yearPickerEl=null,yearPickerBase=null,yearPickerReturnFocus=null;
+  function ensureYearPicker(){
+    if(yearPickerEl) return yearPickerEl;
+    var el=document.createElement("div");
+    el.className="year-picker";
+    el.hidden=true;
+    el.innerHTML='<div class="yp-panel" role="dialog" aria-modal="true" aria-label="태어난 년도 선택">'
+      +'<div class="yp-head"><span class="yp-title">태어난 년도</span>'
+      +'<button type="button" class="yp-close" aria-label="닫기">✕</button></div>'
+      +'<div class="yp-list" role="listbox" aria-label="연도 목록"></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener("click",function(ev){ if(ev.target===el) closeYearPicker(); });
+    el.querySelector(".yp-close").addEventListener("click",closeYearPicker);
+    document.addEventListener("keydown",function(ev){
+      if(ev.key==="Escape"&&yearPickerEl&&!yearPickerEl.hidden) closeYearPicker();
+    });
+    yearPickerEl=el;
+    return el;
+  }
+  function openYearPicker(base){
+    var el=ensureYearPicker();
+    yearPickerBase=base;
+    yearPickerReturnFocus=$(base+"-year-btn");
+    var sel=$(base+"-year"),current=sel.value;
+    /* 이미 고른 연도가 있으면 그 연도, 처음이면 1990년이 가운데쯤 보이게 연다 */
+    var target=current||"1990";
+    var list=el.querySelector(".yp-list");
+    var html="";
+    for(var i=1;i<sel.options.length;i++){
+      var y=sel.options[i].value;
+      html+='<button type="button" class="yp-row" role="option" data-year="'+y+'"'
+        +' aria-selected="'+(y===current)+'"><span>'+y+'년</span>'
+        +(y===current?'<span class="yp-check" aria-hidden="true">✓</span>':"")
+        +'</button>';
+    }
+    list.innerHTML=html;
+    var rows=list.querySelectorAll(".yp-row");
+    for(var r=0;r<rows.length;r++){
+      rows[r].addEventListener("click",function(){
+        $(yearPickerBase+"-year").value=this.getAttribute("data-year");
+        syncYmd(yearPickerBase);
+        closeYearPicker();
+      });
+    }
+    el.hidden=false;
+    document.body.style.overflow="hidden";
+    var row=list.querySelector('[data-year="'+target+'"]');
+    requestAnimationFrame(function(){
+      if(!row) return;
+      list.scrollTop=row.offsetTop-list.clientHeight/2+row.offsetHeight/2;
+      row.focus({preventScroll:true});
+    });
+  }
+  function closeYearPicker(){
+    if(!yearPickerEl||yearPickerEl.hidden) return;
+    yearPickerEl.hidden=true;
+    document.body.style.overflow="";
+    if(yearPickerReturnFocus) yearPickerReturnFocus.focus({preventScroll:true});
   }
   function setYmdValue(base,iso){
     if(!iso) return;
