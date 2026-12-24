@@ -756,6 +756,33 @@
   .ny-tag{flex:0 0 auto;background:#ece5d3;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;color:#6b5518}
   .ny-month-bar .bar-track{flex:1}
   .ny-month .ny-m-text{margin:10px 0 0;font-size:14.5px;line-height:1.75}
+  /* 열두 달 두 종류: 적극적으로 활동하기 좋은 달(금빛 ▲) / 속도 조절이 필요한 달(청회색 ◐) */
+  .ny-kind-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .ny-kind-legend .ny-kind-item{border:1px solid;border-radius:14px;padding:12px 13px;word-break:keep-all}
+  .ny-kind-legend .ny-kind-item.is-active{background:#f7ecd2;border-color:#dcc27e}
+  .ny-kind-legend .ny-kind-item.is-slow{background:#eef1f6;border-color:#c3cbdb}
+  .ny-kind-legend .ny-kind-item b{display:block;font-size:14px;line-height:1.45}
+  .ny-kind-legend .ny-kind-item.is-active b{color:#6b5518}
+  .ny-kind-legend .ny-kind-item.is-slow b{color:#3d4a6b}
+  .ny-kind-legend .ny-kind-item span{display:block;margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .ny-kind-legend .ny-kind-item.is-slow span{color:#5d6a84}
+  .ny-year-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+  .ny-strip-cell{border:1px solid;border-radius:11px;padding:8px 2px 7px;text-align:center}
+  .ny-strip-cell.is-active{background:linear-gradient(160deg,#f8edcf,#efd9a0);border-color:#d9bc72;color:#6b5518}
+  .ny-strip-cell.is-slow{background:#e6ebf3;border-color:#bfc9da;color:#42506e}
+  .ny-strip-cell .mk{display:block;font-size:13px;line-height:1.2}
+  .ny-strip-cell .mo{display:block;font-size:12.5px;font-weight:900;line-height:1.35;word-break:keep-all}
+  .ny-strip-cell .sc{display:block;font-size:11px;line-height:1.3;opacity:.85}
+  .ny-month-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .ny-kind-badge{flex:0 0 auto;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:900;
+    color:#fffaf0;background:#84681f;word-break:keep-all}
+  .ny-month.is-active{background:#fdf6e0;border-color:#e2cb8d}
+  .ny-month.is-slow{background:#f4f6fa;border-color:#ccd4e2}
+  .ny-month.is-slow .ny-kind-badge{background:#4a5a7d}
+  .ny-month.is-slow .ny-month-head h4 .ny-m-pillar{color:#54648a}
+  .ny-month.is-slow .ny-month-score .n{color:#54648a}
+  .ny-month.is-slow .ny-tag{background:#dde3ee;color:#3d4a6b}
+  .ny-month.is-slow .bar-fill{background:linear-gradient(90deg,#a7b4cc,#7183a6)}
   .ny-foot{margin:14px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.65}
   /* ---------- 8개국 운세 · 여권 도장 ---------- */
   .passport{
@@ -2587,6 +2614,25 @@
       return '<article class="topic"><h3>'+line.title+'</h3><p>'+line.body+'</p></article>';
     }).join("")+'</div>';
   }
+  /* 열두 달을 두 종류로 가른다: 흐름 점수가 높은 쪽 절반은 적극적으로
+     활동하기 좋은 달, 낮은 쪽 절반은 속도 조절이 필요한 달. 밀어붙일 달
+     (상위 3개)은 늘 앞쪽에, 조심할 달(최저)은 늘 뒤쪽에 들어간다. */
+  var NY_MONTH_KINDS={
+    active:{cls:"is-active",mark:"▲",label:"적극적으로 활동하기 좋은 달",
+      note:"큰일과 시작을 몰아두기 좋아요"},
+    slow:{cls:"is-slow",mark:"◐",label:"속도 조절이 필요한 달",
+      note:"벌이기보다 지키고 쉬어가요"}
+  };
+  function nyClassifyMonths(months){
+    var ranked=months.slice().sort(function(a,b){
+      return b.score-a.score||a.index-b.index;
+    });
+    var kinds={}, half=Math.ceil(months.length/2);
+    for(var i=0;i<ranked.length;i++){
+      kinds[ranked[i].index]=i<half?"active":"slow";
+    }
+    return kinds;
+  }
   function buildNewYear(input,saju,meta){
     var seunYear=currentSajuYear();
     var thisYear=nyReadYear(saju,meta,seunYear,input.gender);
@@ -2636,12 +2682,32 @@
     var pushMonths=months.slice().sort(function(a,b){ return b.score-a.score; }).slice(0,3)
       .sort(function(a,b){ return a.index-b.index; });
     var cautionMonth=months.slice().sort(function(a,b){ return a.score-b.score; })[0];
+    var monthKinds=nyClassifyMonths(months);
+    var kindCounts={active:0,slow:0};
+    months.forEach(function(m){ kindCounts[monthKinds[m.index]]++; });
+    var kindLegendHtml='<div class="ny-kind-legend">'
+      +["active","slow"].map(function(key){
+        var kind=NY_MONTH_KINDS[key];
+        return '<div class="ny-kind-item '+kind.cls+'"><b>'+kind.mark+' '+kind.label+'</b>'
+          +'<span>흐름 점수가 '+(key==="active"?"높은":"낮은")+' 쪽 '+kindCounts[key]
+          +'개월 · '+kind.note+'</span></div>';
+      }).join("")+'</div>'
+      +'<div class="ny-year-strip" aria-hidden="true">'
+      +months.map(function(m){
+        var kind=NY_MONTH_KINDS[monthKinds[m.index]];
+        return '<div class="ny-strip-cell '+kind.cls+'"><span class="mk">'+kind.mark+'</span>'
+          +'<span class="mo">'+m.solarLabel.replace(" 무렵","")+'</span>'
+          +'<span class="sc">'+m.score+'점</span></div>';
+      }).join("")+'</div>';
     var monthsHtml=months.map(function(m){
-      return '<article class="ny-month"><div class="ny-month-head">'
+      var kind=NY_MONTH_KINDS[monthKinds[m.index]];
+      return '<article class="ny-month '+kind.cls+'"><div class="ny-month-head">'
         +'<h4>'+m.solarLabel+' <span class="ny-m-pillar">'+nyPillarName(m.pillar)
         +'('+nyPillarHanja(m.pillar)+')월 · '+m.termName+'부터</span></h4>'
         +'<span class="ny-month-score"><span class="n">'+m.score+'</span> / 100</span></div>'
-        +'<div class="ny-month-bar"><span class="ny-tag">'+m.tag+'</span>'
+        +'<div class="ny-month-meta"><span class="ny-kind-badge">'+kind.mark+' '+kind.label+'</span>'
+        +'<span class="ny-tag">'+m.tag+'</span></div>'
+        +'<div class="ny-month-bar">'
         +'<div class="bar-track"><div class="bar-fill" data-w="'+m.score+'"></div></div></div>'
         +'<p class="ny-m-text">'+m.text+'</p></article>';
     }).join("");
@@ -2670,6 +2736,7 @@
       +nyMonthNames(pushMonths)+' 무렵</b>'
       +(cautionMonth?', 조심할 달은 <b>'+cautionMonth.solarLabel+'</b>':"")
       +'이에요.</p>'
+      +kindLegendHtml
       +'<div class="ny-months">'+monthsHtml+'</div>'
       +'<p class="ny-foot">점수는 세운·월운 십신과 용신, 일지 합충으로 계산한 참고 수치예요. '
       +'큰 결정은 점수 높은 달에, 몸과 마음의 휴식은 점수 낮은 달에 맞춰봐요.</p>'
