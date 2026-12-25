@@ -1020,6 +1020,66 @@
   .ny-month.is-slow .ny-tag{background:#dde3ee;color:#3d4a6b}
   .ny-month.is-slow .bar-fill{background:linear-gradient(90deg,#a7b4cc,#7183a6)}
   .ny-foot{margin:14px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.65}
+  /* 신년운세 확장: 3년 비교·키워드·상하반기·개운법·근거·용어 */
+  .ny-compare3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .ny-compare3 .ny-card{padding:14px 12px}
+  .ny-compare3 .ny-pillar{font-size:21px}
+  .ny-compare3 .ny-score .n{font-size:32px}
+  .ny-compare3 .ny-headline{font-size:13.5px}
+  .ny-card.this{box-shadow:inset 0 0 0 2px var(--gold-soft),0 2px 10px rgba(90,70,20,.05)}
+  .ny-sub-title{font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;margin:28px 0 0;word-break:keep-all}
+  .ny-sub-desc{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.7;word-break:keep-all}
+  .ny-keywords{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .ny-keyword{background:var(--paper);border:1px solid #e2cb8d;border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 2px 12px rgba(90,70,20,.06);word-break:keep-all}
+  .ny-keyword .k-no{display:block;font-size:11.5px;font-weight:900;color:var(--gold);letter-spacing:.08em}
+  .ny-keyword .k-word{display:block;margin-top:5px;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;line-height:1.4;color:#6b5518}
+  .ny-keyword .k-why{display:block;margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .ny-halves{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .ny-half{background:var(--paper);border:1px solid #e9e0ca;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(90,70,20,.06);word-break:keep-all}
+  .ny-half.second{background:#f4f6fa;border-color:#ccd4e2}
+  .ny-half .h-when{margin:0;font-size:13px;font-weight:900;color:var(--gold)}
+  .ny-half.second .h-when{color:#54648a}
+  .ny-half .h-char{margin:6px 0 0;font-family:"Noto Serif KR",serif;font-size:28px;font-weight:900;line-height:1.3}
+  .ny-half .h-char .nm{font-size:15px;font-weight:700;color:var(--muted)}
+  .ny-half .h-god{margin:6px 0 0;font-size:14.5px;font-weight:900;line-height:1.55}
+  .ny-half .h-text{margin:6px 0 0;font-size:14px;line-height:1.75;color:var(--muted)}
+  .ny-gaewun{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+  .ny-gae{background:var(--paper);border:1px solid #e9e0ca;border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 2px 12px rgba(90,70,20,.06);word-break:keep-all}
+  .ny-gae .g-label{margin:0;font-size:12.5px;font-weight:900;color:var(--muted)}
+  .ny-gae .g-value{margin:7px 0 0;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:900;line-height:1.45;color:#6b5518}
+  .ny-gae .g-how{margin:6px 0 0;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  .ny-swatch{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid rgba(90,70,20,.35)}
+  .ny-basis{margin-top:16px;background:var(--paper);border:1px solid #e9e0ca;border-radius:16px;padding:4px 16px;box-shadow:0 2px 12px rgba(90,70,20,.06)}
+  .ny-basis summary{cursor:pointer;padding:13px 0;font-size:15px;font-weight:900;color:#6b5518;list-style:none}
+  .ny-basis summary::-webkit-details-marker{display:none}
+  .ny-basis summary::after{content:"펼치기 ▾";float:right;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .ny-basis[open] summary::after{content:"접기 ▴"}
+  .ny-basis-body{padding:0 0 14px;font-size:14px;line-height:1.8;color:var(--muted);word-break:keep-all}
+  .ny-basis-body p{margin:8px 0 0}
+  .ny-basis-body b{color:var(--ink)}
+  .term{border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;padding:0 1px;min-height:0;
+    text-decoration:underline dotted var(--gold) 2px;text-underline-offset:4px;cursor:pointer;border-radius:4px}
+  .term:active,.term[aria-expanded="true"]{background:#efe4c8;color:#6b5518}
+  .ny-card.next .term{text-decoration-color:#ffe9a8}
+  .ny-card.next .term:active,.ny-card.next .term[aria-expanded="true"]{background:rgba(255,250,240,.25);color:#fffaf0}
+  .term-box{position:fixed;left:12px;right:12px;z-index:60;max-width:640px;margin:0 auto;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:46vh;overflow:auto;background:#fdf6e0;border:1px solid #e2cb8d;border-radius:16px;
+    padding:16px;word-break:keep-all;box-shadow:0 14px 34px rgba(60,45,10,.28)}
+  .term-box .t-title{margin:0;font-family:"Noto Serif KR",serif;font-size:17px;font-weight:900;color:#6b5518}
+  .term-box .t-body{margin:6px 0 0;font-size:14.5px;line-height:1.75}
+  .term-box .t-hint{margin:8px 0 0;font-size:12.5px;color:var(--muted)}
+  .term-box .t-close{margin-top:10px;border:1px solid var(--gold);background:transparent;color:#6b5518;
+    border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:900;min-height:38px}
+  @media (max-width:560px){
+    .ny-halves{grid-template-columns:1fr}
+    .ny-compare3 .ny-card{padding:12px 8px}
+    .ny-compare3 .ny-pillar{font-size:18px}
+    .ny-compare3 .ny-pillar .nm{display:block;font-size:12px}
+    .ny-compare3 .ny-score .n{font-size:27px}
+    .ny-keyword .k-word{font-size:16.5px}
+    .ny-gae .g-value{font-size:16.5px}
+  }
   /* ---------- 8개국 운세 · 여권 도장 ---------- */
   .passport{
     background:linear-gradient(160deg,var(--navy2),var(--navy));color:#f5ecd7;
@@ -3029,8 +3089,105 @@
     }
     return kinds;
   }
+  /* 낯선 명리 용어: 밑줄을 누르면 쉬운 풀이가 열린다 (월아식 자체 작성) */
+  var NY_TERMS={
+    "천간":{title:"천간(天干) — 하늘 글자",body:"사주 글자 여덟 개 중 위에 놓이는 글자예요. 겉으로 드러나는 모습, 남들 눈에 먼저 보이는 기운이라고 보면 돼요. 해마다 바뀌는 세운에서는 상반기 흐름을 읽을 때 주로 봐요."},
+    "지지":{title:"지지(地支) — 땅 글자",body:"사주 글자 여덟 개 중 아래에 놓이는 글자예요. 속사정, 생활의 바탕, 몸과 자리의 기운을 보여줘요. 세운에서는 하반기 흐름을 읽을 때 주로 봐요."},
+    "세운":{title:"세운(歲運) — 그해의 운",body:"해마다 새로 들어오는 한 해짜리 운이에요. 내 사주 여덟 글자는 그대로 두고, 그해 글자 두 개가 와서 부딪히고 어울리는 모습을 읽는 거예요."},
+    "일간":{title:"일간(日干) — 나 자신",body:"태어난 날의 천간으로, 사주에서 '나'를 뜻하는 글자예요. 다른 글자들이 나에게 어떤 역할인지(십신)는 전부 이 일간을 기준으로 정해져요."},
+    "일지":{title:"일지(日支) — 내 자리, 배우자 자리",body:"태어난 날의 지지로, 내가 앉은 자리이자 배우자·가까운 사람과의 관계를 보여주는 글자예요. 그해 글자와 합하거나 충하면 자리와 관계에 변화가 느껴져요."},
+    "용신":{title:"용신(用神) — 나를 살리는 기운",body:"내 사주의 균형을 잡아주는 가장 반가운 오행 기운이에요. 용신 기운이 들어오는 해·달에는 흐름이 내 편이 되기 쉽고, 색·방향·계절로 생활에 보태면 개운법이 돼요."},
+    "십신":{title:"십신(十神) — 글자들의 역할 이름",body:"일간(나)을 기준으로 다른 글자가 어떤 역할인지 나눈 열 가지 이름이에요. 돈 역할은 재성, 명예·직장 역할은 관성, 표현 역할은 식상처럼요. 해마다 어떤 십신이 오는지가 그해 주제가 돼요."},
+    "육합":{title:"육합(六合) — 짝을 이뤄 붙는 것",body:"지지 두 글자가 짝을 이뤄 서로 붙는 관계예요. 사람 일이 부드럽게 풀리고, 협력이나 인연이 닿기 쉬운 신호로 읽어요."},
+    "충":{title:"충(沖) — 정면으로 부딪히는 것",body:"지지 두 글자가 정반대에서 부딪히는 관계예요. 이사·자리·관계처럼 생활의 판이 바뀌기 쉬운 신호라, 나쁘다기보다 변화가 크다고 읽어요."},
+    "오행":{title:"오행(五行) — 다섯 가지 기운",body:"목(木)·화(火)·토(土)·금(金)·수(水), 세상을 이루는 다섯 기운이에요. 사주는 이 다섯 기운의 많고 적음, 돕고 누르는 관계로 읽어요."},
+    "신강":{title:"신강(身强) — 내 기운이 센 사주",body:"일간(나)의 힘이 든든한 사주예요. 기운을 쓰는 일, 벌이고 표현하는 쪽에서 균형이 잡혀요."},
+    "신약":{title:"신약(身弱) — 내 기운이 여린 사주",body:"일간(나)의 힘이 여린 사주예요. 나를 돕는 기운(용신)이 들어올 때 한결 편해지고, 무리한 확장은 천천히 가는 게 좋아요."},
+    "개운법":{title:"개운법(開運法) — 운을 여는 생활 습관",body:"부족하거나 반가운 기운을 색·방향·계절 같은 생활 요소로 보태는 방법이에요. 거창한 의식이 아니라, 자주 보는 색과 자주 가는 방향을 바꾸는 작은 선택이에요."}
+  };
+  function nyTerm(word){
+    return '<button type="button" class="term" data-term="'+word+'" aria-expanded="false" '
+      +'aria-label="'+word+' 쉬운 풀이 열기">'+word+'</button>';
+  }
+  var NY_KEYWORD_BY_GOD={
+    비견:["자립","내 힘으로 서는 해라서"],
+    겁재:["승부","경쟁 속에서 내 몫을 지키는 해라서"],
+    식신:["표현","만들고 드러낼수록 복이 붙는 해라서"],
+    상관:["재능","틀을 깨는 아이디어가 빛나는 해라서"],
+    편재:["확장","돈과 기회가 크게 움직이는 해라서"],
+    정재:["축적","꾸준히 쌓은 게 그대로 남는 해라서"],
+    편관:["돌파","압박을 넘으면 인정이 따라오는 해라서"],
+    정관:["인정","책임과 명예가 커지는 해라서"],
+    편인:["몰입","깊이 파고들어 내공을 쌓는 해라서"],
+    정인:["배움","문서와 귀인이 나를 돕는 해라서"]
+  };
+  var NY_KEYWORD_BY_CAT={
+    "재물":["재물","네 영역 중 돈 흐름이 가장 살아 있어요"],
+    "일·직업":["자리","네 영역 중 일과 자리가 가장 살아 있어요"],
+    "연애·인연":["인연","네 영역 중 사람 인연이 가장 살아 있어요"],
+    "건강·컨디션":["컨디션","네 영역 중 몸과 리듬이 가장 살아 있어요"]
+  };
+  function nyKeywords(saju,meta,nextYear,months){
+    var kw=[];
+    var byGod=NY_KEYWORD_BY_GOD[nextYear.god];
+    kw.push({word:byGod[0],why:nextYear.god+"의 해 — "+byGod[1]});
+    var bestCat=nextYear.categories.slice().sort(function(a,b){return b.score-a.score;})[0];
+    var byCat=NY_KEYWORD_BY_CAT[bestCat.label];
+    if(byCat[0]!==kw[0].word) kw.push({word:byCat[0],why:byCat[1]+" ("+bestCat.score+"점)"});
+    var push=months.slice().sort(function(a,b){return b.score-a.score;}).slice(0,3);
+    var activeCount=months.filter(function(m){return m.score>=70;}).length;
+    kw.push(activeCount>=6
+      ? {word:"추진",why:"밀어붙일 달이 "+nyMonthNames(push.slice().sort(function(a,b){return a.index-b.index;}))+" 무렵으로 또렷해요"}
+      : {word:"정리",why:"벌이기보다 비우고 다듬을 때 다음 기회가 붙는 흐름이에요"});
+    /* 용신 기운을 세 번째 후보로 바꿔 넣어, 키워드 셋이 서로 겹치지 않게 한다 */
+    if(kw.length<3) kw.push({word:ELEMENTS[meta.yongsin].keyword.split("과 ")[0].split("와 ")[0],
+      why:"용신 "+ELEMENTS[meta.yongsin].name+" 기운을 보태면 흐름이 내 편이 돼요"});
+    return kw.slice(0,3);
+  }
+  var NY_HALF_TEXT={
+    비견:"겉으로는 내 주관이 또렷해지는 시기예요. 남에게 맞추기보다 내 기준을 세우는 일이 먼저예요.",
+    겁재:"겉으로는 경쟁과 승부가 보이는 시기예요. 지출과 약속을 단단히 묶어두면 손해를 피할 수 있어요.",
+    식신:"겉으로는 표현하고 즐기는 모습이 복을 부르는 시기예요. 만든 것을 밖으로 내놓아 봐요.",
+    상관:"겉으로는 재능과 말이 튀는 시기예요. 아이디어는 과감하게, 말은 한 박자 쉬고 내보내요.",
+    편재:"겉으로는 돈과 기회가 크게 움직이는 시기예요. 벌 일은 잡되, 들어온 것 일부는 바로 묶어둬요.",
+    정재:"겉으로는 꾸준히 쌓이는 모습이 보이는 시기예요. 확실한 수입과 계약을 챙기면 남는 게 생겨요.",
+    편관:"겉으로는 압박과 마감이 몰리는 시기예요. 정면으로 처리하면 인정으로 바뀌어요.",
+    정관:"겉으로는 책임과 평가가 커지는 시기예요. 약속과 서류를 지키는 모습이 그대로 점수가 돼요.",
+    편인:"겉으로는 조용히 파고드는 모습이 어울리는 시기예요. 공부와 기술 연마에 쓰면 남는 게 있어요.",
+    정인:"겉으로는 배움과 문서, 윗사람의 도움이 들어오는 시기예요. 종이로 남는 일을 처리하기 좋아요."
+  };
+  var NY_HALF_TEXT_BRANCH={
+    비견:"속으로는 내 생활의 축을 다시 세우는 시기예요. 혼자만의 시간과 내 공간을 챙기면 힘이 차요.",
+    겁재:"속으로는 마음이 조급해지기 쉬운 시기예요. 큰 지출과 동업·보증은 한 번 더 재보고 결정해요.",
+    식신:"속으로는 여유와 입맛, 즐거움이 회복되는 시기예요. 잘 먹고 잘 쉬는 게 곧 운을 여는 길이에요.",
+    상관:"속으로는 답답함이 쌓이기 쉬운 시기예요. 취미와 창작으로 풀어내면 구설 대신 재능이 돼요.",
+    편재:"속으로는 활동 반경이 넓어지는 시기예요. 사람과 돈의 출입이 잦으니 기록을 남겨둬요.",
+    정재:"속으로는 생활 리듬이 안정되는 시기예요. 집과 돈의 질서를 잡으면 마음도 따라 편해져요.",
+    편관:"속으로는 긴장이 쌓이기 쉬운 시기예요. 일정에 빈칸을 두고 몸 신호를 먼저 챙겨요.",
+    정관:"속으로는 자리와 관계의 질서가 잡히는 시기예요. 가까운 사람과의 약속을 지키면 신뢰가 쌓여요.",
+    편인:"속으로는 생각이 깊어지는 시기예요. 혼자 정리하는 시간을 가지되, 결과물 하나는 정해둬요.",
+    정인:"속으로는 마음이 기대고 싶은 시기예요. 배우고 쉬는 시간을 허락하면 회복이 빨라져요."
+  };
+  var NY_GAEWUN={
+    0:{swatch:"#3e7d4e",colorHow:"옷·소지품·책상 위에 초록 한 가지를 두면 돼요. 화분 하나도 좋아요.",
+       dirHow:"아침 산책이나 중요한 약속 장소를 동쪽으로 잡아봐요.",
+       seasonHow:"봄에 새 계획을 시작하면 기운이 붙기 쉬워요."},
+    1:{swatch:"#c0392b",colorHow:"포인트 색으로 빨강을 써봐요. 립·양말·폰 케이스처럼 작은 것부터요.",
+       dirHow:"햇볕 드는 남쪽 자리, 남쪽으로의 짧은 나들이가 잘 맞아요.",
+       seasonHow:"여름에 사람을 만나고 드러내는 일을 몰아두면 좋아요."},
+    2:{swatch:"#d9a441",colorHow:"노랑·베이지 계열을 곁에 두면 마음이 가라앉아요. 침구나 가방부터요.",
+       dirHow:"멀리보다 내 생활의 중심을 다지는 게 방향이에요. 집과 동네를 단단히 해요.",
+       seasonHow:"환절기에 생활 리듬과 돈 계획을 정리하면 운이 붙어요."},
+    3:{swatch:"#e8e4da",colorHow:"흰색·은색 소품을 써봐요. 깔끔한 셔츠나 금속 액세서리가 좋아요.",
+       dirHow:"서쪽으로의 이동, 해 질 녘 산책이 잘 맞아요.",
+       seasonHow:"가을에 결단과 정리를 하면 성과가 또렷해져요."},
+    4:{swatch:"#22304f",colorHow:"검정·남색을 곁에 두면 생각이 깊어져요. 노트나 옷 한 벌부터요.",
+       dirHow:"북쪽 자리, 조용한 물가의 산책이 잘 맞아요.",
+       seasonHow:"겨울에 공부와 계획을 세우면 다음 해가 가벼워져요."}
+  };
   function buildNewYear(input,saju,meta){
     var seunYear=currentSajuYear();
+    var prevYear=nyReadYear(saju,meta,seunYear-1,input.gender);
     var thisYear=nyReadYear(saju,meta,seunYear,input.gender);
     var nextYear=nyReadYear(saju,meta,seunYear+1,input.gender);
     var months=nyReadMonths(saju,meta,seunYear+1,input.gender);
@@ -3051,14 +3208,14 @@
             +'" aria-pressed="'+(state.picks[g[0]]===o.value?"true":"false")+'">'+o.label+'</button>';
         }).join("")+'</div></div>';
     }).join("");
-    var compareHtml=[thisYear,nextYear].map(function(y,i){
-      return '<div class="ny-card'+(i===1?" next":"")+'">'
-        +'<p class="ny-when">'+(i===0?"올해":"내년")+" "+y.year+'년</p>'
+    var compareHtml=[prevYear,thisYear,nextYear].map(function(y,i){
+      return '<div class="ny-card'+(i===2?" next":i===1?" this":"")+'">'
+        +'<p class="ny-when">'+["작년","올해","내년"][i]+" "+y.year+'년</p>'
         +'<p class="ny-pillar">'+nyPillarHanja(y.pillar)+' <span class="nm">'
         +nyPillarName(y.pillar)+'년 · '+BRANCHES[y.pillar.branch].animal+'띠 해</span></p>'
         +'<p class="ny-score"><span class="n">'+y.score+'</span> / 100 총운</p>'
         +'<p class="ny-headline">'+y.headline+'</p>'
-        +'<p class="ny-god">내 일간 기준 '+y.god+'의 해예요.</p></div>';
+        +'<p class="ny-god">내 '+nyTerm("일간")+' 기준 '+y.god+'의 해예요.</p></div>';
     }).join("");
     var delta=nextYear.score-thisYear.score;
     var verdict=delta>=6
@@ -3071,6 +3228,7 @@
     var catsHtml=nextYear.categories.map(function(c,i){
       return '<div class="ny-cat"><p class="ny-cat-label">'+c.label+'</p>'
         +'<div class="score-bars">'
+        +barRow(prevYear.year+"년",prevYear.categories[i].score,"","ny-dim")
         +barRow(thisYear.year+"년",thisYear.categories[i].score,"","ny-dim")
         +barRow(nextYear.year+"년",c.score)
         +'</div></div>';
@@ -3107,17 +3265,100 @@
         +'<div class="bar-track"><div class="bar-fill" data-w="'+m.score+'"></div></div></div>'
         +'<p class="ny-m-text">'+m.text+'</p></article>';
     }).join("");
+    /* 키워드 3개 · 상반기 천간/하반기 지지 · 개운법 · 근거 */
+    var keywords=nyKeywords(saju,meta,nextYear,months);
+    var keywordsHtml='<h3 class="ny-sub-title">'+nextYear.year+'년 키워드 3개</h3>'
+      +'<p class="ny-sub-desc">달빛 아래서 '+esc(input.name)+'님의 '+nextYear.year
+      +'년을 세 단어로 접어봤어요. 한 해 내내 이 세 단어를 기억하면 방향이 흔들리지 않아요.</p>'
+      +'<div class="ny-keywords">'+keywords.map(function(k,i){
+          return '<div class="ny-keyword"><span class="k-no">KEYWORD '+(i+1)+'</span>'
+            +'<span class="k-word">'+k.word+'</span>'
+            +'<span class="k-why">'+k.why+'</span></div>';
+        }).join("")+'</div>';
+    var stemEl=ELEMENTS[STEMS[nextYear.pillar.stem].el];
+    var branchEl=ELEMENTS[BRANCHES[nextYear.pillar.branch].el];
+    var halvesHtml='<h3 class="ny-sub-title">상반기·하반기, 결이 달라요</h3>'
+      +'<p class="ny-sub-desc">한 해의 글자는 두 개예요. 앞 글자 '+nyTerm("천간")
+      +'은 상반기 겉모습을, 뒷 글자 '+nyTerm("지지")
+      +'는 하반기 속사정을 보여준다고 읽어요. 밑줄 친 용어를 누르면 쉬운 풀이가 열려요.</p>'
+      +'<div class="ny-halves">'
+      +'<div class="ny-half"><p class="h-when">상반기 · '+nyTerm("천간")+'의 시간</p>'
+      +'<p class="h-char">'+STEMS[nextYear.pillar.stem].hanja
+      +' <span class="nm">'+STEMS[nextYear.pillar.stem].h+stemEl.name+'('+stemEl.hanja+') · '+nextYear.god+'</span></p>'
+      +'<p class="h-god">'+nextYear.headline+'</p>'
+      +'<p class="h-text">'+NY_HALF_TEXT[nextYear.god]+' '+stemEl.trait
+      +'이 겉으로 드러나는 시기라, 첫인상과 시작의 방향을 잡기 좋아요.</p></div>'
+      +'<div class="ny-half second"><p class="h-when">하반기 · '+nyTerm("지지")+'의 시간</p>'
+      +'<p class="h-char">'+BRANCHES[nextYear.pillar.branch].hanja
+      +' <span class="nm">'+BRANCHES[nextYear.pillar.branch].h+branchEl.name+'('+branchEl.hanja+') · '
+      +BRANCHES[nextYear.pillar.branch].animal+'띠 · '+nextYear.branchGod+'</span></p>'
+      +'<p class="h-god">'+NY_GOD_HEADLINE[nextYear.branchGod]+'</p>'
+      +'<p class="h-text">'+NY_HALF_TEXT_BRANCH[nextYear.branchGod]+' '+branchEl.trait
+      +'이 생활 바탕에 깔리는 시기라, 자리와 관계의 결이 또렷해져요.</p></div>'
+      +'</div>';
+    var yongEl=ELEMENTS[meta.yongsin], gae=NY_GAEWUN[meta.yongsin];
+    var gaewunHtml='<h3 class="ny-sub-title">'+nextYear.year+'년 '+nyTerm("개운법")+'</h3>'
+      +'<p class="ny-sub-desc">'+esc(input.name)+'님 사주는 '+meta.strength
+      +' 쪽이라, '+nyTerm("용신")+' '+yongEl.name+'('+yongEl.hanja+') 기운 — '
+      +yongEl.keyword+' — 을 생활에 보태면 흐름이 내 편이 돼요. '
+      +meta.yongsinReason+'</p>'
+      +'<div class="ny-gaewun">'
+      +'<div class="ny-gae"><p class="g-label">용신 색</p>'
+      +'<p class="g-value"><span class="ny-swatch" style="background:'+gae.swatch+'"></span>'+yongEl.color+'</p>'
+      +'<p class="g-how">'+gae.colorHow+'</p></div>'
+      +'<div class="ny-gae"><p class="g-label">용신 방향</p>'
+      +'<p class="g-value">'+yongEl.dir+'</p>'
+      +'<p class="g-how">'+gae.dirHow+'</p></div>'
+      +'<div class="ny-gae"><p class="g-label">용신 계절</p>'
+      +'<p class="g-value">'+yongEl.season+'</p>'
+      +'<p class="g-how">'+gae.seasonHow+'</p></div>'
+      +'</div>';
+    var relText=nyBranchRelation(saju.day.branch,nextYear.pillar.branch);
+    var basisHtml='<details class="ny-basis"><summary>근거 펼쳐보기 — 왜 이렇게 읽었는지</summary>'
+      +'<div class="ny-basis-body">'
+      +'<p><b>기준 글자.</b> 내 '+nyTerm("일간")+'은 '+STEMS[saju.day.stem].h
+      +ELEMENTS[STEMS[saju.day.stem].el].name+'('+STEMS[saju.day.stem].hanja+'), '
+      +nyTerm("일지")+'는 '+BRANCHES[saju.day.branch].h+'('+BRANCHES[saju.day.branch].hanja+')예요. '
+      +'모든 풀이는 이 두 글자를 기준으로 해요.</p>'
+      +'<p><b>3년 '+nyTerm("세운")+'.</b> 작년 '+prevYear.year+'년 '+nyPillarName(prevYear.pillar)
+      +'('+prevYear.god+', '+prevYear.score+'점) → 올해 '+thisYear.year+'년 '
+      +nyPillarName(thisYear.pillar)+'('+thisYear.god+', '+thisYear.score+'점) → 내년 '
+      +nextYear.year+'년 '+nyPillarName(nextYear.pillar)+'('+nextYear.god+', '
+      +nextYear.score+'점). 총운은 '+nyTerm("십신")+'의 결, '+nyTerm("용신")
+      +' 기운이 들어오는지, '+nyTerm("일지")+'와의 합·충으로 매겼어요.</p>'
+      +'<p><b>상반기·하반기.</b> '+nextYear.year+'년 '+nyTerm("천간")+' '
+      +STEMS[nextYear.pillar.stem].h+'('+STEMS[nextYear.pillar.stem].hanja+')은 내 '
+      +nyTerm("일간")+' 기준 '+nextYear.god+' — '+NY_TEN_GOD_INFO[nextYear.god]
+      +'. '+nyTerm("지지")+' '+BRANCHES[nextYear.pillar.branch].h+'('
+      +BRANCHES[nextYear.pillar.branch].hanja+') 속 기운은 '+nextYear.branchGod
+      +' — '+NY_TEN_GOD_INFO[nextYear.branchGod]+'.</p>'
+      +'<p><b>합과 충.</b> '+nextYear.year+'년 '+nyTerm("지지")+'와 내 '+nyTerm("일지")
+      +' 관계는 '+(relText?nyTerm(relText==="같은 글자"?"지지":relText)
+        +(relText==="같은 글자"?"가 같은 글자":""):"합도 충도 아닌 무난한 관계")
+      +'예요. '+(relText==="육합"?"사람 일이 부드럽게 풀리는 신호로 점수에 더했어요."
+        :relText==="충"?"자리·관계 변화가 크게 느껴질 수 있어 점수에서 뺐어요."
+        :relText==="같은 글자"?"내 방식이 또렷해지는 해로 읽었어요."
+        :"큰 부딪힘 없이 내 리듬대로 가는 해로 읽었어요.")+'</p>'
+      +'<p><b>용신과 개운법.</b> '+meta.yongsinReason+' 그래서 색은 '+yongEl.color
+      +', 방향은 '+yongEl.dir+', 계절은 '+yongEl.season+'을 골랐어요. '
+      +'사주 전체 '+nyTerm("오행")+' 균형과 '+(meta.strength==="중화"?"균형 상태":nyTerm(meta.strength))
+      +' 판단에서 나온 값이에요.</p>'
+      +'<p><b>월별 흐름.</b> 열두 달은 절기(입춘부터) 기준 월주로 계산했어요. '
+      +'밀어붙일 달은 '+nyMonthNames(pushMonths)+' 무렵'
+      +(cautionMonth?', 조심할 달은 '+cautionMonth.solarLabel:"")
+      +'이에요. 점수는 참고 수치니, 큰 결정의 마지막 확인은 현실 조건으로 해요.</p>'
+      +'</div></details>'
+      +'<div class="term-box" id="ny-term-box" hidden role="status" aria-live="polite"></div>';
     var html='<section class="block" id="anchor-newyear" aria-label="신년운세">'
       +'<h2>신년운세 <span class="ny-year-label">'+nextYear.year+'년 '
       +nyPillarName(nextYear.pillar)+'('+nyPillarHanja(nextYear.pillar)+')년 · '
       +BRANCHES[nextYear.pillar.branch].animal+'띠 해</span></h2>'
-      +'<p class="block-desc">'+thisYear.year+'년과 '+nextYear.year
-      +'년 운이 어떻게 달라지는지 나란히 놓고, '+nextYear.year
+      +'<p class="block-desc">작년·올해·내년, 3년 운이 어떻게 흘러가는지 나란히 놓고, '+nextYear.year
       +'년 열두 달 흐름까지 짚어줄게요. 아래 세 가지를 골라주면 '+esc(input.name)
       +'님 상황에 맞춰서 더 콕 집어 풀어줘요.</p>'
       +'<div class="panel ny-picks">'+picksHtml
       +'<p class="ny-note">고른 내용은 이 기기에만 저장되고, 다시 눌러서 지울 수 있어요.</p></div>'
-      +'<div class="ny-compare">'+compareHtml+'</div>'
+      +'<div class="ny-compare3">'+compareHtml+'</div>'
       +'<div class="panel"><p class="ny-verdict"><span class="ny-delta">'
       +(delta>0?"총운 +"+delta:delta<0?"총운 "+delta:"총운 비슷해요")
       +'</span> · '+verdict+'</p>'
@@ -3125,6 +3366,7 @@
           return '<li>· '+r+'</li>';
         }).join("")+'</ul>'
       +'<div class="ny-cats">'+catsHtml+'</div></div>'
+      +keywordsHtml+halvesHtml+gaewunHtml+basisHtml
       +'<div id="ny-lines">'+nyLinesHtml(state)+'</div>'
       +'<h3 class="ny-months-title">'+nextYear.year+'년 월별 흐름</h3>'
       +'<p class="block-desc">사주 달력은 입춘부터 새해라, 2월 무렵부터 다음 해 1월 무렵까지가 '
@@ -3140,6 +3382,30 @@
     return {html:html,state:state};
   }
   function bindNewYear(box,state){
+    var termBox=box.querySelector("#ny-term-box");
+    var termBtns=box.querySelectorAll("button.term[data-term]");
+    function closeTerms(){
+      for(var t=0;t<termBtns.length;t++) termBtns[t].setAttribute("aria-expanded","false");
+      if(termBox){ termBox.hidden=true; termBox.innerHTML=""; }
+    }
+    for(var ti=0;ti<termBtns.length;ti++){
+      termBtns[ti].addEventListener("click",function(){
+        var word=this.getAttribute("data-term");
+        var info=NY_TERMS[word];
+        if(!info||!termBox) return;
+        var wasOpen=this.getAttribute("aria-expanded")==="true";
+        closeTerms();
+        if(wasOpen) return;
+        this.setAttribute("aria-expanded","true");
+        termBox.innerHTML='<p class="t-title">'+info.title+'</p>'
+          +'<p class="t-body">'+info.body+'</p>'
+          +'<p class="t-hint">다른 밑줄 용어를 눌러도 여기에 풀이가 열려요.</p>'
+          +'<button type="button" class="t-close">풀이 닫기</button>';
+        termBox.hidden=false;
+        var closeBtn=termBox.querySelector(".t-close");
+        if(closeBtn) closeBtn.addEventListener("click",closeTerms);
+      });
+    }
     var btns=box.querySelectorAll("button[data-ny-group]");
     for(var i=0;i<btns.length;i++){
       btns[i].addEventListener("click",function(){
