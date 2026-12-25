@@ -681,6 +681,48 @@
     .mbti-grid button{font-size:13.5px}
   }
 
+  /* ---------- 선택 비교 · 이직·퇴사 시기 ---------- */
+  .cc-actions{display:flex;gap:8px;margin-top:14px}
+  .cc-actions button{flex:1;border:1px solid var(--line);background:var(--paper);
+    color:var(--ink);border-radius:14px;padding:11px 8px;min-height:48px;
+    font-size:14.5px;font-weight:700;line-height:1.35;word-break:keep-all}
+  .cc-grid{display:grid;gap:12px;margin-top:14px}
+  @media (min-width:560px){.cc-grid{grid-template-columns:1fr 1fr}}
+  .topic.cc-card{position:relative}
+  .topic.cc-card.winner{border:2px solid var(--gold);padding:19px}
+  .cc-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cc-badge{background:var(--paper);border:1px solid var(--line);border-radius:999px;
+    padding:4px 13px;font-family:"Noto Serif KR",serif;font-size:15px;font-weight:900;
+    line-height:1.45;word-break:keep-all}
+  .cc-recommend{background:var(--gold);color:#fffaf0;border-radius:999px;
+    padding:4px 11px;font-size:12px;font-weight:900;line-height:1.45;white-space:nowrap}
+  .topic h3.cc-title{margin-top:12px;word-break:keep-all}
+  .cc-reasons{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .cc-reasons li{display:flex;gap:8px;font-size:14px;line-height:1.65;
+    color:var(--muted);word-break:keep-all}
+  .cc-reasons .cc-dot{flex:0 0 auto;font-weight:900;color:var(--gold)}
+  .topic h3.cc-subhead{margin-top:18px;font-size:16px}
+  .cc-card .nl-check-list{margin-top:9px}
+  .topic p.cc-recommend-text{margin-top:6px}
+  .cc-recommend-text strong{color:var(--gold)}
+  .wf-cell.avoid{border:2px solid var(--fire);padding:13px 5px 11px}
+  .wf-rank.avoid{background:var(--fire)}
+  @media (max-width:420px){.wf-cell.avoid{padding:12px 2px 10px}}
+  .cc-check-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .cc-check-head h3{margin:0}
+  .cc-check-count{flex:0 0 auto;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .cc-progress{margin-top:10px}
+  .cc-progress .bar-track{height:10px}
+  .cc-check-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+  .cc-check-list label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;
+    border-radius:12px;padding:9px 8px;font-size:15px;line-height:1.65;word-break:keep-all}
+  .cc-check-list label:hover{background:var(--paper)}
+  .cc-check-list input[type="checkbox"]{flex:0 0 auto;width:20px;height:20px;
+    margin-top:3px;accent-color:var(--gold)}
+  .cc-check-list .done{color:var(--muted);text-decoration:line-through}
+  .cc-avoid-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+  .cc-avoid-list li{font-size:14px;line-height:1.7;word-break:keep-all}
+
   @media (prefers-reduced-motion:reduce){
     .bar-fill,.tcard .inner{transition:none}
   }
@@ -1187,6 +1229,8 @@
       <div class="g-chip-row">
         <button type="button" data-go="windfall">횡재운 달력</button>
         <button type="button" data-go="mbti">사주×MBTI</button>
+        <button type="button" data-go="choice">선택 비교</button>
+        <button type="button" data-go="career">이직·퇴사 시기</button>
         <button type="button" data-go="world" id="gate-world-chip">8개국 운세<span class="gate-world-suffix"> · 여권 도장 모으기</span><span class="gate-passport-badge" id="gate-passport-badge" hidden>🛂 여권 완성<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span></span></button>
       </div>
     </nav>
@@ -1215,6 +1259,8 @@
     <button type="button" data-go="money">돈 그릇</button>
     <button type="button" data-go="windfall">횡재운 달력</button>
     <button type="button" data-go="mbti">사주×MBTI</button>
+    <button type="button" data-go="choice">선택 비교</button>
+    <button type="button" data-go="career">이직·퇴사 시기</button>
     <button type="button" data-go="worry">고민 맞춤</button>
     <button type="button" data-go="dream">해몽</button>
     <button type="button" data-go="naming">작명</button>
@@ -1265,6 +1311,8 @@
       <button type="button" data-go="money">돈 그릇</button>
       <button type="button" data-go="windfall">횡재운 달력</button>
       <button type="button" data-go="mbti">사주×MBTI</button>
+      <button type="button" data-go="choice">선택 비교</button>
+      <button type="button" data-go="career">이직·퇴사 시기</button>
       <button type="button" data-go="wola-chat">월아와 대화</button>
       <button type="button" data-go="flow3">3년 흐름</button>
       <button type="button" data-go="character">오행 캐릭터</button>
@@ -1510,6 +1558,53 @@
       <button type="submit" class="submit">성격 카드 보기</button>
     </form>
     <div class="result-box" id="mbti-result" aria-live="polite"></div>
+  </section>
+
+  <!-- 선택 비교 -->
+  <section class="screen" id="screen-choice" hidden>
+    <form class="card" id="choice-form" novalidate autocomplete="off">
+      <div class="error" id="choice-error" role="alert"></div>
+      <div class="person person-main" data-person="choice" data-name="optional" data-gender="1"></div>
+      <div class="field">
+        <label for="choice-a">선택지 A를 적어주세요</label>
+        <input type="text" id="choice-a" placeholder="예: 지금 회사에 남기" maxlength="60" />
+      </div>
+      <div class="field">
+        <span class="label" id="choice-kind-a-label">선택지 A의 성격은요?</span>
+        <div class="chips-select" id="choice-kind-a" role="group" aria-labelledby="choice-kind-a-label"></div>
+      </div>
+      <div class="field">
+        <label for="choice-b">선택지 B를 적어주세요</label>
+        <input type="text" id="choice-b" placeholder="예: 새 회사로 이직하기" maxlength="60" />
+      </div>
+      <div class="field">
+        <span class="label" id="choice-kind-b-label">선택지 B의 성격은요?</span>
+        <div class="chips-select" id="choice-kind-b" role="group" aria-labelledby="choice-kind-b-label"></div>
+        <p class="rm-choice-note">적은 선택지와 성격은 이 기기에만 저장돼요.</p>
+      </div>
+      <div class="cc-actions">
+        <button type="button" id="choice-swap" aria-label="선택지 A와 B 바꾸기">A ↔ B 바꾸기</button>
+        <button type="button" id="choice-clear" aria-label="선택 비교 입력 지우기">지우고 새로 적기</button>
+      </div>
+      <button type="submit" class="submit">선택 비교하기</button>
+    </form>
+    <div class="result-box" id="choice-result" aria-live="polite"></div>
+  </section>
+
+  <!-- 이직·퇴사 시기 -->
+  <section class="screen" id="screen-career" hidden>
+    <form class="card" id="career-form" novalidate autocomplete="off">
+      <div class="error" id="career-error" role="alert"></div>
+      <div class="person person-main" data-person="career" data-name="optional" data-gender="1"></div>
+      <div class="field">
+        <span class="label" id="career-situation-label">지금 상황은요?</span>
+        <div class="chips-select" id="career-situation-chips" role="group" aria-labelledby="career-situation-label"></div>
+        <p class="rm-choice-note" id="career-situation-line"></p>
+        <p class="rm-choice-note">상황과 체크 상태는 이 기기에만 저장돼요.</p>
+      </div>
+      <button type="submit" class="submit">이직·퇴사 시기 보기</button>
+    </form>
+    <div class="result-box" id="career-result" aria-live="polite"></div>
   </section>
 
   <!-- 해몽 -->
@@ -1996,6 +2091,8 @@
     money:["돈 그릇","재물 그릇의 크기 등급, 돈이 들어오는 방식과 새는 구멍, 지키는 법을 읽어줄게."],
     windfall:["횡재운 달력","앞으로 12개월, 뜻밖의 돈이 움직이기 좋은 달을 점수로 보여줄게."],
     mbti:["사주 × MBTI","MBTI를 고르면 사주의 오행·십성과 겹쳐서 성격 카드를 만들어줄게."],
+    choice:["선택 비교","고민 중인 두 선택지를 적어주면 각각 점수와 장단점을 비교해줄게."],
+    career:["이직·퇴사 시기","앞으로 12개월, 자리를 옮기기 좋은 달과 피할 달을 찍어줄게."],
     dream:["해몽","어젯밤 꿈이 무슨 말을 하는지 풀어줄게."],
     worry:["고민 맞춤 풀이","고민을 적어주면 월아가 맞춤으로 답해줄게."],
     flow3:["3년 흐름","앞으로 3년, 운이 어떻게 흘러가는지 보여줄게."],
@@ -2022,6 +2119,8 @@
     money:["wave","돈 그릇도 봐봐. 네 그릇이 얼마나 큰지, 돈이 어디로 들어오고 어디로 새는지 보여줄게!"],
     windfall:["smile","앞으로 12개월 중 뜻밖의 돈이 움직이기 좋은 달을 달력으로 펼쳐줄게. 상위 세 달은 근거까지 짚어줄게!"],
     mbti:["smile","네 MBTI를 골라봐. 사주의 오행이랑 십성을 겹쳐서 성격 카드로 만들어줄게!"],
+    choice:["think","둘 중 하나를 골라야 해서 머리 아파? 선택 비교에 A랑 B를 적어줘. 네 오행·십성이랑 올해 세운으로 각각 점수 매겨서 추천까지 해줄게!"],
+    career:["wave","자리 옮길까 말까 고민이면 이직·퇴사 시기도 봐봐. 앞으로 12개월 중 옮기기 좋은 달이랑 피할 달, 준비 체크리스트까지 찍어줄게!"],
     dream:["think","간밤에 꾼 꿈이 신경 쓰이면 해몽에 적어봐. 상징부터 풀어줄게!"],
     worry:["think","요즘 마음에 걸리는 고민 하나 있어? 적어주면 네 명식 근거로 딱 맞춰서 풀어줄게!"],
     flow3:["think","앞으로 3년, 운이 어느 쪽으로 흘러가는지 큰 흐름부터 잡아줄게."],
@@ -2049,7 +2148,7 @@
   var AUTO_FORMS={today:"today-form",tojeong:"tojeong-form",next:"next-form",
     flow3:"flow3-form",guin:"guin-form",character:"character-form",
     topics:"topics-form",reunion:"reunion-form",money:"money-form",
-    windfall:"windfall-form",mbti:"mbti-form"};
+    windfall:"windfall-form",mbti:"mbti-form",choice:"choice-form",career:"career-form"};
   function markActiveChip(key){
     var btns=document.querySelectorAll(".chip-nav button[data-go]");
     for(var i=0;i<btns.length;i++){
@@ -2063,7 +2162,7 @@
     img.src=WOLA_PHOTOS[g[0]][0];
     img.alt=WOLA_PHOTOS[g[0]][1];
     $("head-guide-msg").textContent=g[1];
-    $("head-guide").classList.toggle("flip",key==="next"||key==="worry"||key==="direct");
+    $("head-guide").classList.toggle("flip",key==="next"||key==="worry"||key==="direct"||key==="career");
   }
   function renderNeedNotice(){
     var box=$("need-notice");
@@ -2178,6 +2277,7 @@
     resetPersons();
     resetRmChoices();
     resetMbtiChoice();
+    resetChoiceCareer();
     tarotReady=false;
     resetWolaChat();
     chatStarted=false;
@@ -3213,6 +3313,8 @@
       +'<button type="button" data-go="money">돈 그릇</button>'
       +'<button type="button" data-go="windfall">횡재운 달력</button>'
       +'<button type="button" data-go="mbti">사주×MBTI</button>'
+      +'<button type="button" data-go="choice">선택 비교</button>'
+      +'<button type="button" data-go="career">이직·퇴사 시기</button>'
       +'<button type="button" data-go="wola-chat">월아와 대화</button>'
       +'<button type="button" data-go="direct">직설 모드</button>'
       +'</div></section>'
@@ -3242,7 +3344,7 @@
   }
   function applyProfile(){
     document.body.classList.add("has-profile");
-    var prefixes=["today","tojeong","gh-a","next","reunion","money","windfall","mbti","flow3","topics","guin","character"];
+    var prefixes=["today","tojeong","gh-a","next","reunion","money","windfall","mbti","choice","career","flow3","topics","guin","character"];
     prefixes.forEach(function(pfx){
       if(!$(pfx+"-name")) return;
       $(pfx+"-name").value=profile.name;
@@ -3260,6 +3362,7 @@
     sum.textContent="내 정보 · "+profile.name+"님 ("+profile.calendar+" "+profile.birth.replace(/-/g,". ")+" · "+profile.gender+")";
     applyRmChoices();
     applyMbtiChoice();
+    applyChoiceCareer();
   }
   $("form").addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -5282,6 +5385,600 @@
     var box=$("mbti-result");
     box.innerHTML=resultCard(html);
     bindGateButtons(box);
+    if(ev.isTrusted) box.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  /* ================= 선택 비교 · 이직·퇴사 시기 =================
+     개인 공간과 같은 방식으로, 선택지의 성격(안정·도전·돈·사람·공부·쉼)을
+     십성·오행·세운 신호와 겹치고, 월운의 관성·인성·재성·상관·역마 신호로
+     앞으로 12개월 이직 적합도를 점수화하는 규칙 기반 풀이.
+     참고 상품의 구조만 참고하고 문구는 모두 자체 작성이다.
+     입력한 선택지와 체크 상태는 이 기기 localStorage에만 사람별로 저장하고,
+     입력 자동 저장(운명 입력) 흐름에는 넣지 않는다. */
+
+  /* --- 선택 비교 --- */
+  var CC_KIND_ORDER=["stable","challenge","money","people","growth","rest"];
+  var CC_KINDS={
+    stable:{label:"안정·유지",gods:["정관","정인","정재"],offset:3,
+      keywords:["남기","유지","계속","안정","지금","현상","머물","지키"],
+      pros:["지금 가진 기반과 신뢰를 그대로 이어갈 수 있어요","변동이 적어 생활 리듬과 돈 흐름을 예측하기 쉬워요"],
+      cons:["답답함이 쌓이면 나중에 더 크게 터질 수 있어요","기회를 미루는 동안 조건이 그대로 굳을 수 있어요"]},
+    challenge:{label:"도전·변화",gods:["상관","편재","비견"],offset:1,
+      keywords:["이직","창업","새로","도전","이사","옮기","바꾸","시작","퇴사","독립"],
+      pros:["새 환경에서 실력과 몸값을 다시 매길 기회가 생겨요","미뤄둔 변화 욕구가 풀리면서 추진력이 살아나요"],
+      cons:["적응 기간 동안 수입·체력·마음이 흔들릴 수 있어요","준비 없이 뛰면 되돌리기 어려운 선택이 돼요"]},
+    money:{label:"돈·성과",gods:["편재","정재","식신"],offset:2,
+      keywords:["돈","연봉","투자","수입","성과","사업","매출","월급","가격"],
+      pros:["결과가 숫자로 보여 성취감과 보상이 또렷해요","재성 기운을 쓰면서 현실 감각이 더 단단해져요"],
+      cons:["돈만 보고 고르면 사람·건강 비용이 뒤늦게 와요","조건이 좋아 보여도 숨은 비용을 꼭 따져야 해요"]},
+    people:{label:"사람·관계",gods:["비견","식신","정재"],offset:0,
+      keywords:["결혼","연애","사람","팀","동료","가족","친구","함께","동업"],
+      pros:["좋은 사람과 함께하면 혼자보다 멀리 갈 수 있어요","관계에서 오는 기회와 소개가 흐름을 열어줘요"],
+      cons:["상대 속도에 맞추느라 내 기준이 흐려질 수 있어요","기대가 어긋날 때 감정 소모가 커요"]},
+    growth:{label:"공부·성장",gods:["정인","편인","식신"],offset:4,
+      keywords:["공부","자격","학교","배우","시험","유학","강의","책","훈련"],
+      pros:["지금 쌓은 실력이 다음 기회의 자격이 돼요","인성 기운을 채우면 판단이 차분하고 깊어져요"],
+      cons:["성과가 보이기까지 시간이 걸려 조급해지기 쉬워요","배우기만 하고 내놓지 않으면 제자리걸음이 돼요"]},
+    rest:{label:"쉼·회복",gods:["비견","정인"],offset:4,
+      keywords:["쉬","휴식","여행","회복","그만","멈추","건강","여유","휴가"],
+      pros:["몸과 마음을 회복하면 다음 선택의 질이 올라가요","멈추는 동안 진짜 원하는 게 또렷해져요"],
+      cons:["쉬는 기간이 길어지면 복귀 리듬을 잡기 어려워요","불안이 올라오면 쉼이 제대로 쉬는 게 아니게 돼요"]}
+  };
+  function ccDetectKind(text){
+    var best=null,bestHits=0;
+    CC_KIND_ORDER.forEach(function(kind){
+      var hits=CC_KINDS[kind].keywords.filter(function(k){
+        return text.indexOf(k)>=0;
+      }).length;
+      if(hits>bestHits){ bestHits=hits; best=kind; }
+    });
+    return best;
+  }
+  function ccReadChoice(person,meta,seunYear,text,kind){
+    var saju=person.saju;
+    var info=CC_KINDS[kind];
+    var dayEl=STEMS[saju.day.stem].el;
+    var kindEl=(dayEl+info.offset)%5;
+    var seunStem=((seunYear-4)%10+10)%10;
+    var seunBranch=((seunYear-4)%12+12)%12;
+    var seunGod=nyTenGod(saju.day.stem,seunStem);
+    var seunBranchGod=nyTenGod(saju.day.stem,HIDDEN[seunBranch].main);
+    var seunRel=nyBranchRelation(saju.day.branch,seunBranch);
+    var godCount=nlCountTenGod(saju,info.gods);
+    var elementCount=chartStats(saju).counts[kindEl];
+    var score=52,reasons=[];
+    var pros=info.pros.slice(),cons=info.cons.slice();
+    if(kindEl===meta.yongsin){
+      score+=8;
+      reasons.push("이 선택의 기운("+ELEMENTS[kindEl].name+"·"+info.gods.join("·")
+        +")이 용신 "+ELEMENTS[meta.yongsin].name+"("+ELEMENTS[meta.yongsin].hanja
+        +")과 맞아 균형을 잡아줘요");
+    }
+    if(godCount>=2){
+      score+=Math.min(godCount,3)*4;
+      reasons.push("명식에 "+info.gods.join("·")+" 기운이 "+godCount
+        +"개 있어 이 방향이 낯설지 않아요");
+    }else if(godCount===1){
+      score+=4;
+      reasons.push("명식에 "+info.gods.join("·")+" 기운이 있어 발판은 마련돼 있어요");
+    }else{
+      score-=4;
+      reasons.push("명식에 "+info.gods.join("·")
+        +" 기운이 없어 처음엔 낯설고 준비가 더 필요해요");
+      cons.push("익숙하지 않은 방향이라 초반 시행착오를 각오해야 해요");
+    }
+    if(elementCount===0){
+      score+=6;
+      reasons.push("부족한 "+ELEMENTS[kindEl].name+"("+ELEMENTS[kindEl].hanja
+        +") 기운을 채우는 선택이에요");
+    }else if(elementCount>=3){
+      score-=5;
+      reasons.push("이미 강한 "+ELEMENTS[kindEl].name+"("+ELEMENTS[kindEl].hanja
+        +") 기운 쪽이라 과해지기 쉬워요");
+    }
+    if(info.gods.indexOf(seunGod)>=0){
+      score+=9;
+      reasons.push(seunYear+"년 세운이 "+seunGod+"이라 올해 흐름이 이 선택을 밀어줘요");
+    }else if(info.gods.indexOf(seunBranchGod)>=0){
+      score+=5;
+      reasons.push(seunYear+"년 세운 속에 "+seunBranchGod
+        +" 기운이 숨어 있어 올해 안에 기회가 닿아요");
+    }else{
+      reasons.push(seunYear+"년 세운은 "+seunGod
+        +"의 해라, 이 선택은 올해 흐름과 직접 맞물리진 않아요");
+    }
+    if(meta.strength==="신강"){
+      if(kind==="challenge"||kind==="money"||kind==="growth"){
+        score+=6;
+        reasons.push("신강 사주라 기운을 밖으로 쓰는 선택에서 힘이 나요");
+      }else if(kind==="stable"||kind==="rest"){
+        score-=2;
+        reasons.push("신강 사주라 가만히 있는 선택은 답답함이 쌓이기 쉬워요");
+      }
+    }else if(meta.strength==="신약"){
+      if(kind==="stable"||kind==="growth"||kind==="rest"||kind==="people"){
+        score+=6;
+        reasons.push("신약 사주라 기반을 다지고 도움을 받는 선택이 잘 맞아요");
+      }else{
+        score-=4;
+        reasons.push("신약 사주라 혼자 밀어붙이는 선택은 체력·자금 준비가 먼저예요");
+      }
+    }else{
+      score+=2;
+      reasons.push("중화 사주라 어느 쪽이든 조율하면서 갈 수 있어요");
+    }
+    if(seunRel==="육합"){
+      score+=(kind==="people"||kind==="stable")?5:2;
+      reasons.push("세운 지지가 일지와 육합해 사람과 조건이 붙기 좋은 해예요");
+    }else if(seunRel==="충"){
+      if(kind==="challenge"){
+        score+=5;
+        reasons.push("세운 지지가 일지와 충해 변화의 바람이 부는 해예요");
+      }else if(kind==="stable"){
+        score-=6;
+        reasons.push("세운 지지가 일지와 충해, 그대로 있어도 흔들리는 일이 생기기 쉬운 해예요");
+      }else{
+        score-=3;
+        reasons.push("세운 지지가 일지와 충해 예상 못 한 변동이 끼기 쉬운 해예요");
+      }
+    }
+    var detected=ccDetectKind(text);
+    if(detected&&detected!==kind){
+      cons.push("적어준 말은 「"+CC_KINDS[detected].label
+        +"」 쪽에 가까워 보여요. 성격 칩을 바꿔서도 비교해 보세요");
+    }else if(detected===kind){
+      pros.push("적어준 내용과 선택의 성격이 잘 맞아 방향이 또렷해요");
+    }
+    return {score:clamp(score,32,96),reasons:reasons.slice(0,4),
+      pros:pros.slice(0,3),cons:cons.slice(0,3)};
+  }
+
+  /* --- 이직·퇴사 시기 --- */
+  var CC_SITUATIONS=[
+    {value:"move",label:"재직 중, 이직 고민",
+      line:"지금 자리는 지키면서, 제안이 붙기 좋은 달에 움직이는 게 핵심이에요."},
+    {value:"quit",label:"퇴사까지 고민 중",
+      line:"그만두는 달보다, 그만둔 뒤가 버텨지는 달을 먼저 봐야 해요. 다음 자리나 비상금이 준비됐는지 함께 챙겨요."},
+    {value:"seeking",label:"구직 중",
+      line:"지원과 면접을 몰아넣기 좋은 달에 힘을 실어주세요."},
+    {value:"independent",label:"창업·프리랜서 전환",
+      line:"고객과 수입이 붙기 좋은 달에 시작 신호를 맞춰보세요."}
+  ];
+  function ccSituation(value){
+    for(var i=0;i<CC_SITUATIONS.length;i++){
+      if(CC_SITUATIONS[i].value===value) return CC_SITUATIONS[i];
+    }
+    return CC_SITUATIONS[0];
+  }
+  function ccCareerMonths(saju,meta,seunYear){
+    var officerInChart=nlCountTenGod(saju,["정관","편관"]);
+    var yeokma=rmYeokmaBranch(saju.day.branch);
+    var kstMonth=new Date(new Date().getTime()+9*3600000).getUTCMonth()+1;
+    var startIndex=(kstMonth+10)%12;
+    var godScore={
+      "정관":[16,"정관이 월간에 들어와 새 자리·공식 제안이 붙기 가장 좋은 달"],
+      "편관":[10,"편관이 들어와 역할이 커지거나 압박 속에서 이동 기회가 열리는 달"],
+      "정인":[12,"정인이 들어와 계약·문서·자격 쪽 일이 잘 풀리는 달"],
+      "편인":[6,"편인이 들어와 공부·전환 준비에 힘을 실기 좋은 달"],
+      "상관":[8,"상관이 들어와 현 자리가 답답하게 느껴지고 변화 욕구가 커지는 달"],
+      "식신":[7,"식신이 들어와 실력을 내놓고 인정받기 좋은 달"],
+      "편재":[11,"편재가 들어와 연봉·조건 좋은 기회가 움직이는 달"],
+      "정재":[6,"정재가 들어와 안정적인 조건을 확정하기 좋은 달"],
+      "비견":[-4,"비견이 들어와 경쟁자가 많아져 조건 협상이 빡빡한 달"],
+      "겁재":[-12,"겁재가 들어와 경쟁·조건 뺏김을 조심할 달"]
+    };
+    var months=[];
+    for(var offset=0;offset<12;offset++){
+      var total=startIndex+offset;
+      var year=seunYear+Math.floor(total/12);
+      var index=total%12;
+      var yearStem=((year-4)%10+10)%10;
+      var branch=(2+index)%12;
+      var stem=(((yearStem%5)*2+2)%10+index)%10;
+      var god=nyTenGod(saju.day.stem,stem);
+      var branchGod=nyTenGod(saju.day.stem,HIDDEN[branch].main);
+      var dayRel=nyBranchRelation(saju.day.branch,branch);
+      var monthRel=nyBranchRelation(saju.month.branch,branch);
+      var score=50,reasons=[];
+      score+=godScore[god][0];
+      reasons.push(godScore[god][1]);
+      if(god==="정관"&&officerInChart===0){
+        score+=3;
+        reasons.push("명식에 관성이 없어, 정관이 오는 달의 자리 운이 더 크게 느껴져요");
+      }
+      if(branchGod==="정관"){
+        score+=8;
+        reasons.push("월지 속에도 정관 기운이 있어 자리 인연이 숨어 있는 달");
+      }else if(branchGod==="정인"){
+        score+=6;
+        reasons.push("월지 속에 정인 기운이 있어 서류·면접 운이 받쳐주는 달");
+      }else if(branchGod==="편재"){
+        score+=6;
+        reasons.push("월지 속에 편재 기운이 있어 조건 좋은 제안이 숨어 있는 달");
+      }else if(branchGod==="겁재"){
+        score-=6;
+        reasons.push("월지 속에 겁재 기운이 있어 조건을 꼼꼼히 확인해야 하는 달");
+      }
+      if(STEMS[stem].el===meta.yongsin){
+        score+=7;
+        reasons.push("용신 "+ELEMENTS[meta.yongsin].name
+          +" 기운이 들어와 판단과 컨디션이 받쳐주는 달");
+      }else if(BRANCHES[branch].el===meta.yongsin){
+        score+=4;
+        reasons.push("월지에 용신 "+ELEMENTS[meta.yongsin].name+" 기운이 깃든 달");
+      }
+      if(branch===yeokma){
+        score+=6;
+        reasons.push("역마 기운이 닿아 이동·환경 변화가 자연스러운 달");
+      }
+      if(monthRel==="충"){
+        score+=5;
+        reasons.push("월지가 직장궁(월주)과 충해 자리 변화 신호가 강한 달 — 준비된 이동엔 좋지만 충동 퇴사는 조심해요");
+      }else if(monthRel==="육합"){
+        score+=4;
+        reasons.push("월지가 직장궁(월주)과 육합해 좋은 조직과 인연이 닿기 쉬운 달");
+      }
+      if(dayRel==="육합"){
+        score+=5;
+        reasons.push("월지가 일지와 육합해 사람 통해 자리가 닿기 좋은 달");
+      }else if(dayRel==="충"){
+        score+=2;
+        reasons.push("월지가 일지와 충해 마음이 흔들리기 쉬운 달 — 결정은 하루 재워두고 해요");
+      }
+      var solarYear=(index===11)?year+1:year;
+      var solarMonth=((index+1)%12)+1;
+      months.push({order:offset,
+        label:solarYear+"년 "+solarMonth+"월 무렵",
+        shortLabel:solarYear+"년 "+solarMonth+"월",
+        pillarName:STEMS[stem].h+BRANCHES[branch].h,
+        score:clamp(score,28,97),reasons:reasons,god:god});
+    }
+    return months;
+  }
+  function ccCareerTier(score){
+    if(score>=75) return "옮기기 좋은 달";
+    if(score>=62) return "기회 열림";
+    if(score>=50) return "준비하며 보기";
+    return "지키는 달";
+  }
+  var CC_CAREER_DO={
+    "정관":"지원·면접·연봉 협상을 이 달에 몰아넣기 — 공식 제안이 붙기 좋아요",
+    "편관":"큰 역할 제안을 검토하기 — 조건과 권한을 문서로 확인해요",
+    "정인":"계약서·자격·서류 마무리하기 — 문서 운이 받쳐줘요",
+    "편인":"부족한 기술을 배우고 포트폴리오를 다듬기",
+    "상관":"이력서와 자기소개를 새로 쓰고, 현 직장 불만은 글로 정리만 해두기",
+    "식신":"성과를 숫자로 정리해 내놓기 — 실력이 보이는 달이에요",
+    "편재":"조건 좋은 공고와 헤드헌터 제안을 넓게 열어두기",
+    "정재":"연봉·복지 같은 고정 조건을 확정하기",
+    "비견":"내 강점을 또렷하게 차별화하기 — 경쟁이 많은 달이에요",
+    "겁재":"조건을 서면으로 확인하고, 급한 결정은 미루기"
+  };
+  function ccCareerChecklist(situation){
+    var head={
+      move:[
+        {key:"resume",label:"이력서·포트폴리오를 최근 성과 숫자로 업데이트하기"},
+        {key:"salary",label:"희망 연봉과 양보 못 할 조건(근무지·시간·복지) 정해두기"}
+      ],
+      quit:[
+        {key:"fund",label:"비상금 확인하기 — 수입 없이 버틸 수 있는 개월 수 계산해보기"},
+        {key:"next",label:"다음 자리나 수입 계획 없이 퇴사부터 결정하지 않기"}
+      ],
+      seeking:[
+        {key:"resume",label:"이력서·포트폴리오를 공고별로 맞춰 다듬기"},
+        {key:"apply",label:"지원할 공고 목록과 마감일을 한곳에 모아두기"}
+      ],
+      independent:[
+        {key:"client",label:"첫 고객·수입원이 될 곳을 미리 확인해두기"},
+        {key:"fund",label:"초기 비용과 비상금(최소 3개월 생활비) 계산해보기"}
+      ]
+    };
+    return (head[situation]||head.move).concat([
+      {key:"notice",label:"퇴사 통보 기간과 인수인계 범위 확인하기"},
+      {key:"insurance",label:"건강보험·실업급여 등 퇴사 후 절차와 기한 확인하기"},
+      {key:"reference",label:"추천인·평판 챙기기 — 떠나는 모습이 다음 자리까지 따라와요"},
+      {key:"health",label:"체력·수면 리듬 지키기 — 면접 컨디션도 실력이에요"},
+      {key:"contract",label:"새 계약 조건(연봉·수습·근무 형태)을 서면으로 확인하기"},
+      {key:"backup",label:"안 될 경우의 플랜 B(현 자리 유지·지원 범위 넓히기) 적어두기"}
+    ]);
+  }
+
+  /* --- 입력 상태 (이 기기에만 사람별로 저장) --- */
+  var ccChoice={a:"",b:"",kindA:"stable",kindB:"challenge"};
+  var ccCareer={situation:"move",checked:[]};
+  function ccSetChips(containerId,value){
+    var btns=$(containerId).querySelectorAll("button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-pressed",
+        btns[i].getAttribute("data-val")===value?"true":"false");
+    }
+  }
+  function ccSyncChoiceForm(){
+    $("choice-a").value=ccChoice.a;
+    $("choice-b").value=ccChoice.b;
+    ccSetChips("choice-kind-a",ccChoice.kindA);
+    ccSetChips("choice-kind-b",ccChoice.kindB);
+  }
+  function ccSyncCareerForm(){
+    ccSetChips("career-situation-chips",ccCareer.situation);
+    $("career-situation-line").textContent=ccSituation(ccCareer.situation).line;
+  }
+  /* 이 기기에 저장해 둔 선택지·상황·체크를 입력한 사람 기준으로 되살린다 */
+  function applyChoiceCareer(){
+    var choice=rmLoadChoices("choice");
+    ccChoice={
+      a:(choice&&typeof choice.a==="string")?choice.a:"",
+      b:(choice&&typeof choice.b==="string")?choice.b:"",
+      kindA:(choice&&CC_KINDS[choice.kindA])?choice.kindA:"stable",
+      kindB:(choice&&CC_KINDS[choice.kindB])?choice.kindB:"challenge"
+    };
+    var career=rmLoadChoices("career");
+    ccCareer={
+      situation:(career&&ccSituation(career.situation).value===career.situation)
+        ?career.situation:"move",
+      checked:(career&&Array.isArray(career.checked))
+        ?career.checked.filter(function(k){ return typeof k==="string"; }):[]
+    };
+    ccSyncChoiceForm();
+    ccSyncCareerForm();
+  }
+  function resetChoiceCareer(){
+    ccChoice={a:"",b:"",kindA:"stable",kindB:"challenge"};
+    ccCareer={situation:"move",checked:[]};
+    ccSyncChoiceForm();
+    ccSyncCareerForm();
+  }
+  function ccBuildKindChips(containerId,badge,onPick){
+    var box=$(containerId);
+    box.innerHTML=CC_KIND_ORDER.map(function(kind){
+      return '<button type="button" data-val="'+kind+'" aria-pressed="false" aria-label="선택지 '
+        +badge+" 성격 "+CC_KINDS[kind].label+'">'+CC_KINDS[kind].label+"</button>";
+    }).join("");
+    var btns=box.querySelectorAll("button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click",function(){
+        onPick(this.getAttribute("data-val"));
+      });
+    }
+  }
+  function ccRefreshChoice(){
+    if(profile) $("choice-form").dispatchEvent(new Event("submit",{cancelable:true}));
+  }
+  ccBuildKindChips("choice-kind-a","A",function(kind){
+    ccChoice.kindA=kind;
+    ccSetChips("choice-kind-a",kind);
+    rmSaveChoices("choice",ccChoice);
+    ccRefreshChoice();
+  });
+  ccBuildKindChips("choice-kind-b","B",function(kind){
+    ccChoice.kindB=kind;
+    ccSetChips("choice-kind-b",kind);
+    rmSaveChoices("choice",ccChoice);
+    ccRefreshChoice();
+  });
+  $("choice-a").addEventListener("input",function(){
+    ccChoice.a=this.value;
+    rmSaveChoices("choice",ccChoice);
+    ccRefreshChoice();
+  });
+  $("choice-b").addEventListener("input",function(){
+    ccChoice.b=this.value;
+    rmSaveChoices("choice",ccChoice);
+    ccRefreshChoice();
+  });
+  $("choice-swap").addEventListener("click",function(){
+    ccChoice={a:ccChoice.b,b:ccChoice.a,kindA:ccChoice.kindB,kindB:ccChoice.kindA};
+    ccSyncChoiceForm();
+    rmSaveChoices("choice",ccChoice);
+    ccRefreshChoice();
+  });
+  $("choice-clear").addEventListener("click",function(){
+    ccChoice={a:"",b:"",kindA:"stable",kindB:"challenge"};
+    ccSyncChoiceForm();
+    rmSaveChoices("choice",ccChoice);
+    ccRefreshChoice();
+  });
+  (function(){
+    var box=$("career-situation-chips");
+    box.innerHTML=CC_SITUATIONS.map(function(s){
+      return '<button type="button" data-val="'+s.value+'" aria-pressed="false" aria-label="상황 '
+        +esc(s.label)+'">'+esc(s.label)+"</button>";
+    }).join("");
+    var btns=box.querySelectorAll("button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click",function(){
+        ccCareer.situation=this.getAttribute("data-val");
+        ccSyncCareerForm();
+        rmSaveChoices("career",ccCareer);
+        if(profile) $("career-form").dispatchEvent(new Event("submit",{cancelable:true}));
+      });
+    }
+  })();
+  ccSyncChoiceForm();
+  ccSyncCareerForm();
+
+  $("choice-form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    hideError("choice-error");
+    var person=getPerson("choice",{requireGender:true});
+    if(person.error) return showError("choice-error",person.error);
+    person=rmPerson(person);
+    var meta=rmMeta(person);
+    var seunYear=currentSajuYear();
+    var aText=ccChoice.a.trim(),bText=ccChoice.b.trim();
+    var ready=aText.length>0&&bText.length>0;
+    var desc="고민 중인 두 선택지를 적어주면, "+person.name
+      +"의 오행·십성과 "+seunYear
+      +"년 세운 흐름으로 각각 점수와 장단점을 비교해줘요. 적은 내용은 이 기기에만 저장돼요.";
+    var html;
+    if(!ready){
+      html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 선택 비교</p></div>'
+        +'<section class="block"><h2>선택 비교</h2>'
+        +'<p class="block-desc">'+esc(desc)+'</p>'
+        +'<div class="topics"><div class="topic"><p>두 선택지를 모두 적으면 점수와 장단점이 나란히 나와요.</p></div></div></section>';
+    }else{
+      var readingA=ccReadChoice(person,meta,seunYear,aText,ccChoice.kindA);
+      var readingB=ccReadChoice(person,meta,seunYear,bText,ccChoice.kindB);
+      var diff=readingA.score-readingB.score;
+      var winner=Math.abs(diff)<=4?"tie":(diff>0?"a":"b");
+      var cards=[
+        {key:"a",badge:"A",text:aText,kind:ccChoice.kindA,reading:readingA},
+        {key:"b",badge:"B",text:bText,kind:ccChoice.kindB,reading:readingB}
+      ];
+      var cardsHtml=cards.map(function(card){
+        return '<div class="topic cc-card'+(winner===card.key?" winner":"")+'">'
+          +'<div class="cc-card-top"><span class="cc-badge">선택지 '+card.badge+'</span>'
+          +(winner===card.key?'<span class="cc-recommend">월아 추천</span>':"")
+          +'</div>'
+          +'<h3 class="cc-title">'+esc(card.text)+'</h3>'
+          +rmScoreBar(card.reading.score,CC_KINDS[card.kind].label+" · 사주 적합도")
+          +'<ul class="cc-reasons">'+card.reading.reasons.map(function(r){
+              return '<li><span class="cc-dot" aria-hidden="true">·</span><span>'
+                +esc(r)+'</span></li>';
+            }).join("")+'</ul>'
+          +'<h3 class="cc-subhead">좋은 점</h3>'
+          +rmCheckList(card.reading.pros,"✓","nl-check")
+          +'<h3 class="cc-subhead">조심할 점</h3>'
+          +rmCheckList(card.reading.cons,"✕","nl-x")
+          +'</div>';
+      }).join("");
+      var recommend;
+      if(winner==="tie"){
+        recommend="막상막하야. A 「"+aText+"」 "+readingA.score+"점, B 「"+bText+"」 "
+          +readingB.score+"점으로 사주 흐름만으로는 우열이 크지 않아. 이럴 땐 돈·시간·체력"
+          +" 같은 현실 조건이 더 큰 쪽, 그리고 1년 뒤 후회가 적을 쪽을 골라봐. 성격 칩을"
+          +" 바꿔보면 점수가 어떻게 달라지는지도 확인할 수 있어.";
+      }else{
+        var winReading=winner==="a"?readingA:readingB;
+        recommend='지금 흐름으로는 <strong>'
+          +esc(winner==="a"?"A 「"+aText+"」":"B 「"+bText+"」")
+          +"</strong> 쪽을 추천해. "+Math.abs(diff)+"점 차이로, "
+          +esc(winReading.reasons[0]||"올해 세운과 명식이 더 잘 맞아")
+          +" 다만 점수는 경향일 뿐이니, 현실 조건(돈·계약·체력)이 반대쪽을 강하게 가리키면"
+          +" 그쪽을 우선해줘.";
+      }
+      html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 선택 비교</p>'
+        +'<p class="meta">'+seunYear+'년 세운 흐름 기준</p></div>'
+        +'<section class="block"><h2>선택 비교</h2>'
+        +'<p class="block-desc">'+esc(desc)+'</p>'
+        +'<div class="cc-grid">'+cardsHtml+'</div>'
+        +'<div class="topics"><div class="topic"><h3>월아 추천</h3>'
+        +'<p class="cc-recommend-text">'+recommend+'</p>'
+        +'<p class="nl-basis">점수는 선택지의 성격을 십성으로 바꿔 명식의 십성 개수, 오행 균형, 용신, 신강·신약, '
+        +seunYear+'년 세운과 겹쳐 매겼어요. 같은 선택이라도 성격 칩을 다르게 고르면 점수가 달라져요.</p>'
+        +'</div></div></section>';
+    }
+    var box=$("choice-result");
+    box.innerHTML=resultCard(html);
+    animateBars(box);
+    bindGateButtons(box);
+    if(ev.isTrusted) box.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  $("career-form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    hideError("career-error");
+    var person=getPerson("career",{requireGender:true});
+    if(person.error) return showError("career-error",person.error);
+    person=rmPerson(person);
+    var meta=rmMeta(person);
+    var months=ccCareerMonths(person.saju,meta,currentSajuYear());
+    var top=months.slice()
+      .sort(function(a,b){ return b.score-a.score||a.order-b.order; })
+      .slice(0,3);
+    var topRank={};
+    top.forEach(function(m,i){ topRank[m.order]=i+1; });
+    var avoid=months.slice()
+      .sort(function(a,b){ return a.score-b.score||a.order-b.order; })
+      .slice(0,2);
+    var avoidOrders={};
+    avoid.forEach(function(m){ avoidOrders[m.order]=true; });
+    var situation=ccSituation(ccCareer.situation);
+    var cells=months.map(function(m){
+      var rank=topRank[m.order];
+      var isAvoid=avoidOrders[m.order]&&!rank;
+      return '<div class="wf-cell'+(rank?" top":isAvoid?" avoid":"")
+        +'" role="listitem" aria-label="'
+        +esc(m.label+" "+m.pillarName+"월 이직 적합도 "+m.score+"점 "+ccCareerTier(m.score)
+          +(rank?", 상위 "+rank+"위":"")+(isAvoid?", 피하면 좋은 달":""))+'">'
+        +(rank?'<span class="wf-rank">★ '+rank+'위</span>'
+          :isAvoid?'<span class="wf-rank avoid">피하기</span>':"")
+        +'<p class="wf-label">'+esc(m.shortLabel)+'</p>'
+        +'<p class="wf-pillar">'+esc(m.pillarName)+'월</p>'
+        +'<p class="wf-score'+(m.score>=62?" hot":"")+'">'+m.score+'</p>'
+        +'<div class="bar-track" aria-hidden="true"><div class="bar-fill" data-w="'+m.score
+        +'"'+(m.score>=62?"":' style="opacity:.45"')+'></div></div>'
+        +'<p class="wf-tier">'+ccCareerTier(m.score)+'</p></div>';
+    }).join("");
+    var topItems=top.map(function(m,i){
+      return '<li><p class="wf-top-head"><span class="wf-no">'+(i+1)+'위</span>'
+        +'<span class="wf-when">'+esc(m.label)+' · '+esc(m.pillarName)+'월</span>'
+        +'<span class="wf-pts">'+m.score+'점</span></p>'
+        +'<p class="wf-reasons">'+esc(m.reasons.join(" · "))+'</p>'
+        +'<p class="wf-do"><b>이 달에 하면 좋은 것</b> · '+esc(CC_CAREER_DO[m.god])+'</p></li>';
+    }).join("");
+    var avoidItems=avoid.map(function(m){
+      return '<li><strong>'+esc(m.label)+' '+esc(m.pillarName)+'월 ('+m.score+'점)</strong> — '
+        +esc(m.reasons.join(" · "))
+        +'. 이 달에는 퇴사·계약 같은 되돌리기 어려운 결정보다 준비와 조건 확인을 먼저 해요.</li>';
+    }).join("");
+    var checklist=ccCareerChecklist(ccCareer.situation);
+    var doneCount=checklist.filter(function(item){
+      return ccCareer.checked.indexOf(item.key)>=0;
+    }).length;
+    var checkItems=checklist.map(function(item){
+      var done=ccCareer.checked.indexOf(item.key)>=0;
+      return '<li><label><input type="checkbox" data-check="'+item.key+'"'
+        +(done?" checked":"")+' aria-label="'+esc(item.label)+'" />'
+        +'<span'+(done?' class="done"':"")+'>'+esc(item.label)+'</span></label></li>';
+    }).join("");
+    var html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 이직·퇴사 시기</p>'
+      +'<p class="meta">'+esc(situation.label)+' · 앞으로 12개월</p></div>'
+      +'<section class="block"><h2>이직·퇴사 시기</h2>'
+      +'<p class="block-desc">앞으로 12개월, 자리를 옮기기 좋은 달을 월운의 관성·인성·재성·역마 신호로 점수화했어요. 월주는 절기 기준이라 양력으로는 그 달 무렵으로 봐요. 상황과 체크 상태는 이 기기에만 저장돼요.</p>'
+      +'<div class="topics">'
+      +'<div class="topic"><p class="rm-line">'+esc(situation.line)+'</p>'
+      +'<div class="wf-grid" role="list" aria-label="앞으로 12개월 이직 적합도 점수" style="margin-top:14px">'
+      +cells+'</div>'
+      +'<p class="wf-note">점수는 월간·월지의 십성(정관이 가장 강해요), 용신, 역마, 직장궁·일지와의 합충으로 매겼어요. 좋은 달이라고 무조건 옮기라는 뜻은 아니니, 제안 조건과 함께 봐요.</p></div>'
+      +'<div class="topic"><h3>'+esc(person.name)+'의 옮기기 좋은 달 상위 3개</h3>'
+      +'<ol class="wf-top-list">'+topItems+'</ol>'
+      +'<div class="rm-avoid"><b>피하면 좋은 달</b>'
+      +'<ul class="cc-avoid-list">'+avoidItems+'</ul></div></div>'
+      +'<div class="topic"><div class="cc-check-head"><h3>준비 체크리스트</h3>'
+      +'<span class="cc-check-count" id="career-check-count">'+doneCount+" / "
+      +checklist.length+' 완료</span></div>'
+      +'<div class="cc-progress"><div class="bar-track" aria-hidden="true">'
+      +'<div class="bar-fill" id="career-check-bar" data-w="'
+      +(checklist.length?Math.round(doneCount/checklist.length*100):0)+'"></div></div></div>'
+      +'<ul class="cc-check-list">'+checkItems+'</ul>'
+      +'<p class="nl-basis">체크 상태는 이 기기에만 저장돼요. 실업급여·건강보험 같은 절차는 개인 상황에 따라 다르니, 퇴사 전에 고용센터나 회사 담당자에게 꼭 확인해요.</p></div>'
+      +'</div></section>';
+    var box=$("career-result");
+    box.innerHTML=resultCard(html);
+    animateBars(box);
+    bindGateButtons(box);
+    var boxes=box.querySelectorAll('input[type="checkbox"][data-check]');
+    for(var i=0;i<boxes.length;i++){
+      boxes[i].addEventListener("change",function(){
+        var key=this.getAttribute("data-check");
+        if(this.checked){
+          if(ccCareer.checked.indexOf(key)<0) ccCareer.checked.push(key);
+        }else{
+          ccCareer.checked=ccCareer.checked.filter(function(k){ return k!==key; });
+        }
+        rmSaveChoices("career",ccCareer);
+        var label=this.parentNode.querySelector("span");
+        if(label) label.classList.toggle("done",this.checked);
+        var items=ccCareerChecklist(ccCareer.situation);
+        var done=items.filter(function(item){
+          return ccCareer.checked.indexOf(item.key)>=0;
+        }).length;
+        var countEl=$("career-check-count");
+        if(countEl) countEl.textContent=done+" / "+items.length+" 완료";
+        var barEl=$("career-check-bar");
+        if(barEl) barEl.style.width=(items.length?done/items.length*100:0)+"%";
+      });
+    }
     if(ev.isTrusted) box.scrollIntoView({behavior:"smooth",block:"start"});
   });
 
