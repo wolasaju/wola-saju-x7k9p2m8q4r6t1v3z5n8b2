@@ -588,6 +588,51 @@
     .mb-bowl svg{width:76px;height:62px}
   }
 
+  /* ---------- 횡재운 달력 · 사주×MBTI ---------- */
+  .wf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+  .wf-cell{position:relative;background:var(--paper);border:1px solid transparent;
+    border-radius:14px;padding:14px 6px 12px;text-align:center}
+  .wf-cell.top{border:2px solid var(--gold);padding:13px 5px 11px}
+  .wf-rank{position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+    white-space:nowrap;background:var(--gold);color:#fffaf0;border-radius:999px;
+    padding:2px 9px;font-size:11px;font-weight:900;line-height:1.5}
+  .wf-cell .wf-label{margin:2px 0 0;font-size:12.5px;font-weight:900;line-height:1.4;word-break:keep-all}
+  .wf-cell .wf-pillar{margin:1px 0 0;font-size:11.5px;color:var(--muted);line-height:1.4}
+  .wf-cell .wf-score{margin:5px 0 0;font-family:"Noto Serif KR",serif;font-size:26px;
+    font-weight:900;line-height:1;color:var(--muted)}
+  .wf-cell .wf-score.hot{color:var(--gold)}
+  .wf-cell .bar-track{height:6px;margin-top:7px}
+  .wf-cell .wf-tier{margin:6px 0 0;font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.4;word-break:keep-all}
+  .topic p.wf-note{margin-top:14px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+  .wf-top-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:20px}
+  .wf-top-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 9px;margin:0}
+  .wf-top-head .wf-no{font-family:"Noto Serif KR",serif;font-size:18px;font-weight:900;color:var(--gold)}
+  .wf-top-head .wf-when{font-weight:900;word-break:keep-all}
+  .wf-top-head .wf-pts{font-size:13.5px;font-weight:700;color:var(--muted)}
+  .topic p.wf-reasons{margin-top:5px;font-size:13.5px;line-height:1.7;color:var(--muted)}
+  .topic p.wf-do,.topic p.wf-dont{margin-top:7px}
+  .wf-do b{color:var(--gold)}
+  .wf-dont b{color:var(--fire)}
+  .mbti-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .mbti-grid button{border:1px solid var(--line);background:var(--field);color:var(--ink);
+    border-radius:999px;padding:10px 2px;min-height:44px;font-size:14.5px;font-weight:900;
+    letter-spacing:.04em;line-height:1.3}
+  .mbti-grid button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+  .topic h3.mbti-title{font-size:clamp(22px,6vw,26px);font-weight:900;line-height:1.35;margin:4px 0 0;word-break:keep-all}
+  .topic p.mbti-keyword{margin-top:5px;font-size:14px;font-weight:700;color:var(--gold)}
+  .topic p.mbti-combo{margin-top:12px}
+  .mbti-match-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:11px}
+  .mbti-match-list li{display:flex;align-items:flex-start;gap:11px;font-size:14.5px;line-height:1.65;word-break:keep-all}
+  .mbti-match-type{flex:0 0 auto;background:var(--paper);border:1px solid var(--line);
+    border-radius:999px;padding:4px 12px;font-size:13.5px;font-weight:900;letter-spacing:.04em}
+  @media (max-width:420px){
+    .wf-grid{gap:8px}
+    .wf-cell{padding:13px 3px 11px}
+    .wf-cell.top{padding:12px 2px 10px}
+    .mbti-grid{gap:6px}
+    .mbti-grid button{font-size:13.5px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     .bar-fill,.tcard .inner{transition:none}
   }
@@ -1089,6 +1134,10 @@
         <button type="button" data-go="worry">고민 맞춤</button>
         <button type="button" data-go="reunion">재회운</button>
         <button type="button" data-go="money">돈 그릇</button>
+      </div>
+      <div class="g-chip-row">
+        <button type="button" data-go="windfall">횡재운 달력</button>
+        <button type="button" data-go="mbti">사주×MBTI</button>
         <button type="button" data-go="world" id="gate-world-chip">8개국 운세<span class="gate-world-suffix"> · 여권 도장 모으기</span><span class="gate-passport-badge" id="gate-passport-badge" hidden>🛂 여권 완성<span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span></span></button>
       </div>
     </nav>
@@ -1115,6 +1164,8 @@
     <button type="button" data-go="lovebook">연애 비책</button>
     <button type="button" data-go="topics">주제별 풀이</button>
     <button type="button" data-go="money">돈 그릇</button>
+    <button type="button" data-go="windfall">횡재운 달력</button>
+    <button type="button" data-go="mbti">사주×MBTI</button>
     <button type="button" data-go="worry">고민 맞춤</button>
     <button type="button" data-go="dream">해몽</button>
     <button type="button" data-go="naming">작명</button>
@@ -1162,6 +1213,8 @@
     <div class="list-actions">
       <button type="button" data-go="reunion">재회운</button>
       <button type="button" data-go="money">돈 그릇</button>
+      <button type="button" data-go="windfall">횡재운 달력</button>
+      <button type="button" data-go="mbti">사주×MBTI</button>
       <button type="button" data-go="flow3">3년 흐름</button>
       <button type="button" data-go="character">오행 캐릭터</button>
       <button type="button" data-go="world">8개국 운세</button>
@@ -1381,6 +1434,31 @@
       <button type="submit" class="submit">돈 그릇 보기</button>
     </form>
     <div class="result-box" id="money-result" aria-live="polite"></div>
+  </section>
+
+  <!-- 횡재운 달력 -->
+  <section class="screen" id="screen-windfall" hidden>
+    <form class="card auto-form" id="windfall-form" novalidate autocomplete="off">
+      <div class="error" id="windfall-error" role="alert"></div>
+      <div class="person person-main" data-person="windfall" data-name="optional" data-gender="1"></div>
+      <button type="submit" class="submit">횡재운 달력 보기</button>
+    </form>
+    <div class="result-box" id="windfall-result" aria-live="polite"></div>
+  </section>
+
+  <!-- 사주×MBTI -->
+  <section class="screen" id="screen-mbti" hidden>
+    <form class="card" id="mbti-form" novalidate autocomplete="off">
+      <div class="error" id="mbti-error" role="alert"></div>
+      <div class="person person-main" data-person="mbti" data-name="optional" data-gender="1"></div>
+      <div class="field">
+        <span class="label" id="mbti-pick-label">내 MBTI는요?</span>
+        <div class="mbti-grid" id="mbti-grid" role="group" aria-labelledby="mbti-pick-label"></div>
+        <p class="rm-choice-note">고른 유형은 이 기기에만 저장돼요.</p>
+      </div>
+      <button type="submit" class="submit">성격 카드 보기</button>
+    </form>
+    <div class="result-box" id="mbti-result" aria-live="polite"></div>
   </section>
 
   <!-- 해몽 -->
@@ -1837,6 +1915,8 @@
     next:["다음 인연 풀이","다음 인연이 언제, 어떤 모습으로 오는지 봐줄게."],
     reunion:["재회운","헤어진 상대와 다시 닿을 가능성, 닿기 좋은 달과 연락 방식을 읽어줄게. 결혼운도 함께 볼 수 있어."],
     money:["돈 그릇","재물 그릇의 크기 등급, 돈이 들어오는 방식과 새는 구멍, 지키는 법을 읽어줄게."],
+    windfall:["횡재운 달력","앞으로 12개월, 뜻밖의 돈이 움직이기 좋은 달을 점수로 보여줄게."],
+    mbti:["사주 × MBTI","MBTI를 고르면 사주의 오행·십성과 겹쳐서 성격 카드를 만들어줄게."],
     dream:["해몽","어젯밤 꿈이 무슨 말을 하는지 풀어줄게."],
     worry:["고민 맞춤 풀이","고민을 적어주면 월아가 맞춤으로 답해줄게."],
     flow3:["3년 흐름","앞으로 3년, 운이 어떻게 흘러가는지 보여줄게."],
@@ -1860,6 +1940,8 @@
     next:["wave","다음 연애 상대는 어떤 분위기일지, 인연은 언제 들어오는지 보여줄게. 재회운도 이어서 봐!"],
     reunion:["think","다음 인연 말고, 헤어진 그 사람이 자꾸 생각나? 재회 가능성부터 다시 닿기 좋은 달, 연락 방식까지 짚어줄게."],
     money:["wave","돈 그릇도 봐봐. 네 그릇이 얼마나 큰지, 돈이 어디로 들어오고 어디로 새는지 보여줄게!"],
+    windfall:["smile","앞으로 12개월 중 뜻밖의 돈이 움직이기 좋은 달을 달력으로 펼쳐줄게. 상위 세 달은 근거까지 짚어줄게!"],
+    mbti:["smile","네 MBTI를 골라봐. 사주의 오행이랑 십성을 겹쳐서 성격 카드로 만들어줄게!"],
     dream:["think","간밤에 꾼 꿈이 신경 쓰이면 해몽에 적어봐. 상징부터 풀어줄게!"],
     worry:["think","요즘 마음에 걸리는 고민 하나 있어? 적어주면 네 명식 근거로 딱 맞춰서 풀어줄게!"],
     flow3:["think","앞으로 3년, 운이 어느 쪽으로 흘러가는지 큰 흐름부터 잡아줄게."],
@@ -1885,7 +1967,8 @@
   var FREE_SCREENS={tarot:1,mystery:1,dream:1,lovebook:1,night:1,world:1};
   var AUTO_FORMS={today:"today-form",tojeong:"tojeong-form",next:"next-form",
     flow3:"flow3-form",guin:"guin-form",character:"character-form",
-    topics:"topics-form",reunion:"reunion-form",money:"money-form"};
+    topics:"topics-form",reunion:"reunion-form",money:"money-form",
+    windfall:"windfall-form",mbti:"mbti-form"};
   function markActiveChip(key){
     var btns=document.querySelectorAll(".chip-nav button[data-go]");
     for(var i=0;i<btns.length;i++){
@@ -2012,6 +2095,7 @@
     $("birth-hint").textContent="양력 생년월일을 년·월·일 순서로 골라 주세요.";
     resetPersons();
     resetRmChoices();
+    resetMbtiChoice();
     tarotReady=false;
     chatStarted=false;
     $("chat-log").innerHTML="";
@@ -3044,6 +3128,8 @@
       +'<button type="button" data-go="character">오행 캐릭터</button>'
       +'<button type="button" data-go="reunion">재회운</button>'
       +'<button type="button" data-go="money">돈 그릇</button>'
+      +'<button type="button" data-go="windfall">횡재운 달력</button>'
+      +'<button type="button" data-go="mbti">사주×MBTI</button>'
       +'<button type="button" data-go="direct">직설 모드</button>'
       +'</div></section>'
       +wolaGuide("smile","여기까지가 네 사주 큰 그림이야. 위 칩에서 보고 싶은 풀이를 골라봐. 다시 입력할 필요 없어!")
@@ -3072,7 +3158,7 @@
   }
   function applyProfile(){
     document.body.classList.add("has-profile");
-    var prefixes=["today","tojeong","gh-a","next","reunion","money","flow3","topics","guin","character"];
+    var prefixes=["today","tojeong","gh-a","next","reunion","money","windfall","mbti","flow3","topics","guin","character"];
     prefixes.forEach(function(pfx){
       if(!$(pfx+"-name")) return;
       $(pfx+"-name").value=profile.name;
@@ -3089,6 +3175,7 @@
     sum.hidden=false;
     sum.textContent="내 정보 · "+profile.name+"님 ("+profile.calendar+" "+profile.birth.replace(/-/g,". ")+" · "+profile.gender+")";
     applyRmChoices();
+    applyMbtiChoice();
   }
   $("form").addEventListener("submit",function(ev){
     ev.preventDefault();
@@ -4719,6 +4806,397 @@
     var box=$("money-result");
     box.innerHTML=resultCard(html);
     animateBars(box);
+    bindGateButtons(box);
+    if(ev.isTrusted) box.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  /* ================= 횡재운 달력 · 사주×MBTI =================
+     개인 공간과 같은 방식으로, 월운의 편재·정재·식상·겁재·용신 신호와
+     일간 오행·십성 분포로 규칙 기반 풀이를 만든다.
+     참고 상품의 구조만 참고하고 문구는 모두 자체 작성이다.
+     MBTI 선택값은 이 기기 localStorage에만 사람별로 저장하고,
+     입력 자동 저장(운명 입력) 흐름에는 넣지 않는다. */
+
+  /* --- 횡재운 달력 --- */
+  /* 앞으로 12개월 월운을 횡재(뜻밖의 돈) 신호로 점수화한다 (월주는 절기 기준) */
+  function wmWindfallMonths(saju,meta,seunYear){
+    var wealthInChart=nlCountTenGod(saju,["편재","정재"]);
+    var kstMonth=new Date(new Date().getTime()+9*3600000).getUTCMonth()+1;
+    var startIndex=(kstMonth+10)%12;
+    var months=[];
+    for(var offset=0;offset<12;offset++){
+      var total=startIndex+offset;
+      var year=seunYear+Math.floor(total/12);
+      var index=total%12;
+      var yearStem=((year-4)%10+10)%10;
+      var branch=(2+index)%12;
+      var stem=(((yearStem%5)*2+2)%10+index)%10;
+      var god=nyTenGod(saju.day.stem,stem);
+      var branchGod=nyTenGod(saju.day.stem,HIDDEN[branch].main);
+      var rel=nyBranchRelation(saju.day.branch,branch);
+      var score=48, reasons=[];
+      if(god==="편재"){
+        score+=24;
+        reasons.push("편재가 월간에 들어와 뜻밖의 돈이 움직이기 가장 좋은 달");
+      }else if(god==="정재"){
+        score+=13;
+        reasons.push("정재가 월간에 들어와 정산·환급·고정 수입이 또렷해지는 달");
+      }
+      if(branchGod==="편재"){
+        score+=12;
+        reasons.push("월지 속에도 편재 기운이 깃들어 기회가 숨어 있는 달");
+      }else if(branchGod==="정재"){
+        score+=6;
+        reasons.push("월지 속에 정재 기운이 있어 들어온 돈을 지키기 좋은 달");
+      }
+      if((god==="식신"||god==="상관")&&wealthInChart>=1){
+        score+=9;
+        reasons.push("식상이 재성을 생해 재능·제안이 돈으로 바뀌기 쉬운 달");
+      }
+      if(god==="겁재"){
+        score-=15;
+        reasons.push("겁재가 들어와 돈이 새거나 나눠야 할 일이 생기기 쉬운 달");
+      }else if(god==="비견"){
+        score-=6;
+        reasons.push("비견이 들어와 경쟁·공동 지출로 몫이 줄기 쉬운 달");
+      }
+      if(branchGod==="겁재"){
+        score-=7;
+        reasons.push("월지 속에 겁재 기운이 있어 지출 구멍을 조심할 달");
+      }
+      if(STEMS[stem].el===meta.yongsin){
+        score+=7;
+        reasons.push("용신 "+ELEMENTS[meta.yongsin].name+" 기운이 들어와 판단과 컨디션이 받쳐주는 달");
+      }else if(BRANCHES[branch].el===meta.yongsin){
+        score+=4;
+        reasons.push("월지에 용신 "+ELEMENTS[meta.yongsin].name+" 기운이 깃든 달");
+      }
+      if(rel==="육합"){
+        score+=6;
+        reasons.push("월지가 일지와 육합해 사람 통해 기회가 닿기 좋은 달");
+      }else if(rel==="충"){
+        score-=7;
+        reasons.push("월지가 일지와 충해 예상 못 한 지출·변동이 생기기 쉬운 달");
+      }
+      if(reasons.length===0) reasons.push("횡재 신호는 약해 평소 수입을 다지기 좋은 달");
+      var solarYear=(index===11)?year+1:year;
+      var solarMonth=((index+1)%12)+1;
+      months.push({order:offset,
+        label:solarYear+"년 "+solarMonth+"월 무렵",
+        shortLabel:solarYear+"년 "+solarMonth+"월",
+        pillarName:STEMS[stem].h+BRANCHES[branch].h,
+        score:clamp(score,25,97),reasons:reasons,god:god});
+    }
+    return months;
+  }
+  var WM_WINDFALL_DO={
+    "편재":"기회를 넓게 열어두기 — 부업·성과·이벤트 응모처럼 가볍게 던져볼 것들을 챙겨요",
+    "정재":"정산·환급·미수금 챙기기, 고정 수입 협상이나 요금제 점검처럼 확실한 돈을 확정해요",
+    "식신":"재능을 내놓기 — 글·콘텐츠·제안처럼 꾸준히 내놓는 게 수입으로 바뀌어요",
+    "상관":"아이디어를 제안으로 바꾸기 — 다만 계약 조건과 말의 마무리를 꼼꼼히 해요",
+    "비견":"내 몫의 경계를 분명히 하기 — 공동 지출은 처음부터 나눠 정해요",
+    "겁재":"지출 점검과 구멍 막기 — 새는 돈만 막아도 이 달은 이득이에요",
+    "편관":"몸값 협상과 역할 확장 — 일이 몰릴 때 수입 조건도 함께 올려요",
+    "정관":"문서·계약·자격 챙기기 — 공식 절차에서 받을 돈이 생기기 쉬워요",
+    "편인":"공부와 자격에 투자하기 — 지금 실력이 다음 횡재의 씨앗이에요",
+    "정인":"지원금·혜택·문서 운 챙기기 — 받을 수 있는 걸 놓치지 않아요"
+  };
+  var WM_WINDFALL_DONT={
+    "편재":"한 번에 몰아 걸기, 빌려주는 돈 — 들어올 때일수록 나눠 묶어두세요",
+    "정재":"충동소비로 흐름 깨기 — 확실한 달일수록 고정비를 늘리지 않아요",
+    "식신":"즐기다 지출이 수입을 넘는 것 — 모임·취미 예산을 먼저 정해요",
+    "상관":"말실수와 성급한 계약 — 서명 전 하루 재워두고 다시 읽어요",
+    "비견":"체면 소비와 남 따라 사기 — 내 속도를 지키는 게 절약이에요",
+    "겁재":"동업·보증·충동구매 — 이 달의 큰 지출은 특히 조심해요",
+    "편관":"무리한 확장과 몸 축내기 — 체력이 무너지면 돈도 새어요",
+    "정관":"규정·기한 놓치기 — 서류 한 장이 돈을 막을 수 있어요",
+    "편인":"검증 안 된 정보에 돈 쓰기 — 강의·투자 권유는 한 번 더 확인해요",
+    "정인":"미루다 혜택 기한 넘기기 — 신청 마감부터 달력에 적어둬요"
+  };
+  function wmWindfallTier(score){
+    if(score>=75) return "횡재 기운 강함";
+    if(score>=62) return "기회 열림";
+    if(score>=50) return "보통";
+    return "지키는 달";
+  }
+  $("windfall-form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    hideError("windfall-error");
+    var person=getPerson("windfall",{requireGender:true});
+    if(person.error) return showError("windfall-error",person.error);
+    person=rmPerson(person);
+    var meta=rmMeta(person);
+    var months=wmWindfallMonths(person.saju,meta,currentSajuYear());
+    var top=months.slice()
+      .sort(function(a,b){ return b.score-a.score||a.order-b.order; })
+      .slice(0,3);
+    var topRank={};
+    top.forEach(function(m,i){ topRank[m.order]=i+1; });
+    var lowest=months.slice()
+      .sort(function(a,b){ return a.score-b.score||a.order-b.order; })[0];
+    var cells=months.map(function(m){
+      var rank=topRank[m.order];
+      return '<div class="wf-cell'+(rank?" top":"")+'" role="listitem" aria-label="'
+        +esc(m.label+" "+m.pillarName+"월 횡재운 "+m.score+"점 "+wmWindfallTier(m.score)
+          +(rank?", 상위 "+rank+"위":""))+'">'
+        +(rank?'<span class="wf-rank">★ '+rank+'위</span>':"")
+        +'<p class="wf-label">'+esc(m.shortLabel)+'</p>'
+        +'<p class="wf-pillar">'+esc(m.pillarName)+'월</p>'
+        +'<p class="wf-score'+(m.score>=62?" hot":"")+'">'+m.score+'</p>'
+        +'<div class="bar-track" aria-hidden="true"><div class="bar-fill" data-w="'+m.score
+        +'"'+(m.score>=62?"":' style="opacity:.45"')+'></div></div>'
+        +'<p class="wf-tier">'+wmWindfallTier(m.score)+'</p></div>';
+    }).join("");
+    var topItems=top.map(function(m,i){
+      return '<li><p class="wf-top-head"><span class="wf-no">'+(i+1)+'위</span>'
+        +'<span class="wf-when">'+esc(m.label)+' · '+esc(m.pillarName)+'월</span>'
+        +'<span class="wf-pts">'+m.score+'점</span></p>'
+        +'<p class="wf-reasons">'+esc(m.reasons.join(" · "))+'</p>'
+        +'<p class="wf-do"><b>하면 좋은 것</b> · '+esc(WM_WINDFALL_DO[m.god])+'</p>'
+        +'<p class="wf-dont"><b>조심할 것</b> · '+esc(WM_WINDFALL_DONT[m.god])+'</p></li>';
+    }).join("");
+    var html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 횡재운 달력</p>'
+      +'<p class="meta">앞으로 12개월 · 월운의 편재·정재·식상 신호 기준</p></div>'
+      +'<section class="block"><h2>횡재운 달력</h2>'
+      +'<p class="block-desc">앞으로 12개월, 뜻밖의 돈이 움직이기 좋은 달을 월운의 편재·정재·식상 신호로 점수화했어요. 월주는 절기 기준이라 양력으로는 그 달 무렵으로 봐요.</p>'
+      +'<div class="topics">'
+      +'<div class="topic"><div class="wf-grid" role="list" aria-label="앞으로 12개월 횡재운 점수">'
+      +cells+'</div>'
+      +'<p class="wf-note">점수는 월간·월지의 십성(편재가 가장 강해요), 용신, 일지와의 합충으로 매겼어요. 복권이나 투자가 보장된다는 뜻은 아니니, 기회가 열릴 때 가볍게 잡아보는 참고로만 봐요.</p></div>'
+      +'<div class="topic"><h3>'+esc(person.name)+'의 횡재 달 상위 3개</h3>'
+      +'<ol class="wf-top-list">'+topItems+'</ol>'
+      +'<p class="rm-avoid"><b>가장 지키는 달</b> · '+esc(lowest.label)+' '
+      +esc(lowest.pillarName)+'월 ('+lowest.score+'점) — '
+      +esc(lowest.reasons.join(" · "))
+      +'. 이 달에는 새 기회보다 지출 점검과 구멍 막기가 먼저예요.</p></div>'
+      +'</div></section>';
+    var box=$("windfall-result");
+    box.innerHTML=resultCard(html);
+    animateBars(box);
+    bindGateButtons(box);
+    if(ev.isTrusted) box.scrollIntoView({behavior:"smooth",block:"start"});
+  });
+
+  /* --- 사주×MBTI --- */
+  var WM_MBTI_TYPES=["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP",
+    "ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"];
+  var WM_MBTI_INFO={
+    INTJ:{title:"혼자 설계하는 전략가",keyword:"장기 계획 · 독립 · 분석",love:"감정 표현은 적지만 한 번 정하면 깊고 오래 가요. 상대의 시간과 공간을 존중하는 연애가 맞아요.",work:"큰 그림을 짜고 시스템을 만드는 일에서 강해요. 반복 업무보다 설계와 개선이 맞아요.",caution:"혼자 다 해결하려다 주변과 멀어지기 쉬워요. 중간 공유를 습관으로 만들어요."},
+    INTP:{title:"궁금증 많은 탐구자",keyword:"호기심 · 논리 · 자유",love:"대화가 통하는 상대에게 끌려요. 표현이 서툴러도 관심은 깊으니, 작은 신호를 자주 보내요.",work:"원리를 파고드는 분석·연구형 일에 강해요. 마감 장치가 있으면 완성도가 확 올라요.",caution:"생각만 하다 실행이 늦어지기 쉬워요. 작게라도 먼저 내놓는 연습이 필요해요."},
+    ENTJ:{title:"밀고 나가는 지휘관",keyword:"목표 · 추진 · 결정",love:"좋아하면 확실하게 표현해요. 다만 상대 속도를 기다려주는 여유가 관계를 오래 가게 해요.",work:"목표를 정하고 사람을 모아 결과를 내는 일에 강해요. 리더 자리가 잘 맞아요.",caution:"효율이 앞서면 상대 마음이 뒤로 밀려요. 결론 전에 한 번 듣는 습관이 필요해요."},
+    ENTP:{title:"아이디어 넘치는 발명가",keyword:"재치 · 도전 · 변화",love:"함께 웃고 새로운 걸 해보는 연애를 좋아해요. 약속을 지키는 모습이 신뢰를 만들어요.",work:"새 판을 짜고 설득하는 일에 강해요. 마무리를 맡아줄 파트너가 있으면 완성돼요.",caution:"흥미가 식으면 손을 놓기 쉬워요. 끝맺음 하나가 평판을 바꿔요."},
+    INFJ:{title:"조용히 꿰뚫는 상담자",keyword:"통찰 · 공감 · 의미",love:"깊은 대화와 진심을 중시해요. 혼자 충전하는 시간을 상대가 이해해주면 오래 가요.",work:"사람의 마음을 읽고 방향을 잡아주는 일에 강해요. 의미 없는 반복은 금방 지쳐요.",caution:"다 받아주다 혼자 소진되기 쉬워요. 내 한계를 먼저 말하는 연습이 필요해요."},
+    INFP:{title:"마음이 풍부한 몽상가",keyword:"가치 · 상상 · 진심",love:"진심이 통하는 상대에게 깊이 빠져요. 현실적인 표현(연락·약속)을 챙기면 관계가 단단해져요.",work:"가치가 맞는 일에서 몰입이 커요. 창작·돌봄·기획처럼 마음이 닿는 일이 맞아요.",caution:"상처를 혼자 삭이다 멀어지기 쉬워요. 서운함은 작을 때 말해요."},
+    ENFJ:{title:"사람을 이끄는 선생님",keyword:"공감 · 리더십 · 성장",love:"상대를 챙기고 응원하는 연애를 해요. 내 필요도 솔직히 말해야 지치지 않아요.",work:"사람을 모아 성장시키는 일에 강해요. 교육·기획·조직 운영이 잘 맞아요.",caution:"남 챙기다 내 일정이 밀리기 쉬워요. 거절도 친절의 일부예요."},
+    ENFP:{title:"에너지 넘치는 탐험가",keyword:"열정 · 가능성 · 사람",love:"설렘과 새로움을 좋아해요. 한 사람에게 꾸준히 집중하는 모습이 관계를 깊게 해요.",work:"아이디어와 사람 연결에 강해요. 자유로운 환경에서 성과가 커요.",caution:"벌인 일이 많아 마무리가 밀리기 쉬워요. 우선순위 세 개만 정해요."},
+    ISTJ:{title:"묵묵히 지키는 관리자",keyword:"책임 · 질서 · 신뢰",love:"말보다 행동으로 보여주는 타입이에요. 가끔은 마음을 말로도 꺼내면 상대가 안심해요.",work:"정확함과 꾸준함이 무기예요. 체계 있는 조직에서 신뢰를 쌓아요.",caution:"변화에 적응이 느릴 수 있어요. 작은 실험부터 허용해보세요."},
+    ISFJ:{title:"다정하게 돌보는 수호자",keyword:"배려 · 성실 · 안정",love:"상대의 일상을 세심하게 챙겨요. 내 서운함도 참지 말고 부드럽게 말해요.",work:"꼼꼼한 실무와 돌봄에 강해요. 맡은 일을 끝까지 책임지는 타입이에요.",caution:"다 떠안다 지치기 쉬워요. 부탁을 나누는 것도 실력이에요."},
+    ESTJ:{title:"현실적인 운영자",keyword:"실행 · 규칙 · 성과",love:"약속과 책임을 중시하는 연애를 해요. 상대 감정을 먼저 묻는 한마디가 관계를 부드럽게 해요.",work:"계획을 실행으로 바꾸는 운영·관리에 강해요. 기준이 분명할수록 빛나요.",caution:"내 방식이 정답처럼 들릴 수 있어요. 다른 방법도 들어보세요."},
+    ESFJ:{title:"분위기를 살리는 사교가",keyword:"친화 · 배려 · 조화",love:"함께하는 시간을 소중히 여겨요. 상대의 혼자 시간도 존중하면 더 가까워져요.",work:"사람 사이를 조율하고 분위기를 만드는 일에 강해요. 협업에서 빛나요.",caution:"남의 평가에 흔들리기 쉬워요. 내 기준을 먼저 세워요."},
+    ISTP:{title:"손이 빠른 해결사",keyword:"실전 · 분석 · 자유",love:"말수는 적어도 필요할 때 확실히 도와줘요. 감정 표현을 조금만 늘리면 오해가 줄어요.",work:"문제를 직접 뜯어 고치는 실전형 일에 강해요. 자율성이 중요해요.",caution:"귀찮으면 미루다 몰리기 쉬워요. 시작만 작게 끊어보세요."},
+    ISFP:{title:"감각적인 예술가",keyword:"감성 · 자유 · 현재",love:"부드럽고 따뜻한 연애를 해요. 싫은 건 싫다고 말해야 관계가 건강해져요.",work:"감각과 취향이 살아나는 일에 강해요. 강압 없는 환경이 맞아요.",caution:"갈등을 피하다 쌓이기 쉬워요. 작은 불편은 그때 말해요."},
+    ESTP:{title:"몸으로 부딪히는 모험가",keyword:"행동 · 순발력 · 현실",love:"함께 놀고 움직이는 연애를 좋아해요. 약속을 지키는 모습이 매력을 완성해요.",work:"현장·영업·위기 대응처럼 순발력이 필요한 일에 강해요.",caution:"충동 결정이 비용이 되기 쉬워요. 큰 결정은 하루 재워요."},
+    ESFP:{title:"즐거움을 나누는 연예인",keyword:"활기 · 공감 · 현재",love:"함께 있으면 즐거운 상대예요. 깊은 대화 시간도 만들면 관계가 오래 가요.",work:"사람 앞에 서고 분위기를 띄우는 일에 강해요. 반응이 빠른 환경이 맞아요.",caution:"재미 뒤에 미룬 일이 쌓이기 쉬워요. 짧은 체크리스트가 도움 돼요."}
+  };
+  var WM_ELEMENT_TRAIT=[
+    "위로 뻗는 목(木) 일간이라 성장과 추진이 바탕이에요",
+    "밝게 타오르는 화(火) 일간이라 표현과 열정이 바탕이에요",
+    "중심을 잡는 토(土) 일간이라 안정과 포용이 바탕이에요",
+    "단단히 벼리는 금(金) 일간이라 기준과 결단이 바탕이에요",
+    "깊이 흐르는 수(水) 일간이라 생각과 유연함이 바탕이에요"
+  ];
+  var WM_ELEMENT_LACK=[
+    "목(木)이 부족하면 추진력과 결단이 약해지기 쉬워요. 초록 식물, 아침 산책, 동쪽 방향이 기운을 보태줘요.",
+    "화(火)가 부족하면 열정과 표현이 위축되기 쉬워요. 햇볕, 붉은 소품, 남쪽 방향이 기운을 보태줘요.",
+    "토(土)가 부족하면 중심 잡기와 마무리가 약해지기 쉬워요. 규칙적인 식사와 루틴이 기운을 보태줘요.",
+    "금(金)이 부족하면 결단과 마무리가 약해지기 쉬워요. 흰색·금속 소품, 서쪽 방향이 기운을 보태줘요.",
+    "수(水)가 부족하면 유연함과 지혜의 흐름이 막히기 쉬워요. 물 가까이 걷기, 검정·남색 소품이 기운을 보태줘요."
+  ];
+  var WM_TEN_GOD_GROUP=[
+    {label:"비겁",gods:["비견","겁재"],trait:"비겁이 강해 내 기준과 독립심이 또렷해요"},
+    {label:"식상",gods:["식신","상관"],trait:"식상이 강해 표현하고 내놓는 힘이 살아 있어요"},
+    {label:"재성",gods:["편재","정재"],trait:"재성이 강해 현실 감각과 결과 지향이 또렷해요"},
+    {label:"관성",gods:["편관","정관"],trait:"관성이 강해 책임감과 체면, 기준 의식이 강해요"},
+    {label:"인성",gods:["편인","정인"],trait:"인성이 강해 배우고 받아들이는 힘이 깊어요"}
+  ];
+  /* 잘 맞는 MBTI: 인식 방식(N/S)은 통하고, 에너지·생활 방식은 보완되는 유형을 고른다 */
+  function wmCompatibleMbti(mine){
+    var scored=WM_MBTI_TYPES.filter(function(t){ return t!==mine; }).map(function(t){
+      var score=0, why=[];
+      if(t[1]===mine[1]){
+        score+=3;
+        why.push(mine[1]==="N"?"둘 다 큰 그림을 보는 N이라 대화가 잘 통해요":"둘 다 현실을 보는 S라 생활 감각이 맞아요");
+      }
+      if(t[0]!==mine[0]){
+        score+=2;
+        why.push("E와 I가 서로의 에너지 방식을 보완해요");
+      }
+      if(t[2]===mine[2]){
+        score+=1;
+        why.push(mine[2]==="T"?"판단 기준이 비슷해 결정이 빨라요":"마음을 헤아리는 방식이 비슷해요");
+      }
+      if(t[3]!==mine[3]){
+        score+=2;
+        why.push("J와 P가 계획과 유연함을 나눠 맡아요");
+      }
+      return {type:t,score:score,why:why.slice(0,2).join(". ")};
+    });
+    return scored
+      .sort(function(a,b){ return b.score-a.score||(a.type<b.type?-1:1); })
+      .slice(0,3);
+  }
+  function wmBuildMbti(person,mbti){
+    var saju=person.saju;
+    var meta=rmMeta(person);
+    var info=WM_MBTI_INFO[mbti];
+    var dayEl=STEMS[saju.day.stem].el;
+    var counts=chartStats(saju).counts;
+    var order=[0,1,2,3,4].sort(function(a,b){ return counts[b]-counts[a]||a-b; });
+    var strongest=order[0], weakest=order[order.length-1];
+    var groups=WM_TEN_GOD_GROUP.map(function(g){
+      return {label:g.label,trait:g.trait,count:nlCountTenGod(saju,g.gods)};
+    }).sort(function(a,b){ return b.count-a.count; });
+    var topGroup=groups[0];
+    var output=nlCountTenGod(saju,["식신","상관"]);
+    var officer=nlCountTenGod(saju,["정관","편관"]);
+    var resource=nlCountTenGod(saju,["정인","편인"]);
+    var wealth=nlCountTenGod(saju,["편재","정재"]);
+    var hasYeokma=rmHasBranch(saju,rmYeokmaBranch(saju.day.branch));
+    var hasDohwa=rmHasBranch(saju,nlDohwaBranch(saju.day.branch));
+
+    var combo=[
+      WM_ELEMENT_TRAIT[dayEl]+". 여기에 "+mbti+"의 "+info.keyword
+        +" 성향이 겹쳐, "+info.title+" 같은 면이 더 또렷해져요.",
+      topGroup.trait+" (명식에서 "+topGroup.label+" "+topGroup.count+"개). 가장 강한 오행은 "
+        +ELEMENTS[strongest].name+"("+ELEMENTS[strongest].hanja+"), "+meta.strength+" 사주라 "
+        +(meta.strength==="신강"?"내 힘이 있어 밀고 나가는 쪽"
+          :meta.strength==="신약"?"주변 기운을 받아 쓸 때 강해지는 쪽"
+          :"균형 감각으로 조율하는 쪽")+"이에요."
+    ];
+    if(mbti[0]==="E"&&(strongest===1||output>=2))
+      combo.push("E 성향에 화·식상 기운까지 강해, 사람들 앞에서 표현할 때 에너지가 차오르는 조합이에요.");
+    if(mbti[0]==="I"&&(strongest===4||resource>=2))
+      combo.push("I 성향에 수·인성 기운이 겹쳐, 혼자 깊이 파고들 때 실력이 쌓이는 조합이에요.");
+    if(mbti[3]==="J"&&officer>=2)
+      combo.push("J 성향에 관성까지 강해 계획과 책임감이 두 배로 작동해요. 대신 스스로를 너무 몰아붙이지 않게 조심해요.");
+    if(mbti[3]==="P"&&(wealth>=2||hasYeokma))
+      combo.push("P 성향에 재성·역마 기운이 겹쳐 기회가 오면 빠르게 움직이는 조합이에요. 마무리 장치만 갖추면 강해요.");
+    if(mbti[2]==="F"&&hasDohwa)
+      combo.push("F 성향에 도화 기운까지 있어 사람의 마음을 끄는 매력이 강해요. 진심과 가벼운 호감을 구분하면 좋아요.");
+    if(mbti[2]==="T"&&strongest===3)
+      combo.push("T 성향에 금 기운이 겹쳐 판단이 날카롭고 기준이 분명해요. 말의 온도를 조금만 올리면 설득력이 커져요.");
+    if(combo.length<3)
+      combo.push("용신은 "+ELEMENTS[meta.yongsin].name+"("+ELEMENTS[meta.yongsin].hanja
+        +") 기운이에요. "+RM_ELEMENT_INFO[meta.yongsin].color+" 계열 소품이나 "
+        +RM_ELEMENT_INFO[meta.yongsin].dir+" 방향 산책이 "+mbti+" 성향의 균형을 잡아줘요.");
+
+    var strengths=[
+      info.keyword+" — "+info.title+"의 강점이 "+ELEMENTS[strongest].name
+        +"("+ELEMENTS[strongest].hanja+") 기운과 만나 더 선명해져요",
+      topGroup.trait,
+      meta.strength==="신강"?"신강 사주라 버티고 밀고 나가는 힘이 있어요"
+        :meta.strength==="신약"?"신약 사주라 주변과 협업할 때 시너지가 커요"
+        :"중화 사주라 상황에 맞춰 강약을 조절해요"
+    ];
+    var cautions=[
+      info.caution,
+      ELEMENTS[weakest].name+"("+ELEMENTS[weakest].hanja+") 기운이 가장 약해요. "
+        +WM_ELEMENT_LACK[weakest]
+    ];
+    if(nlCountTenGod(saju,["겁재"])>=1)
+      cautions.push("겁재가 있어 경쟁심이 과해지면 사람과 돈에서 손해가 나기 쉬워요. 이기는 것보다 지키는 쪽을 먼저 봐요.");
+
+    return {info:info,combo:combo.slice(0,3),strengths:strengths,
+      cautions:cautions.slice(0,3),matches:wmCompatibleMbti(mbti)};
+  }
+  var wmMbti=null;
+  function wmSetMbtiButtons(){
+    var btns=$("mbti-grid").querySelectorAll("button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-pressed",
+        btns[i].getAttribute("data-val")===wmMbti?"true":"false");
+    }
+  }
+  /* 이 기기에 저장해 둔 MBTI를 입력한 사람 기준으로 되살린다 */
+  function applyMbtiChoice(){
+    var key=rmStorageKey("mbti");
+    var saved=null;
+    if(key){
+      try{ saved=window.localStorage.getItem(key); }catch(e){}
+    }
+    wmMbti=(saved&&WM_MBTI_TYPES.indexOf(saved)>=0)?saved:null;
+    wmSetMbtiButtons();
+  }
+  function resetMbtiChoice(){
+    wmMbti=null;
+    wmSetMbtiButtons();
+  }
+  (function(){
+    var box=$("mbti-grid");
+    box.innerHTML=WM_MBTI_TYPES.map(function(t){
+      return '<button type="button" data-val="'+t+'" aria-pressed="false" aria-label="MBTI '
+        +t+' 선택">'+t+'</button>';
+    }).join("");
+    var btns=box.querySelectorAll("button");
+    for(var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click",function(){
+        wmMbti=this.getAttribute("data-val");
+        wmSetMbtiButtons();
+        var key=rmStorageKey("mbti");
+        if(key){
+          try{ window.localStorage.setItem(key,wmMbti); }catch(e){}
+        }
+        if(profile) $("mbti-form").dispatchEvent(new Event("submit",{cancelable:true}));
+      });
+    }
+  })();
+  $("mbti-form").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    hideError("mbti-error");
+    var person=getPerson("mbti",{requireGender:true});
+    if(person.error) return showError("mbti-error",person.error);
+    person=rmPerson(person);
+    var html;
+    if(!wmMbti){
+      html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 성격 카드</p></div>'
+        +'<section class="block"><h2>사주 × MBTI</h2>'
+        +'<p class="block-desc">MBTI를 고르면 사주의 오행·십성과 겹쳐서 성격 카드를 만들어줘요. 고른 유형은 이 기기에만 저장돼요.</p>'
+        +'<div class="topics"><div class="topic"><p>유형을 하나 골라주면 '
+        +esc(person.name)+'의 명식과 겹쳐서 풀어줄게요. 잘 모르겠으면 평소 모습에 가장 가까운 걸 골라봐요.</p></div></div></section>';
+    }else{
+      var reading=wmBuildMbti(person,wmMbti);
+      var dayEl=STEMS[person.saju.day.stem].el;
+      html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 성격 카드</p>'
+        +'<p class="meta">일간 '+STEMS[person.saju.day.stem].h+ELEMENTS[dayEl].name
+        +' × '+wmMbti+'</p></div>'
+        +'<section class="block"><h2>사주 × MBTI</h2>'
+        +'<p class="block-desc">MBTI를 고르면 사주의 오행·십성과 겹쳐서 성격 카드를 만들어줘요. 고른 유형은 이 기기에만 저장돼요.</p>'
+        +'<div class="topics"><div class="topic">'
+        +'<p class="nl-card-label">'+esc(person.name)+'의 성격 카드 · 일간 '
+        +STEMS[person.saju.day.stem].h+ELEMENTS[dayEl].name+' × '+wmMbti+'</p>'
+        +'<h3 class="mbti-title">'+wmMbti+' · '+esc(reading.info.title)+'</h3>'
+        +'<p class="mbti-keyword">'+esc(reading.info.keyword)+'</p>'
+        +reading.combo.map(function(line){
+            return '<p class="mbti-combo">'+esc(line)+'</p>';
+          }).join("")
+        +'<h3 class="nl-subhead">강점</h3>'
+        +rmCheckList(reading.strengths,"✓","nl-check")
+        +'<h3 class="nl-subhead">연애 스타일</h3>'
+        +'<p class="rm-line">'+esc(reading.info.love)+'</p>'
+        +'<h3 class="nl-subhead">일 스타일</h3>'
+        +'<p class="rm-line">'+esc(reading.info.work)+'</p>'
+        +'<h3 class="nl-subhead">잘 맞는 MBTI</h3>'
+        +'<ul class="mbti-match-list">'+reading.matches.map(function(m){
+            return '<li><span class="mbti-match-type">'+m.type+'</span><span>'
+              +esc(WM_MBTI_INFO[m.type].title)+" — "+esc(m.why)+'</span></li>';
+          }).join("")+'</ul>'
+        +'<h3 class="nl-subhead">조심할 점</h3>'
+        +rmCheckList(reading.cautions,"✕","nl-x")
+        +'<p class="nl-basis">MBTI는 자기 이해를 돕는 참고 도구이고, 사주 풀이와 겹쳐 본 재미용 카드예요. 유형이 바뀌면 위에서 다시 골라주면 돼요.</p>'
+        +'</div></div></section>';
+    }
+    var box=$("mbti-result");
+    box.innerHTML=resultCard(html);
     bindGateButtons(box);
     if(ev.isTrusted) box.scrollIntoView({behavior:"smooth",block:"start"});
   });
