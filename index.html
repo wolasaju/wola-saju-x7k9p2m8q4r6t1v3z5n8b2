@@ -348,7 +348,7 @@
   .tarot-status{text-align:center;font-weight:900;color:#7c5f16;font-size:16px;margin:2px 0 16px;word-break:keep-all}
   .tarot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
   .tcard{border:0;background:none;padding:0;min-height:0;perspective:600px}
-  .tcard .inner{position:relative;width:100%;aspect-ratio:5/8;transition:transform .6s;transform-style:preserve-3d}
+  .tcard .inner{display:block;position:relative;width:100%;aspect-ratio:5/8;transition:transform .6s;transform-style:preserve-3d}
   .tcard.flipped .inner{transform:rotateY(180deg)}
   .tcard .face{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;text-align:center}
@@ -1520,7 +1520,7 @@
   <section class="screen" id="screen-tojeong" hidden>
     <form class="card auto-form" id="tojeong-form" novalidate autocomplete="off">
       <div class="error" id="tojeong-error" role="alert"></div>
-      <div class="person person-main" data-person="tojeong" data-name="optional" data-gender="1"></div>
+      <div class="person person-main" data-person="tojeong" data-name="optional"></div>
       <button type="submit" class="submit">2027 토정비결 보기</button>
     </form>
     <div class="result-box" id="tojeong-result" aria-live="polite"></div>
@@ -1674,6 +1674,10 @@
       <div class="field">
         <label for="dream-text">어떤 꿈을 꿨어요?</label>
         <textarea id="dream-text" placeholder="예: 큰 뱀이 집으로 들어오는 꿈을 꿨어요" maxlength="300"></textarea>
+      </div>
+      <div class="field">
+        <span class="label">꿈에서 느낀 감정은요?</span>
+        <div class="chips-select" id="dream-moods" role="group" aria-label="꿈에서 느낀 감정"></div>
       </div>
       <div class="field">
         <span class="label">자주 찾는 꿈</span>
@@ -2998,7 +3002,7 @@
           +(loveScore>=70?"집안일과 돈 계획을 함께 세우면 호흡이 잘 맞아요":"각자 피로가 쌓이기 쉬우니, 작은 일로 서운함이 커지지 않게 그때그때 말로 풀어요")
           +"."+loveWhen+" 그 달들에 가족 일정을 몰아두면 부드러워요."
       };
-      lines.push({title:"연애 상태에 맞춘 풀이",body:loveBody[picks.love]});
+      lines.push({title:nyPickLabel(NY_LOVE_OPTIONS,picks.love)+" 상태로 본 연애·인연",body:loveBody[picks.love]});
     }
     if(picks.job){
       var workScore=cat(nextYear,"일·직업");
@@ -3024,7 +3028,7 @@
           +(workScore>=72?"다시 시작할 제안이나 기회가 들어오기 좋은 해예요. 가볍게라도 몸을 움직여두면 잡기 쉬워요":"조급해하지 말고 회복과 준비에 쓰는 해로 잡으면 다음 해가 훨씬 가벼워져요")
           +"."+workWhen+" 그 무렵에 작은 시작 하나를 정해봐요."
       };
-      lines.push({title:"직업에 맞춘 풀이",body:jobBody[picks.job]});
+      lines.push({title:nyPickLabel(NY_JOB_OPTIONS,picks.job)+"으로 본 일·직업",body:jobBody[picks.job]});
     }
     if(picks.worry){
       var moneyMonths=best(months.filter(function(m){ return m.moneySignal; }));
@@ -3056,9 +3060,38 @@
           +". 월별 흐름에서 인성 달(문서·도움, 몰입·공부)에 중요한 일정을 맞춰봐요.",
         none:"딱히 큰 고민이 없다면 그 자체가 복이에요. "+nextYear.year+"년 총운 "+nextYear.score+"점, "+nextYear.headline+". 잘 풀리는 달에 하고 싶었던 일 하나를 꼭 끼워 넣어봐요."
       };
-      lines.push({title:"요즘 고민에 맞춘 풀이",body:worryBody[picks.worry]});
+      lines.push({title:nyPickLabel(NY_WORRY_OPTIONS,picks.worry)+" 고민에 맞춘 풀이",body:worryBody[picks.worry]});
     }
     return lines;
+  }
+  function nyPickLabel(options,value){
+    for(var i=0;i<options.length;i++) if(options[i].value===value) return options[i].label;
+    return null;
+  }
+  function nyPickTitle(state){
+    var parts=[];
+    var love=nyPickLabel(NY_LOVE_OPTIONS,state.picks.love);
+    var job=nyPickLabel(NY_JOB_OPTIONS,state.picks.job);
+    var worry=nyPickLabel(NY_WORRY_OPTIONS,state.picks.worry);
+    if(love) parts.push(love);
+    if(job) parts.push(job);
+    if(worry) parts.push(worry+" 고민");
+    return parts.length?" · "+parts.join(" · ")+" 맞춤":"";
+  }
+  function nyPickSummaryHtml(state){
+    var parts=[];
+    var love=nyPickLabel(NY_LOVE_OPTIONS,state.picks.love);
+    var job=nyPickLabel(NY_JOB_OPTIONS,state.picks.job);
+    var worry=nyPickLabel(NY_WORRY_OPTIONS,state.picks.worry);
+    if(love) parts.push("연애 상태 "+love);
+    if(job) parts.push("직업 "+job);
+    if(worry) parts.push("요즘 고민 "+worry);
+    if(!parts.length){
+      return '<div class="panel ny-empty">위에서 연애 상태·직업·요즘 고민을 골라주면, '
+        +state.nextYear.year+'년 제목과 아래 맞춤 풀이가 그 조건으로 바뀌어요.</div>';
+    }
+    return '<div class="panel ny-empty"><b>'+esc(parts.join(" · "))+'</b> 조건으로 '
+      +state.nextYear.year+'년 풀이를 맞췄어요. 아래 맞춤 풀이 제목과 내용이 고른 조건마다 달라져요.</div>';
   }
   function nyLinesHtml(state){
     var lines=nyPersonalizedLines(state.picks,state.thisYear,state.nextYear,state.months);
@@ -3350,7 +3383,7 @@
       +'</div></details>'
       +'<div class="term-box" id="ny-term-box" hidden role="status" aria-live="polite"></div>';
     var html='<section class="block" id="anchor-newyear" aria-label="신년운세">'
-      +'<h2>신년운세 <span class="ny-year-label">'+nextYear.year+'년 '
+      +'<h2>신년운세<span id="ny-pick-title">'+esc(nyPickTitle(state))+'</span> <span class="ny-year-label">'+nextYear.year+'년 '
       +nyPillarName(nextYear.pillar)+'('+nyPillarHanja(nextYear.pillar)+')년 · '
       +BRANCHES[nextYear.pillar.branch].animal+'띠 해</span></h2>'
       +'<p class="block-desc">작년·올해·내년, 3년 운이 어떻게 흘러가는지 나란히 놓고, '+nextYear.year
@@ -3358,6 +3391,7 @@
       +'님 상황에 맞춰서 더 콕 집어 풀어줘요.</p>'
       +'<div class="panel ny-picks">'+picksHtml
       +'<p class="ny-note">고른 내용은 이 기기에만 저장되고, 다시 눌러서 지울 수 있어요.</p></div>'
+      +'<div id="ny-pick-summary">'+nyPickSummaryHtml(state)+'</div>'
       +'<div class="ny-compare3">'+compareHtml+'</div>'
       +'<div class="panel"><p class="ny-verdict"><span class="ny-delta">'
       +(delta>0?"총운 +"+delta:delta<0?"총운 "+delta:"총운 비슷해요")
@@ -3420,6 +3454,10 @@
         try{ window.localStorage.setItem(state.storageKey,JSON.stringify(state.picks)); }catch(e){}
         var linesBox=box.querySelector("#ny-lines");
         if(linesBox) linesBox.innerHTML=nyLinesHtml(state);
+        var summaryBox=box.querySelector("#ny-pick-summary");
+        if(summaryBox) summaryBox.innerHTML=nyPickSummaryHtml(state);
+        var titleBox=box.querySelector("#ny-pick-title");
+        if(titleBox) titleBox.textContent=nyPickTitle(state);
       });
     }
   }
@@ -3773,7 +3811,12 @@
     return deck;
   }
   var tarotReady=false, tarotPicked=[], tarotTopic="전체";
-  var getTarotTopic=initChips("tarot-topics",["전체","연애","돈","일·학업","결정"],function(v){ tarotTopic=v; });
+  var TAROT_PLACEHOLDER={전체:"예: 지금 제일 마음에 걸리는 일은요?",연애:"예: 그 사람과 잘될까요?",돈:"예: 돈이 모이는 흐름일까요?","일·학업":"예: 이직·시험 결과가 좋을까요?",결정:"예: 지금 결정해도 될까요?"};
+  var getTarotTopic=initChips("tarot-topics",["전체","연애","돈","일·학업","결정"],function(v){
+    tarotTopic=v;
+    $("tarot-q").placeholder=TAROT_PLACEHOLDER[v]||TAROT_PLACEHOLDER["전체"];
+    if(tarotPicked.length>=3) renderTarotResult(false);
+  });
   function dealTarot(){
     tarotReady=true;
     tarotPicked=[];
@@ -3816,13 +3859,32 @@
       })(btns[b],shown[b]);
     }
   }
-  function renderTarotResult(){
-    var positions=["지금 상황","마음의 흐름","월아의 조언"];
+  function tarotTopicLens(topic,card){
+    var suit=card.major?"메이저":card.name.split(" ")[0];
+    var lens={
+      "전체":{메이저:"인생의 큰 흐름에서 이 카드가 방향을 잡아줘.",완드:"열정과 추진력이 이 질문의 동력이야.",컵:"마음과 관계의 온도가 답을 좌우해.",소드:"생각과 말을 정리하면 길이 보여.",펜타클:"돈·일정 같은 현실 조건을 먼저 확인해봐."},
+      "연애":{메이저:"이 관계는 가벼운 만남보다 인생의 전환과 닿아 있어.",완드:"설렘과 적극성이 관계를 움직여. 먼저 다가가는 쪽이 유리해.",컵:"감정이 오가는 방식이 핵심이야. 마음 표현을 아끼지 마.",소드:"말 한마디가 관계를 가르니, 서운함은 짧고 정확하게 전해.",펜타클:"데이트 비용·시간·생활 리듬처럼 현실적인 맞춰감이 오래 가게 해."},
+      "돈":{메이저:"돈의 큰 흐름이 바뀌는 시기라, 단기 손익보다 방향을 봐.",완드:"벌이는 추진력이 돈이 돼. 제안하고 내놓는 일을 늘려봐.",컵:"감정 소비와 사람 때문에 나가는 돈을 점검해봐.",소드:"계약·조건·숫자를 정확히 읽는 게 돈을 지켜줘.",펜타클:"수입·지출·저축 같은 현실 장치를 만들면 흐름이 단단해져."},
+      "일·학업":{메이저:"진로·자리의 큰 전환과 닿은 카드야. 방향부터 정해봐.",완드:"의욕과 실행 속도가 성과를 만들어. 시작을 미루지 마.",컵:"함께 일하는 사람과의 호흡이 결과에 크게 작용해.",소드:"판단·글쓰기·면접처럼 말과 논리가 승부처야.",펜타클:"자격·성과·연봉 같은 눈에 보이는 결과를 쌓는 시기야."},
+      "결정":{메이저:"이 결정은 오래 남을 선택이라, 후회 적은 쪽보다 책임질 쪽을 골라.",완드:"마음이 끌리는 쪽에 에너지가 있어. 망설임이 길어지면 기회가 식어.",컵:"마음이 편한 쪽이 답에 가까워. 감정을 무시하고 정하면 되돌아와.",소드:"조건을 표로 정리하면 답이 보여. 감정보다 근거로 잘라봐.",펜타클:"돈·시간·체력 비용을 계산한 쪽이 현실적인 정답이야."}
+    };
+    return (lens[topic]||lens["전체"])[suit]||"";
+  }
+  function renderTarotResult(scroll){
+    var positionsByTopic={
+      "전체":["지금 상황","마음의 흐름","월아의 조언"],
+      "연애":["지금 관계","상대와 내 마음","연애 조언"],
+      "돈":["지금 돈 흐름","새거나 막힌 곳","돈 조언"],
+      "일·학업":["지금 자리","성과의 흐름","일·학업 조언"],
+      "결정":["지금 선택지","망설이는 마음","결정 조언"]
+    };
+    var positions=positionsByTopic[tarotTopic]||positionsByTopic["전체"];
     var q=$("tarot-q").value.trim();
     var topicLine={전체:"네 질문 전체를 놓고 봤어.",연애:"연애의 흐름으로 읽어줄게.",돈:"돈의 흐름으로 읽어줄게.","일·학업":"일과 학업의 흐름으로 읽어줄게.",결정:"결정을 앞둔 마음으로 읽어줄게."}[tarotTopic];
     var topics=tarotPicked.map(function(p,i){
       var meaning=p.reversed?p.card.rev:p.card.up;
-      return '<div class="topic"><h3>'+positions[i]+' · '+esc(p.card.name)+' ('+(p.reversed?"역방향":"정방향")+')</h3><p>'+meaning+'</p></div>';
+      return '<div class="topic"><h3>'+positions[i]+' · '+esc(p.card.name)+' ('+(p.reversed?"역방향":"정방향")+')</h3><p>'+meaning+'</p>'
+        +'<p class="rm-line"><b>'+esc(tarotTopic)+'로 읽으면</b> · '+esc(tarotTopicLens(tarotTopic,p.card))+'</p></div>';
     }).join("");
     var majors=tarotPicked.filter(function(p){return p.card.major;}).length;
     var revs=tarotPicked.filter(function(p){return p.reversed;}).length;
@@ -3831,15 +3893,21 @@
     else if(revs>=2) summary="역방향이 많아. 일이 안 풀리는 게 아니라, 속도와 방향을 다듬으라는 신호야. 서두르지 말고 한 번 점검하면 흐름이 돌아와.";
     else if(revs===0) summary="세 장 모두 정방향이야. 흐름이 너 편에 서 있어. 망설이던 일이 있으면 지금 움직여도 좋아.";
     else summary="흐름은 대체로 네 편이야. 한 장의 역방향이 말하는 부분만 조심하면, 원하는 쪽으로 기울어갈 거야.";
+    var topicAdvice={전체:"질문 전체를 놓고 보면, 카드 세 장이 가리키는 방향을 오늘 행동 하나로 바꿔봐.",
+      연애:"연애로 보면, 상대 마음 캐기보다 내 마음을 정확히 전하는 게 먼저야.",
+      돈:"돈으로 보면, 들어오는 흐름과 새는 구멍을 나눠 적는 것부터 시작해봐.",
+      "일·학업":"일·학업으로 보면, 성과가 보이는 자리에서 실력을 숫자와 결과로 남겨봐.",
+      결정:"결정으로 보면, 마감 날짜를 정하고 그날까지만 고민해. 미루는 게 제일 비싼 선택이야."}[tarotTopic];
+    summary+=" "+topicAdvice;
     if(directMode) summary+=" 직설로 말하면, 답은 이미 네 안에 있어. 카드 핑계로 미루지 말고 오늘 하나는 정해.";
-    var html='<div class="r-head"><p class="who">월아의 타로 풀이</p>'
+    var html='<div class="r-head"><p class="who">월아의 '+esc(tarotTopic)+' 타로 풀이</p>'
       +'<p class="meta">'+(q?esc(q)+'<br />':"")+topicLine+'</p></div>'
       +'<section class="block"><h2>뽑은 카드</h2><div class="topics">'+topics+'</div></section>'
       +'<section class="block"><h2>종합 풀이</h2><div class="prose"><p>'+summary+'</p></div></section>';
     var box=$("tarot-result");
     box.innerHTML=resultCard(html);
     bindGateButtons(box);
-    box.scrollIntoView({behavior:"smooth",block:"start"});
+    if(scroll!==false) box.scrollIntoView({behavior:"smooth",block:"start"});
   }
   $("tarot-reshuffle").addEventListener("click",dealTarot);
 
@@ -4204,7 +4272,7 @@
   $("tojeong-form").addEventListener("submit",function(ev){
     ev.preventDefault();
     hideError("tojeong-error");
-    var person=getPerson("tojeong",{requireGender:true});
+    var person=getPerson("tojeong");
     if(person.error) return showError("tojeong-error",person.error);
     var lunar=person.calendar==="음력"
       ? {y:person.solar.y,m:parseInt(person.birth.split("-")[1],10),d:parseInt(person.birth.split("-")[2],10)}
@@ -4331,6 +4399,18 @@
       : dayChung
       ? "일지가 충(沖)이라 생활 리듬이 다를 수 있어요. 각자의 시간을 존중하면 오히려 오래갑니다."
       : "일지는 무난하게 어울려요. 큰 충돌 없이 일상을 쌓아가기 좋은 조합이에요.";
+    var spouseText="";
+    if(a.gender&&b.gender){
+      var aSpouseEl=spouseEl(a.saju,a.gender), bSpouseEl=spouseEl(b.saju,b.gender);
+      var aMatch=aSpouseEl===bEl, bMatch=bSpouseEl===aEl;
+      spouseText=(aMatch&&bMatch)
+        ?"두 사람 모두 상대 일간이 내 배우자 기운("+ELEMENTS[aSpouseEl].name+"·"+ELEMENTS[bSpouseEl].name+")과 닿아 있어, 서로에게 인연의 자리가 또렷하게 느껴지는 조합이에요."
+        :(aMatch||bMatch)
+        ?"한쪽은 상대가 배우자 기운과 닿아 강하게 끌리고, 다른 쪽은 천천히 정이 드는 조합이에요. 속도 차이를 인정하면 오래 가요."
+        :"배우자 기운이 상대 일간과 직접 닿지는 않아, 설렘보다 생활 호흡과 신뢰로 깊어지는 조합이에요. 반복해서 마주치는 시간이 인연을 만들어요.";
+    }else{
+      spouseText="두 사람 성별을 모두 골라주면 배우자 기운의 호흡까지 함께 풀어줄게요.";
+    }
     var compText=complement>0
       ? "서로에게 부족한 오행을 채워주는 부분이 "+complement+"곳 보여요. 함께 있을 때 균형이 잡히는 타입이에요."
       : "오행 구성이 비슷해 취향과 생활 방식이 잘 맞아요. 다만 부족한 부분도 같으니, 함께 의식해서 채워보세요.";
@@ -4346,6 +4426,7 @@
       +'<div class="topic"><h3>성격의 호흡</h3><p>'+relText+'</p></div>'
       +'<div class="topic"><h3>애정의 자리</h3><p>'+dayText+'</p></div>'
       +'<div class="topic"><h3>서로를 채우는 부분</h3><p>'+compText+'</p></div>'
+      +'<div class="topic"><h3>배우자 기운의 호흡</h3><p>'+spouseText+'</p></div>'
       +'<div class="topic"><h3>오래 가려면</h3><p>'
       +(score>=75?"지금의 편안함을 당연하게 여기지 않는 게 비결이에요. 고마움을 말로 전할수록 인연이 단단해져요."
         :"다름을 틀림으로 보지 않는 게 비결이에요. 싸움이 나면 이기려 하지 말고, 하루 쉬고 다시 말해보세요.")
@@ -5034,9 +5115,9 @@
       var contact=getReContact();
       rmSaveChoices("reunion",{since:situation,contact:contact});
       var reading=rmBuildReunion(person,situation,contact);
-      html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 재회운</p>'
-        +'<p class="meta">헤어진 지 '+esc(situation)+' · '+esc(contact)+'</p></div>'
-        +'<section class="block"><h2>재회운 풀이</h2>'
+      html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 재회운 · 헤어진 지 '+esc(situation)+'</p>'
+        +'<p class="meta">'+esc(contact)+' 상태로 본 재회 가능성 · '+esc(reading.grade)+'</p></div>'
+        +'<section class="block"><h2>재회운 풀이 · '+esc(situation)+' · '+esc(contact)+'</h2>'
         +'<p class="block-desc">헤어진 상대와 다시 닿을 가능성, 닿기 좋은 달, 연락하면 좋은 방식과 피해야 할 방식을 배우자궁·배우자성·월운 신호로 읽어요. 위에서 상황 두 가지를 골라주면 풀이에 반영해요.</p>'
         +'<div class="topics">'
         +'<div class="topic"><p class="nl-card-label">'+esc(person.name)+'의 재회 가능성</p>'
@@ -5067,10 +5148,10 @@
       var month=1+Math.floor(rand()*12);
       var score=clamp(50+stats.counts[sEl]*8+rand()*22,35,97);
       var grade2=score>=75?"결혼의 문이 가까이 열려 있어":score>=60?"좋은 인연이 자리 잡는 중":score>=45?"천천히 무르익는 결혼운":"내 삶을 다지는 게 먼저인 때";
-      html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 결혼운</p>'
-        +'<p class="meta">'+esc(situation)+' · 배우자 기운 '+ELEMENTS[sEl].name+'('+ELEMENTS[sEl].hanja+') · '+ELEMENTS[sEl].keyword+'</p></div>'
+      html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 결혼운 · '+esc(situation)+'</p>'
+        +'<p class="meta">'+esc(situation)+' 상태에서 본 결혼 흐름 · 배우자 기운 '+ELEMENTS[sEl].name+'('+ELEMENTS[sEl].hanja+') · '+ELEMENTS[sEl].keyword+'</p></div>'
         +scoreRing(score,"결혼운",grade2)
-        +'<section class="block"><h2>월아의 풀이</h2><div class="topics">'
+        +'<section class="block"><h2>결혼운 풀이 · '+esc(situation)+'</h2><div class="topics">'
         +'<div class="topic"><h3>결혼의 시기</h3><p>'+ELEMENTS[sEl].season+'의 기운이 강한 <strong>'+month+'월 무렵</strong>부터 결혼 이야기가 구체화되기 좋아요. '
         +(situation==="연애 중"?"지금 만나는 사람과의 대화에서 미래 이야기가 자연스럽게 나올 거예요."
           :situation==="썸 타는 중"?"썸이 진지해지는 속도가 빨라질 수 있어요. 마음을 숨기지 마세요."
@@ -5178,14 +5259,54 @@
     if(leaks.length===0)
       leaks.push("큰 구멍은 없어요. 다만 고정비(구독·통신·보험)가 조용히 새는 쪽이라 반년에 한 번 점검해요.");
 
-    var focusLine={
-      "모으기":"모으기가 고민이라면, 남는 돈을 모으려 하지 말고 월급날 자동이체로 먼저 떼어두는 선저축이 이 그릇에 맞아요.",
-      "새는 돈":"새는 돈이 고민이라면, 한 달만 지출을 적어보세요. 구멍은 대개 세 군데 이내로 좁혀져요.",
-      "수입 늘리기":"수입 늘리기가 고민이라면, 새 일 벌이기 전에 지금 재능을 돈으로 바꾸는 길(식상)부터 넓혀보세요.",
-      "투자":"투자가 고민이라면, 그릇이 차기 전에는 잃어도 생활이 흔들리지 않는 금액만으로 시작해요. 사주는 방향 참고일 뿐, 투자 판단은 본인 몫이에요."
-    }[focus];
+    var focusGuide={
+      "모으기":{
+        title:"모으기 맞춤 · 먼저 떼어두는 그릇 만들기",
+        headline:"남는 돈을 모으는 방식은 이 그릇과 안 맞아요. 들어온 날 먼저 떼어두는 장치가 핵심이에요.",
+        diagnosis:(jeongjae>=1?"정재가 있어 고정 수입을 일정하게 묶어두면 그릇이 꾸준히 차요.":"정재가 약해 수입이 들쭉날쭉할 수 있으니, 금액보다 날짜를 고정하는 자동이체가 더 중요해요.")
+          +(rob>=1?" 겁재가 있어 사람·모임 지출로 모은 돈이 새기 쉬우니, 저축 계좌는 생활비와 분리해두세요.":""),
+        actions:["월급·수입이 들어온 날 자동이체로 먼저 떼어두기 — 남으면 모으는 순서를 뒤집기",
+          "목표 금액과 기간을 정하고, 저축 계좌는 생활비 계좌와 분리하기",
+          "큰 지출은 하루 재워두고, 모으는 목표를 깰 만큼 필요한지 확인하기"],
+        caution:"모으는 속도를 남과 비교하면 조급해져요. 이 그릇은 한 방보다 자동 장치가 이겨요."
+      },
+      "새는 돈":{
+        title:"새는 돈 맞춤 · 구멍부터 막는 그릇 점검",
+        headline:"버는 양보다 새는 구멍을 먼저 막아야 그릇이 차요. 한 달만 적어보면 구멍은 대개 세 군데 이내로 좁혀져요.",
+        diagnosis:(leaks.length?leaks[0]:"큰 구멍은 약한 편이라 고정비부터 점검하면 돼요.")
+          +" 그래서 지금은 수입을 늘리기 전에 지출 기록으로 구멍 위치를 확인하는 게 먼저예요.",
+        actions:["한 달만 모든 지출을 적어 구멍이 어디인지 눈으로 확인하기",
+          "구독·통신·보험 같은 고정비를 한 번에 점검해 안 쓰는 것 끊기",
+          (rob>=1?"동업·보증·빌려주는 돈은 원칙적으로 하지 않기":"충동구매는 장바구니에 넣고 하루 묵힌 뒤 다시 보기")],
+        caution:"새는 돈을 막는 건 아끼는 게 아니라, 모을 돈을 먼저 확보하는 일이에요."
+      },
+      "수입 늘리기":{
+        title:"수입 늘리기 맞춤 · 돈 들어오는 길 넓히기",
+        headline:"새 일을 벌이기 전에, 지금 가진 재능과 자리를 돈으로 바꾸는 길부터 넓히는 게 이 그릇에 맞아요.",
+        diagnosis:(output>=1&&wealth>=1?"식상생재 구조라 말·글·기술·콘텐츠처럼 내놓는 재능이 수입으로 바뀌기 쉬워요."
+          :officer>=2?"관성이 강해 직책·자격·조직 안 위치를 올릴 때 수입이 함께 커져요."
+          :resource>=2?"인성이 강해 공부·자격·문서가 수입의 발판이 돼요. 자격과 계약 조건부터 챙기세요."
+          :"수입원이 흩어지기 쉬운 구조라, 가장 잘하는 일 하나에 집중할 때 그릇이 차요."),
+        actions:[(output>=1?"지금 재능을 내놓는 채널 하나를 정해 꾸준히 쌓기 — 포트폴리오·콘텐츠·제안 중 하나":"몸값 협상을 미루지 말고, 성과 숫자를 정리해 제안할 자리 만들기"),
+          "부업·성과급처럼 크게 움직이는 돈은 들어온 날 바로 나눠 묶어두기",
+          "수입이 늘어난 만큼 고정비를 같이 늘리지 않기"],
+        caution:"수입을 늘리는 속도와 지출이 늘어나는 속도가 같으면 그릇은 안 차요. 늘어난 몫 일부는 바로 분리해두세요."
+      },
+      "투자":{
+        title:"투자 맞춤 · 그릇 크기 안에서 굴리기",
+        headline:"그릇이 차기 전에는 잃어도 생활이 흔들리지 않는 금액만으로 시작해요. 사주는 방향 참고일 뿐, 투자 판단은 본인 몫이에요.",
+        diagnosis:(pyeonjae>jeongjae?"편재가 강해 크게 움직이는 돈에 감각이 있지만, 한 번에 몰면 새어 나가기 쉬워요."
+          :jeongjae>=1?"정재가 있어 한 방보다 꾸준히 쌓이는 방식이 이 그릇과 맞아요. 변동 큰 선택은 비중을 작게 두세요."
+          :"재성이 약한 편이라 투자보다 실력·신용·고정 수입을 먼저 단단히 하는 게 순서예요.")
+          +(meta.strength==="신약"?" 신약 사주라 무리한 확장은 체력과 마음부터 지치게 해요.":""),
+        actions:["생활비·비상금과 투자금을 완전히 분리하고, 잃어도 되는 한도를 먼저 정하기",
+          "한 번에 몰지 말고 나눠서 들어가고, 들어온 수익 일부는 바로 묶어두기",
+          "검증 안 된 정보·권유는 하루 재워두고 출처와 조건을 다시 확인하기"],
+        caution:"올해 흐름이 좋다고 투자 결과가 보장되는 건 아니에요. 큰 결정은 사주보다 현실 조건으로 마지막 확인을 해요."
+      }
+    }[focus]||null;
 
-    var keepWays=[focusLine];
+    var keepWays=[];
     if(jeongjae>=1) keepWays.push("고정 수입의 일정 비율을 자동이체로 묶어두기 — 정재 그릇은 장치가 있을 때 차요");
     if(pyeonjae>=1) keepWays.push("크게 들어온 돈은 그날 바로 생활비·저축·여유로 나눠두기");
     if(rob>=1) keepWays.push("보증·동업·빌려주는 돈은 원칙적으로 하지 않기");
@@ -5195,6 +5316,7 @@
     keepWays.push("큰 지출은 하루 재워두고 결정하기 — 충동이 가라앉으면 절반은 안 사게 돼요");
 
     return {
+      focus:focus,focusGuide:focusGuide,
       score:score,grade:grade,wealthEl:wealthEl,
       incomeWays:incomeWays.slice(0,3),
       leaks:leaks.slice(0,3),
@@ -5222,10 +5344,11 @@
     rmSaveChoices("money",{focus:focus});
     var reading=rmBuildMoney(person,focus);
     var fillY=Math.round(62-(48*reading.score)/100);
-    var html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 돈 그릇</p>'
-      +'<p class="meta">요즘 돈 고민 · '+esc(focus)+'</p></div>'
-      +'<section class="block"><h2>돈 그릇 풀이</h2>'
-      +'<p class="block-desc">재물 그릇의 크기 등급, 돈이 들어오는 방식, 새는 구멍, 지키는 법을 오행과 십성으로 읽어요. 위에서 요즘 돈 고민을 골라주면 지키는 법에 반영해요.</p>'
+    var guide=reading.focusGuide;
+    var html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 돈 그릇 · '+esc(focus)+'</p>'
+      +'<p class="meta">'+esc(guide.title)+'</p></div>'
+      +'<section class="block"><h2>'+esc(focus)+' 맞춤 돈 그릇 풀이</h2>'
+      +'<p class="block-desc">고른 고민 「'+esc(focus)+'」에 맞춰 제목과 맞춤 조언을 바꿨어요. 그릇 크기 등급은 명식으로 읽고, 아래 맞춤 조언은 고민마다 다르게 나와요.</p>'
       +'<div class="topics">'
       +'<div class="topic"><div class="mb-top">'
       +'<div class="mb-bowl" aria-hidden="true">'
@@ -5246,6 +5369,12 @@
       +rmScoreBar(reading.score,"그릇 크기")
       +'<h3 class="nl-subhead">올해 돈 흐름</h3>'
       +'<p class="mb-seun">'+esc(reading.seunLine)+'</p></div>'
+      +'<div class="topic"><h3>'+esc(guide.title)+'</h3>'
+      +'<p class="rm-line"><b>'+esc(guide.headline)+'</b></p>'
+      +'<p class="rm-line">'+esc(guide.diagnosis)+'</p>'
+      +'<h3 class="nl-subhead">지금 할 수 있는 세 가지</h3>'
+      +rmCheckList(guide.actions,"✓","nl-check")
+      +'<p class="rm-foot">'+esc(guide.caution)+'</p></div>'
       +'<div class="topic"><h3>돈이 들어오는 방식</h3>'
       +reading.incomeWays.map(function(way){
           return '<p class="rm-line">'+esc(way)+'</p>';
@@ -5816,7 +5945,14 @@
     }
     return CC_SITUATIONS[0];
   }
-  function ccCareerMonths(saju,meta,seunYear){
+  function ccCareerMonths(saju,meta,seunYear,situation){
+    situation=situation||"move";
+    var situationAdj={
+      move:{"정관":4,"정인":3,"편재":2},
+      quit:{"정인":6,"정재":5,"식신":2,"겁재":-6,"상관":-2},
+      seeking:{"정관":6,"정인":5,"식신":4,"비견":-3,"겁재":-4},
+      independent:{"편재":7,"상관":6,"식신":5,"정재":3,"정관":-4,"겁재":-5}
+    }[situation]||{};
     var officerInChart=nlCountTenGod(saju,["정관","편관"]);
     var yeokma=rmYeokmaBranch(saju.day.branch);
     var kstMonth=new Date(new Date().getTime()+9*3600000).getUTCMonth()+1;
@@ -5848,6 +5984,11 @@
       var score=50,reasons=[];
       score+=godScore[god][0];
       reasons.push(godScore[god][1]);
+      if(situationAdj[god]){
+        score+=situationAdj[god];
+        reasons.push(ccSituation(situation).label+" 상황이라 "+god+" 달 가중치가 "
+          +(situationAdj[god]>0?"올라간":"내려간")+" 달");
+      }
       if(god==="정관"&&officerInChart===0){
         score+=3;
         reasons.push("명식에 관성이 없어, 정관이 오는 달의 자리 운이 더 크게 느껴져요");
@@ -5878,8 +6019,10 @@
         reasons.push("역마 기운이 닿아 이동·환경 변화가 자연스러운 달");
       }
       if(monthRel==="충"){
-        score+=5;
-        reasons.push("월지가 직장궁(월주)과 충해 자리 변화 신호가 강한 달 — 준비된 이동엔 좋지만 충동 퇴사는 조심해요");
+        score+=situation==="quit"?-5:situation==="independent"?7:5;
+        reasons.push(situation==="quit"
+          ?"월지가 직장궁(월주)과 충해 흔들림이 큰 달 — 퇴사 결정은 준비가 끝난 뒤로 미루는 게 좋아요"
+          :"월지가 직장궁(월주)과 충해 자리 변화 신호가 강한 달 — 준비된 이동엔 좋지만 충동 퇴사는 조심해요");
       }else if(monthRel==="육합"){
         score+=4;
         reasons.push("월지가 직장궁(월주)과 육합해 좋은 조직과 인연이 닿기 쉬운 달");
@@ -5901,11 +6044,23 @@
     }
     return months;
   }
-  function ccCareerTier(score){
-    if(score>=75) return "옮기기 좋은 달";
+  function ccCareerTier(score,situation){
+    if(score>=75) return {move:"옮기기 좋은 달",quit:"정리·전환하기 좋은 달",
+      seeking:"지원·면접 몰아넣기 좋은 달",independent:"시작·고객 붙이기 좋은 달"}[situation]||"옮기기 좋은 달";
     if(score>=62) return "기회 열림";
     if(score>=50) return "준비하며 보기";
     return "지키는 달";
+  }
+  function ccCareerDo(situation,god){
+    var prefix={move:"재직 중 이직 준비로 ",quit:"퇴사 전 준비로 ",
+      seeking:"구직 활동으로 ",independent:"창업·전환 준비로 "}[situation]||"";
+    var action={
+      move:CC_CAREER_DO[god],
+      quit:"비상금·다음 수입·인수인계 범위를 먼저 확정하기 — "+CC_CAREER_DO[god],
+      seeking:"지원 마감과 면접 일정을 이 달에 몰아넣기 — "+CC_CAREER_DO[god],
+      independent:"첫 고객·수입원과 초기 비용을 이 달에 확정하기 — "+CC_CAREER_DO[god]
+    }[situation]||CC_CAREER_DO[god];
+    return prefix+action;
   }
   var CC_CAREER_DO={
     "정관":"지원·면접·연봉 협상을 이 달에 몰아넣기 — 공식 제안이 붙기 좋아요",
@@ -6147,7 +6302,7 @@
     if(person.error) return showError("career-error",person.error);
     person=rmPerson(person);
     var meta=rmMeta(person);
-    var months=ccCareerMonths(person.saju,meta,currentSajuYear());
+    var months=ccCareerMonths(person.saju,meta,currentSajuYear(),ccCareer.situation);
     var top=months.slice()
       .sort(function(a,b){ return b.score-a.score||a.order-b.order; })
       .slice(0,3);
@@ -6164,7 +6319,7 @@
       var isAvoid=avoidOrders[m.order]&&!rank;
       return '<div class="wf-cell'+(rank?" top":isAvoid?" avoid":"")
         +'" role="listitem" aria-label="'
-        +esc(m.label+" "+m.pillarName+"월 이직 적합도 "+m.score+"점 "+ccCareerTier(m.score)
+        +esc(m.label+" "+m.pillarName+"월 이직 적합도 "+m.score+"점 "+ccCareerTier(m.score,ccCareer.situation)
           +(rank?", 상위 "+rank+"위":"")+(isAvoid?", 피하면 좋은 달":""))+'">'
         +(rank?'<span class="wf-rank">★ '+rank+'위</span>'
           :isAvoid?'<span class="wf-rank avoid">피하기</span>':"")
@@ -6173,14 +6328,14 @@
         +'<p class="wf-score'+(m.score>=62?" hot":"")+'">'+m.score+'</p>'
         +'<div class="bar-track" aria-hidden="true"><div class="bar-fill" data-w="'+m.score
         +'"'+(m.score>=62?"":' style="opacity:.45"')+'></div></div>'
-        +'<p class="wf-tier">'+ccCareerTier(m.score)+'</p></div>';
+        +'<p class="wf-tier">'+ccCareerTier(m.score,ccCareer.situation)+'</p></div>';
     }).join("");
     var topItems=top.map(function(m,i){
       return '<li><p class="wf-top-head"><span class="wf-no">'+(i+1)+'위</span>'
         +'<span class="wf-when">'+esc(m.label)+' · '+esc(m.pillarName)+'월</span>'
         +'<span class="wf-pts">'+m.score+'점</span></p>'
         +'<p class="wf-reasons">'+esc(m.reasons.join(" · "))+'</p>'
-        +'<p class="wf-do"><b>이 달에 하면 좋은 것</b> · '+esc(CC_CAREER_DO[m.god])+'</p></li>';
+        +'<p class="wf-do"><b>'+esc(situation.label)+' · 이 달에 하면 좋은 것</b> · '+esc(ccCareerDo(ccCareer.situation,m.god))+'</p></li>';
     }).join("");
     var avoidItems=avoid.map(function(m){
       return '<li><strong>'+esc(m.label)+' '+esc(m.pillarName)+'월 ('+m.score+'점)</strong> — '
@@ -6197,16 +6352,16 @@
         +(done?" checked":"")+' aria-label="'+esc(item.label)+'" />'
         +'<span'+(done?' class="done"':"")+'>'+esc(item.label)+'</span></label></li>';
     }).join("");
-    var html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 이직·퇴사 시기</p>'
-      +'<p class="meta">'+esc(situation.label)+' · 앞으로 12개월</p></div>'
-      +'<section class="block"><h2>이직·퇴사 시기</h2>'
+    var html='<div class="r-head"><p class="who">'+esc(person.name)+'님의 이직·퇴사 시기 · '+esc(situation.label)+'</p>'
+      +'<p class="meta">'+esc(situation.label)+' 상황으로 점수를 다시 매긴 앞으로 12개월</p></div>'
+      +'<section class="block"><h2>'+esc(situation.label)+' 맞춤 시기</h2>'
       +'<p class="block-desc">앞으로 12개월, 자리를 옮기기 좋은 달을 월운의 관성·인성·재성·역마 신호로 점수화했어요. 월주는 절기 기준이라 양력으로는 그 달 무렵으로 봐요. 상황과 체크 상태는 이 기기에만 저장돼요.</p>'
       +'<div class="topics">'
       +'<div class="topic"><p class="rm-line">'+esc(situation.line)+'</p>'
       +'<div class="wf-grid" role="list" aria-label="앞으로 12개월 이직 적합도 점수" style="margin-top:14px">'
       +cells+'</div>'
       +'<p class="wf-note">점수는 월간·월지의 십성(정관이 가장 강해요), 용신, 역마, 직장궁·일지와의 합충으로 매겼어요. 좋은 달이라고 무조건 옮기라는 뜻은 아니니, 제안 조건과 함께 봐요.</p></div>'
-      +'<div class="topic"><h3>'+esc(person.name)+'의 옮기기 좋은 달 상위 3개</h3>'
+      +'<div class="topic"><h3>'+esc(person.name)+'의 '+esc(situation.label)+' 좋은 달 상위 3개</h3>'
       +'<ol class="wf-top-list">'+topItems+'</ol>'
       +'<div class="rm-avoid"><b>피하면 좋은 달</b>'
       +'<ul class="cc-avoid-list">'+avoidItems+'</ul></div></div>'
@@ -6329,6 +6484,23 @@
     {keys:["시험","학교","지각"],tag:"bad",title:"시험·지각 꿈",body:"시험에 늦거나 준비가 안 된 꿈은 평가받는 상황의 불안이 비친 거예요. 실제 실력과는 별개로, 마음이 긴장해 있다는 신호예요.",advice:"오늘은 할 일 목록을 적어 하나씩 지워보세요. 불안이 줄어요."},
     {keys:["고양이","개","강아지"],tag:"mid",title:"동물 꿈",body:"개는 충성과 친구, 고양이는 독립심과 직감을 상징해요. 동물이 다정하게 다가오면 좋은 인연이, 공격하면 관계의 긴장이 비친 거예요.",advice:"오늘은 가까운 사람과의 대화를 소중히 해보세요."}
   ];
+  var DREAM_MOODS={
+    "기뻤어요":{line:"기쁘게 꾼 꿈은 좋은 흐름을 받아들이는 마음이 열려 있다는 신호예요. 상징이 길몽이면 기회가 가까이 있고, 조심할 꿈이어도 회복이 빠르다는 뜻으로 봐요.",
+      advice:"오늘은 기분 좋은 흐름을 행동으로 이어가봐요. 미뤄둔 연락이나 시작 하나를 꺼내기 좋아요."},
+    "무서웠어요":{line:"무섭게 꾼 꿈은 상징보다 불안이 먼저예요. 실제로 나쁜 일이 온다는 뜻보다, 마음이 긴장해 있으니 속도를 줄이라는 신호로 봐요.",
+      advice:"오늘 중요한 결정은 한 번 더 확인하고, 무리한 일정은 줄여봐요. 몸을 따뜻하게 하고 일찍 쉬는 게 좋아요."},
+    "슬펐어요":{line:"슬프게 꾼 꿈은 놓아줘야 할 마음이나 그리움이 비친 거예요. 상징이 길몽이어도, 먼저 마음을 정리하면 좋은 흐름이 더 잘 들어와요.",
+      advice:"오늘은 그리운 사람이나 지나간 일에 짧게 마음을 정리해봐요. 울고 싶으면 참지 않아도 돼요."},
+    "이상했어요":{line:"이상하게 꾼 꿈은 익숙한 일상에 새 변수가 들어온다는 신호예요. 상징의 뜻과 함께, 요즘 바뀐 환경이나 사람을 떠올려보면 단서가 보여요.",
+      advice:"오늘은 평소와 다른 제안이나 만남을 가볍게 열어둬봐요. 다만 큰 결정은 하루 재워두고 해요."},
+    "평온했어요":{line:"평온하게 꾼 꿈은 마음의 바탕이 안정돼 있다는 신호예요. 상징이 조심할 꿈이어도 크게 흔들리지 않고 지나갈 가능성이 높아요.",
+      advice:"오늘은 지금 리듬을 지키는 게 좋아요. 정리와 마무리에 쓰면 운이 단단해져요."}
+  };
+  var getDreamMood=initChips("dream-moods",Object.keys(DREAM_MOODS),function(){
+    if($("dream-text").value.trim() && $("dream-result").innerHTML){
+      $("dream-form").dispatchEvent(new Event("submit",{cancelable:true}));
+    }
+  });
   (function(){
     var box=$("dream-chips");
     box.innerHTML=DREAMS.map(function(d){
@@ -6347,6 +6519,9 @@
     hideError("dream-error");
     var text=$("dream-text").value.trim();
     if(!text) return showError("dream-error","어떤 꿈을 꿨는지 적어주세요.");
+    var mood=getDreamMood();
+    var moodGuide=DREAM_MOODS[mood];
+    var moodSection='<section class="block"><h2>'+esc(mood)+' 감정에 맞춘 풀이</h2><div class="prose"><p>'+moodGuide.line+'</p></div></section>';
     var found=null;
     for(var i=0;i<DREAMS.length;i++){
       for(var j=0;j<DREAMS[i].keys.length;j++){
@@ -6357,10 +6532,11 @@
     var html;
     if(found){
       var tagText=found.tag==="good"?"길몽":found.tag==="bad"?"조심할 꿈":"마음을 비추는 꿈";
-      html='<div class="r-head"><p class="who">'+found.title+'</p>'
-        +'<p class="meta"><span class="dream-tag '+found.tag+'">'+tagText+'</span></p></div>'
+      html='<div class="r-head"><p class="who">'+found.title+' · '+esc(mood)+'</p>'
+        +'<p class="meta"><span class="dream-tag '+found.tag+'">'+tagText+'</span> · 꿈에서 '+esc(mood)+'<br />“'+esc(text.length>60?text.slice(0,60)+"…":text)+'”</p></div>'
         +'<section class="block"><h2>월아의 해몽</h2><div class="prose"><p>'+found.body+'</p></div></section>'
-        +'<section class="block"><h2>오늘의 조언</h2><div class="prose"><p>'+found.advice+'</p></div></section>';
+        +moodSection
+        +'<section class="block"><h2>오늘의 조언 · '+esc(mood)+'</h2><div class="prose"><p>'+moodGuide.advice+' '+found.advice+'</p></div></section>';
     }else{
       var rand=rng(hashStr(text+"|dream"));
       var lines=[
@@ -6368,10 +6544,12 @@
         "이 꿈은 요즘 마음에 머무는 생각이 밤에 모습을 바꾼 거예요. 꿈속에서 가장 선명했던 장면을 떠올려보면, 현실에서 신경 쓰는 일이 무엇인지 보여요.",
         "특별한 흉몽의 기운은 느껴지지 않아요. 꿈은 마음의 날씨 같은 거라, 오늘 하루를 가볍게 시작하면 금방 맑아져요."
       ];
-      html='<div class="r-head"><p class="who">월아의 해몽</p>'
-        +'<p class="meta"><span class="dream-tag mid">마음을 비추는 꿈</span></p></div>'
+      html='<div class="r-head"><p class="who">월아의 해몽 · '+esc(mood)+'</p>'
+        +'<p class="meta"><span class="dream-tag mid">마음을 비추는 꿈</span> · 꿈에서 '+esc(mood)+'<br />“'+esc(text.length>60?text.slice(0,60)+"…":text)+'”</p></div>'
         +'<section class="block"><h2>꿈 풀이</h2><div class="prose"><p>'+pick(rand,lines)+'</p>'
-        +'<p>꿈에 뱀, 돼지, 물, 불 같은 상징이 있었다면 그 단어를 넣어 다시 물어봐. 더 자세히 풀어줄게.</p></div></section>';
+        +'<p>꿈에 뱀, 돼지, 물, 불 같은 상징이 있었다면 그 단어를 넣어 다시 물어봐. 더 자세히 풀어줄게.</p></div></section>'
+        +moodSection
+        +'<section class="block"><h2>오늘의 조언 · '+esc(mood)+'</h2><div class="prose"><p>'+moodGuide.advice+'</p></div></section>';
     }
     var box=$("dream-result");
     box.innerHTML=resultCard(html);
@@ -6406,7 +6584,47 @@
       drop:"완벽한 선택이 있을 거라는 환상",
       line:"고민만으로는 운이 안 움직여. 작은 결정 하나가 흐름을 바꿔."}
   };
-  var getWorryCat=initChips("worry-cats",Object.keys(WORRY_DEFS));
+  var WORRY_PLACEHOLDER={
+    "연애":"예: 그 사람에게 먼저 연락해도 될까요?",
+    "돈":"예: 월급은 있는데 돈이 모이지 않아요",
+    "직장·진로":"예: 이직을 해야 할지, 지금 직장에 남아야 할지 모르겠어요",
+    "가족":"예: 부모님과 자꾸 부딪혀서 마음이 무거워요",
+    "건강·마음":"예: 요즘 너무 지치고 잠도 잘 못 자요",
+    "결정":"예: 두 선택지 사이에서 결정을 못 하겠어요"
+  };
+  var getWorryCat=initChips("worry-cats",Object.keys(WORRY_DEFS),function(v){
+    $("worry-text").placeholder=WORRY_PLACEHOLDER[v]||WORRY_PLACEHOLDER["직장·진로"];
+    if($("worry-text").value.trim() && $("worry-result").innerHTML){
+      $("worry-form").dispatchEvent(new Event("submit",{cancelable:true}));
+    }
+  });
+  function worryDetail(cat,text){
+    var rules=[
+      {keys:["이직","퇴사","옮기"],line:"적어준 고민의 핵심은 자리를 옮길지 말지예요. 지금 자리가 힘든 건지, 방향 자체가 안 맞는 건지부터 나누면 답이 또렷해져요.",
+       act:"힘든 이유를 사람·업무·보상·성장으로 나눠 적고, 옮길 조건 세 가지를 정해보기"},
+      {keys:["연봉","월급","돈","저축","빚","투자"],line:"적어준 고민은 숫자 문제와 불안이 섞여 있어요. 실제 숫자를 한 번 적어보면 막연한 걱정이 절반으로 줄어요.",
+       act:"이번 달 고정 지출과 목표 금액을 숫자로 적어보기"},
+      {keys:["연락","답장","먼저"],line:"적어준 고민의 핵심은 연락의 타이밍과 무게예요. 답을 재촉하지 않는 짧은 한 줄이 가장 안전해요.",
+       act:"보낼 말을 한 문장으로 줄이고, 답이 없어도 괜찮다는 마음으로 한 번만 보내기"},
+      {keys:["부모","엄마","아빠","가족","형제","자매"],line:"적어준 고민은 가족이라 더 어려운 거예요. 이기려 하기보다 전하고 싶은 말의 핵심만 남기는 게 좋아요.",
+       act:"서운함 뒤의 진짜 바람을 한 문장으로 정리해 감정이 가라앉은 시간에 전하기"},
+      {keys:["잠","피곤","지쳐","우울","불안","아프"],line:"적어준 고민은 마음과 몸의 회복이 먼저라는 신호예요. 지금 상태로 큰 결정을 내리면 판단이 흐려져요.",
+       act:"수면 시간을 먼저 고정하고, 오늘은 햇빛 아래 10분만 걷기"},
+      {keys:["시험","공부","자격","합격"],line:"적어준 고민은 준비의 양보다 방향이 관건이에요. 아는 것을 확실히 다지는 쪽이 결과를 만들어요.",
+       act:"시험·마감 날짜를 달력에 적고, 오늘 할 분량을 작게 나눠 시작하기"},
+      {keys:["결혼","연애","좋아하","썸","헤어"],line:"적어준 고민은 상대 마음보다 내 마음의 이름을 먼저 아는 게 중요해요. 바라는 것을 한 문장으로 적어보면 길이 보여요.",
+       act:"상대에게 바라는 것을 한 문장으로 적어보기"},
+      {keys:["선택","결정","할까","말까"],line:"적어준 고민은 정보 부족이 아니라 어느 쪽을 골라도 잃는 게 있어서 생겨요. 책임질 수 있는 쪽이 답이에요.",
+       act:"각 선택의 1년 뒤 모습을 적고, 결정 마감 날짜를 정하기"}
+    ];
+    for(var i=0;i<rules.length;i++){
+      for(var j=0;j<rules[i].keys.length;j++){
+        if(text.indexOf(rules[i].keys[j])>=0) return rules[i];
+      }
+    }
+    return {line:"적어준 「"+text.slice(0,40)+(text.length>40?"…":"")+"」 고민은 "+cat+" 흐름으로 읽었어요. 분야를 바꾸면 예시와 풀이 방향도 함께 바뀌어요.",
+      act:null};
+  }
   $("worry-form").addEventListener("submit",function(ev){
     ev.preventDefault();
     hideError("worry-error");
@@ -6414,6 +6632,8 @@
     if(!text) return showError("worry-error","고민을 적어주세요.");
     var cat=getWorryCat();
     var def=WORRY_DEFS[cat];
+    var detail=worryDetail(cat,text);
+    var acts=detail.act?[detail.act].concat(def.acts.slice(0,2)):def.acts;
     if(ymdPartial("worry-birth")) return showError("worry-error","생년월일을 넣으려면 년·월·일을 모두 골라 주세요.");
     var birth=$("worry-birth").value;
     var sajuLine="";
@@ -6427,11 +6647,11 @@
     var directLine=directMode
       ? '<p><strong>직설로 말할게.</strong> 고민의 절반은 미루는 시간에서 커져. 오늘 아래 세 가지 중 하나만 바로 해. 그게 답이야.</p>'
       : "";
-    var html='<div class="r-head"><p class="who">월아의 답</p>'
-      +'<p class="meta">'+cat+' 고민 · '+esc(text.length>40?text.slice(0,40)+"…":text)+'</p></div>'
-      +'<section class="block"><h2>상황 읽기</h2><div class="prose"><p>'+def.read+'</p>'+sajuLine+directLine+'</div></section>'
-      +'<section class="block"><h2>지금 할 수 있는 세 가지</h2><div class="topic"><ul>'
-      +def.acts.map(function(a){return "<li>"+a+"</li>";}).join("")
+    var html='<div class="r-head"><p class="who">'+cat+' 고민에 대한 월아의 답</p>'
+      +'<p class="meta">'+cat+' 분야 · '+esc(text.length>40?text.slice(0,40)+"…":text)+'</p></div>'
+      +'<section class="block"><h2>'+cat+' 상황 읽기</h2><div class="prose"><p>'+def.read+'</p><p>'+esc(detail.line)+'</p>'+sajuLine+directLine+'</div></section>'
+      +'<section class="block"><h2>'+cat+' 고민 · 지금 할 수 있는 세 가지</h2><div class="topic"><ul>'
+      +acts.map(function(a){return "<li>"+a+"</li>";}).join("")
       +'</ul></div></section>'
       +'<section class="block"><h2>내려놓을 것</h2><div class="prose"><p>'+def.drop+' — 이걸 내려놓으면 마음에 공간이 생기고, 운이 들어올 자리가 만들어져요.</p></div></section>'
       +'<section class="block"><div class="year-card"><p class="y-label">월아의 한마디</p>'
@@ -6516,7 +6736,9 @@
         :an.flow===0?"소리의 오행이 무난하게 어울리는 이름이에요. 안정감이 있어요."
         :"소리 사이에 다듬는 기운이 섞여 있어, 강단 있는 인상을 주는 이름이에요.";
       html='<div class="r-head"><p class="who">'+esc(name)+' 이름 풀이</p>'
-        +'<p class="meta">소리 오행 '+elLine+' · 총 획수 '+an.total+'획</p></div>'
+        +'<p class="meta">이름 풀이 조건 · 이름 「'+esc(name)+'」 · '
+        +(birth?"생년월일 반영 · 약한 기운 "+ELEMENTS[lackEl].name+"("+ELEMENTS[lackEl].hanja+")":"생년월일 미입력 · 소리 오행과 획수만으로 풀이")
+        +'<br />소리 오행 '+elLine+' · 총 획수 '+an.total+'획</p></div>'
         +scoreRing(score,"이름 점수",score>=85?"복을 부르는 이름":score>=70?"기운이 좋은 이름":"무난하고 단정한 이름")
         +'<section class="block"><h2>월아의 이름 풀이</h2><div class="topics">'
         +'<div class="topic"><h3>소리의 흐름</h3><p>'+flowText+'</p></div>'
@@ -6529,7 +6751,7 @@
         +'</div></section>';
     }else{
       var family=$("nm-family").value.trim();
-      if(!family||!decompose(family[0])) return showError("naming-error","성씨를 한글 한 글자로 입력해 주세요.");
+      if(!family||family.length!==1||!decompose(family[0])) return showError("naming-error","성씨를 한글 한 글자로 입력해 주세요.");
       var targetEl=lackEl!==null?lackEl:Math.floor(rng(hashStr(family+"|make"))()*5);
       var pool=NAME_POOL[targetEl].slice();
       var rand2=rng(hashStr(family+"|names|"+targetEl));
@@ -6537,13 +6759,23 @@
       var cards=pool.slice(0,4).map(function(n){
         var full=family[0]+n;
         var an2=analyzeName(full);
-        return '<div class="topic"><h3>'+esc(full)+'</h3><p>'+ELEMENTS[targetEl].name+'의 기운을 담은 이름이에요. '
-          +ELEMENTS[targetEl].keyword+' 쪽을 북돋아 주고, 총 획수는 '+an2.total+'획이에요.</p></div>';
+        var elLine2=an2.syllables.map(function(c,i){
+          return c+"("+ELEMENTS[an2.els[i]].name+")";
+        }).join(" → ");
+        var flow2=an2.flow>0?"소리가 서로를 살리는 흐름":an2.flow===0?"소리가 무난하게 어울리는 흐름":"소리 사이에 다듬는 기운이 섞인 흐름";
+        return '<div class="topic"><h3>'+esc(full)+'</h3><p>'+ELEMENTS[targetEl].name+'('+ELEMENTS[targetEl].hanja+')의 기운을 담은 이름이에요. '
+          +ELEMENTS[targetEl].keyword+' 쪽을 북돋아 줘요.</p>'
+          +'<p class="rm-line">소리 오행 '+elLine2+' · 총 획수 '+an2.total+'획 · '+flow2+'이에요.</p></div>';
       }).join("");
-      html='<div class="r-head"><p class="who">'+esc(family[0])+'씨 작명 추천</p>'
-        +'<p class="meta">'+(sajuNote||"부족한 기운을 채우는 방향으로 골랐어요.")+'</p></div>'
-        +'<section class="block"><h2>추천 이름</h2><div class="topics">'+cards+'</div></section>'
-        +'<section class="block"><h2>월아의 조언</h2><div class="prose"><p>이름은 매일 불리는 주문 같은 거예요. 소리 내어 불러봤을 때 마음이 편안한 이름이 가장 좋은 이름이에요.</p></div></section>';
+      html='<div class="r-head"><p class="who">'+esc(family[0])+'씨 작명 추천 · '+ELEMENTS[targetEl].name+' 기운</p>'
+        +'<p class="meta">작명 조건 · 성씨 「'+esc(family[0])+'」 · '
+        +(birth?"생년월일 반영 · 사주에서 약한 "+ELEMENTS[targetEl].name+"("+ELEMENTS[targetEl].hanja+") 기운을 채우는 방향"
+          :"생년월일 미입력 · 성씨 소리 흐름으로 "+ELEMENTS[targetEl].name+"("+ELEMENTS[targetEl].hanja+") 기운을 골랐어요")
+        +'</p></div>'
+        +'<section class="block"><h2>추천 이름 · '+ELEMENTS[targetEl].name+' 기운</h2><div class="topics">'+cards+'</div></section>'
+        +'<section class="block"><h2>월아의 조언</h2><div class="prose"><p>'
+        +(birth?sajuNote+" ":"생년월일을 넣어주면 사주에서 약한 기운을 채우는 이름으로 다시 골라줄게요. ")
+        +'이름은 매일 불리는 주문 같은 거예요. 소리 내어 불러봤을 때 마음이 편안한 이름이 가장 좋은 이름이에요.</p></div></section>';
     }
     var box=$("naming-result");
     box.innerHTML=resultCard(html);
@@ -6630,9 +6862,9 @@
     ];
     var blunt=[
       ["성향","솔직히 말할게. "+dm.h+ELEMENTS[dm.el].name+" 일간인 너는 "+DAY_TITLES[saju.day.stem]+" 타입이야. 강점은 분명한데, "+ELEMENTS[r.maxEl].name+" 기운이 세서 한쪽으로 치우치기 쉬워. 부족한 "+ELEMENTS[meta.yongsin].name+" 기운을 의식해서 챙겨. 그게 네 균형이야."],
-      ["재물","돈 얘기 직설로 할게. "+r.topics.money],
-      ["연애","연애도 돌려 말 안 할게. "+r.topics.love],
-      ["건강","몸은 거짓말 안 해. "+r.topics.health]
+      ["재물","돈 얘기 직설로 할게. "+r.topics.money+" 오늘 지출 내역부터 열어봐. 막연한 불안은 숫자로 보면 절반으로 줄아."],
+      ["연애","연애도 돌려 말 안 할게. "+r.topics.love+" 상대 마음 캐는 데 시간 쓰지 말고, 네가 뭘 원하는지부터 정해."],
+      ["건강","몸은 거짓말 안 해. "+r.topics.health+" 지금 상태로 큰 결정 하지 마. 자고, 먹고, 햇빛 보고 나서 고민해도 안 늦어."]
     ];
     var rows=directMode?blunt:soft;
     $("direct-result").innerHTML=rows.map(function(row){
@@ -6949,6 +7181,34 @@
       yongsinTip+" 연애·돈·일·건강처럼 주제를 콕 집어주면 십성 근거로 더 자세히 풀어줄게. 아래 버튼 눌러봐도 돼."
     ];
   }
+  function wcDetailLine(topic,text){
+    var t=text.replace(/\s+/g,"");
+    if(topic==="money"){
+      if(/투자|주식|코인|재테크/.test(t)) return "투자 얘기라면, 생활비와 투자금을 분리하고 잃어도 되는 한도부터 정해봐. 올해 흐름이 좋아도 한 번에 몰면 새어 나가기 쉬워.";
+      if(/저축|모으|모일/.test(t)) return "모으는 얘기라면 남는 돈을 모으려 하지 말고, 수입 들어온 날 자동이체로 먼저 떼어두는 게 네 그릇에 맞아.";
+      if(/빚|대출|갚/.test(t)) return "빚 얘기라면 금리 높은 것부터 순서대로 줄이는 게 먼저야. 새 지출을 막는 장치를 같이 만들어둬.";
+      if(/로또|횡재|복권/.test(t)) return "횡재는 보장할 수 없어. 가볍게 즐기는 선에서만 하고, 큰돈은 정산·환급처럼 확실한 쪽부터 챙겨봐.";
+      if(/월급|수입|연봉/.test(t)) return "수입 얘기라면 성과 숫자를 정리해 몸값 협상 자리부터 만들어봐. 재능을 내놓는 채널 하나를 꾸준히 쌓는 것도 방법이야.";
+    }
+    if(topic==="love"){
+      if(/재회|헤어|전여|전남/.test(t)) return "재회 얘기라면 감정 연락부터 끊고, 달라진 모습이 준비됐을 때 짧은 안부로 닿아봐. 차단·거절 의사라면 그 뜻을 존중하는 게 먼저야.";
+      if(/결혼|배우자/.test(t)) return "결혼 얘기라면 설렘보다 돈 관리와 생활 습관을 대화해봤는지가 진짜 궁합이야.";
+      if(/썸|고백/.test(t)) return "썸·고백 얘기라면 상대 답 속도에 맞춰 짧게 마음을 전하고, 답을 재촉하지 않는 게 좋아.";
+    }
+    if(topic==="work"){
+      if(/이직|퇴사|옮기/.test(t)) return "이직 얘기라면 지금 자리가 힘든 건지 방향이 안 맞는 건지부터 나눠봐. 제안 조건은 서면으로 확인하고 움직여.";
+      if(/시험|자격|공부|합격/.test(t)) return "시험·자격 얘기라면 새것보다 아는 것을 확실히 다지는 쪽이 유리해. 마감 날짜를 달력에 박아둬.";
+      if(/사업|창업|프리랜서|독립/.test(t)) return "사업·독립 얘기라면 첫 고객과 비상금(최소 3개월 생활비)부터 확인하고 시작해봐.";
+    }
+    if(topic==="health"){
+      if(/잠|수면|피곤|지쳐/.test(t)) return "잠과 피로 얘기라면 수면 시간 고정부터 해봐. 쉬는 건 게으름이 아니라 운을 여는 일이야.";
+      if(/아프|아파|병원|통증/.test(t)) return "아픈 곳이 있으면 운세보다 검진이 먼저야. 몸 신호를 미루지 말고 확인해봐.";
+    }
+    if(topic==="decision"&&/할까말까|해도될까/.test(t)){
+      return "할까 말까 고민이면 마감 날짜를 정하고 그날까지만 고민해봐. 미루는 게 제일 비싼 선택이야.";
+    }
+    return "";
+  }
   function wcFormatTime(at){
     return new Date(at).toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"});
   }
@@ -7089,6 +7349,8 @@
     wcTyping=true;
     wcRender();
     var bubbles=wcBuildAnswer(topic,text,variant);
+    var detailLine=wcDetailLine(topic,text);
+    if(detailLine) bubbles.push(detailLine);
     bubbles.forEach(function(bubble,i){
       var timer=window.setTimeout(function(){
         wcMessages.push({id:Date.now()+"-wola-"+i,role:"wola",text:bubble,at:Date.now(),topic:topic});
@@ -7148,7 +7410,7 @@
     {keys:["연애","사랑","좋아하","썸","남자친구","여자친구","남친","여친"],soft:"연애 고민이구나. 상대 마음이 궁금한 거야, 내 마음을 정리하고 싶은 거야? 천천히 말해봐.",direct:"연애는 상대 마음을 캐는 게임이 아니야. 네가 뭘 원하는지부터 정해. 그게 먼저야."},
     {keys:["헤어","이별","재회","전 남","전 여","전남","전여"],soft:"헤어진 뒤 마음이 많이 흔들리겠다. 지금은 붙잡고 싶은 마음이 큰 거야, 정리하고 싶은 마음이 큰 거야?",direct:"재회하고 싶으면 감정 연락부터 끊어. 달라진 모습 없이 돌아가면 같은 이유로 또 헤어져."},
     {keys:["돈","재물","월급","저축","투자","주식"],soft:"돈 걱정은 숫자가 안 보일 때 더 커져. 지금 가장 걸리는 게 버는 쪽이야, 모으는 쪽이야?",direct:"돈 고민이면 오늘 지출 내역부터 열어봐. 막연한 불안은 숫자로 보면 절반으로 줄아."},
-    {keys:["직장","회사","이직","퇴사","상사","일"],soft:"일 때문에 마음이 무겁구나. 사람이 힘든 거야, 업무가 힘든 거야? 구분하면 길이 보여.",direct:"힘든 이유가 사람인지 일인지부터 나눠봐. 그거 없이 이직하면 같은 고민이 반복돼."},
+    {keys:["직장","회사","이직","퇴사","상사","업무","일 때문에"],soft:"일 때문에 마음이 무겁구나. 사람이 힘든 거야, 업무가 힘든 거야? 구분하면 길이 보여.",direct:"힘든 이유가 사람인지 일인지부터 나눠봐. 그거 없이 이직하면 같은 고민이 반복돼."},
     {keys:["결혼"],soft:"결혼을 생각하고 있구나. 설렘이 큰 거야, 걱정이 큰 거야? 솔직하게 말해봐.",direct:"결혼은 사랑만으로 안 돼. 돈 관리랑 생활 습관, 이 두 개 대화해봤어? 그게 진짜 궁합이야."},
     {keys:["불안","걱정","힘들","우울","지쳐","피곤"],soft:"많이 지쳤구나. 오늘은 문제를 풀려고 하지 말고, 일단 쉬는 쪽으로 기울어봐. 내가 곁에 있을게.",direct:"지금 상태로 큰 결정 하지 마. 자고, 먹고, 햇빛 보고. 그 다음에 고민해도 안 늦어."},
     {keys:["결정","선택","고민","모르겠"],soft:"결정이 어려울 땐, 어느 쪽이 후회가 적을지보다 어느 쪽을 책임질 수 있을지를 봐봐. 어떤 선택지 사이에 있어?",direct:"완벽한 선택은 없어. 마감 날짜 정하고, 그날까지만 고민해. 미루는 게 제일 비싼 선택이야."},
@@ -7280,7 +7542,11 @@
   renderLovebook();
 
   /* ================= 밤 기록 ================= */
-  var getNightMood=initChips("night-moods",["평온해","뿌듯해","지쳤어","울적해","설레어","그냥 그래"]);
+  var getNightMood=initChips("night-moods",["평온해","뿌듯해","지쳤어","울적해","설레어","그냥 그래"],function(){
+    if($("night-text").value.trim() && $("night-result").innerHTML){
+      $("night-form").dispatchEvent(new Event("submit",{cancelable:true}));
+    }
+  });
   var NIGHT_LETTERS={
     "평온해":"평온한 밤이구나. 오늘 하루를 무사히 건넌 것만으로 충분히 잘했어. 달빛이 네 이불 위에 살포시 앉을 거야.",
     "뿌듯해":"뿌듯한 하루였구나. 그 성취감, 오늘 밤은 마음껏 누려도 돼. 내일의 너도 오늘의 너를 자랑스러워할 거야.",
